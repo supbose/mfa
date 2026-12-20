@@ -1,0 +1,576 @@
+青数身份验证器 (qingshu authenticator) 第三方开源组件许可
+
+本文件随应用分发，覆盖 release 包的全部第三方依赖（含传递依赖）。
+各组件协议按声明归并，完整协议文本见文末，每个协议仅列一次。
+标注「专有」的组件由 Google 提供，非开源许可，按其服务条款分发。
+
+======================================================================
+组件清单（名称 · Maven 坐标 · 版本 · 协议）
+======================================================================
+
+[AndroidX / Jetpack]
+- activity (androidx.activity) 1.13.0 — Apache-2.0
+- activity-compose (androidx.activity) 1.13.0 — Apache-2.0
+- activity-ktx (androidx.activity) 1.13.0 — Apache-2.0
+- animation (androidx.compose.animation) 1.11.3 — Apache-2.0
+- animation-core (androidx.compose.animation) 1.11.3 — Apache-2.0
+- annotation (androidx.annotation) 1.10.0 — Apache-2.0
+- annotation-experimental (androidx.annotation) 1.5.0 — Apache-2.0
+- appcompat (androidx.appcompat) 1.7.0 — Apache-2.0
+- appcompat-resources (androidx.appcompat) 1.7.0 — Apache-2.0
+- autofill (androidx.autofill) 1.0.0 — Apache-2.0
+- biometric (androidx.biometric) 1.2.0-alpha05 — Apache-2.0
+- camera-camera2 (androidx.camera) 1.6.2 — Apache-2.0
+- camera-camera2-pipe (androidx.camera) 1.6.2 — Apache-2.0
+- camera-core (androidx.camera) 1.6.2 — Apache-2.0 / BSD-3-Clause
+- camera-lifecycle (androidx.camera) 1.6.2 — Apache-2.0
+- camera-video (androidx.camera) 1.6.2 — Apache-2.0
+- camera-view (androidx.camera) 1.6.2 — Apache-2.0
+- collection (androidx.collection) 1.6.0 — Apache-2.0
+- collection-ktx (androidx.collection) 1.6.0 — Apache-2.0
+- concurrent-futures (androidx.concurrent) 1.1.0 — Apache-2.0
+- concurrent-futures-ktx (androidx.concurrent) 1.1.0 — Apache-2.0
+- core (androidx.core) 1.18.0 — Apache-2.0
+- core-backported-fixes (androidx.core) 1.0.0 — Apache-2.0
+- core-common (androidx.arch.core) 2.2.0 — Apache-2.0
+- core-ktx (androidx.core) 1.18.0 — Apache-2.0
+- core-runtime (androidx.arch.core) 2.2.0 — Apache-2.0
+- core-viewtree (androidx.core) 1.0.0 — Apache-2.0
+- cursoradapter (androidx.cursoradapter) 1.0.0 — Apache-2.0
+- customview (androidx.customview) 1.0.0 — Apache-2.0
+- customview-poolingcontainer (androidx.customview) 1.0.0 — Apache-2.0
+- datastore (androidx.datastore) 1.1.1 — Apache-2.0
+- datastore-core (androidx.datastore) 1.1.1 — Apache-2.0
+- datastore-core-okio (androidx.datastore) 1.1.1 — Apache-2.0
+- datastore-preferences (androidx.datastore) 1.1.1 — Apache-2.0
+- datastore-preferences-core (androidx.datastore) 1.1.1 — Apache-2.0
+- documentfile (androidx.documentfile) 1.0.0 — Apache-2.0
+- drawerlayout (androidx.drawerlayout) 1.0.0 — Apache-2.0
+- dynamicanimation (androidx.dynamicanimation) 1.0.0 — Apache-2.0
+- emoji2 (androidx.emoji2) 1.4.0 — Apache-2.0
+- emoji2-views-helper (androidx.emoji2) 1.4.0 — Apache-2.0
+- exifinterface (androidx.exifinterface) 1.4.2 — Apache-2.0
+- featurecombinationquery (androidx.camera.featurecombinationquery) 1.6.2 — Apache-2.0
+- foundation (androidx.compose.foundation) 1.11.3 — Apache-2.0
+- foundation-layout (androidx.compose.foundation) 1.11.3 — Apache-2.0
+- fragment (androidx.fragment) 1.9.0 — Apache-2.0
+- graphics-path (androidx.graphics) 1.0.1 — Apache-2.0
+- interpolator (androidx.interpolator) 1.0.0 — Apache-2.0
+- legacy-support-core-utils (androidx.legacy) 1.0.0 — Apache-2.0
+- lifecycle-common (androidx.lifecycle) 2.10.0 — Apache-2.0
+- lifecycle-common-java8 (androidx.lifecycle) 2.10.0 — Apache-2.0
+- lifecycle-livedata (androidx.lifecycle) 2.10.0 — Apache-2.0
+- lifecycle-livedata-core (androidx.lifecycle) 2.10.0 — Apache-2.0
+- lifecycle-livedata-core-ktx (androidx.lifecycle) 2.10.0 — Apache-2.0
+- lifecycle-process (androidx.lifecycle) 2.10.0 — Apache-2.0
+- lifecycle-runtime (androidx.lifecycle) 2.10.0 — Apache-2.0
+- lifecycle-runtime-compose (androidx.lifecycle) 2.10.0 — Apache-2.0
+- lifecycle-runtime-ktx (androidx.lifecycle) 2.10.0 — Apache-2.0
+- lifecycle-service (androidx.lifecycle) 2.10.0 — Apache-2.0
+- lifecycle-viewmodel (androidx.lifecycle) 2.10.0 — Apache-2.0
+- lifecycle-viewmodel-compose (androidx.lifecycle) 2.10.0 — Apache-2.0
+- lifecycle-viewmodel-ktx (androidx.lifecycle) 2.10.0 — Apache-2.0
+- lifecycle-viewmodel-savedstate (androidx.lifecycle) 2.10.0 — Apache-2.0
+- loader (androidx.loader) 1.0.0 — Apache-2.0
+- localbroadcastmanager (androidx.localbroadcastmanager) 1.0.0 — Apache-2.0
+- material-ripple (androidx.compose.material) 1.11.3 — Apache-2.0
+- material3 (androidx.compose.material3) 1.4.0 — Apache-2.0
+- media3-common (androidx.media3) 1.9.0 — Apache-2.0
+- media3-container (androidx.media3) 1.9.0 — Apache-2.0
+- media3-muxer (androidx.media3) 1.9.0 — Apache-2.0
+- navigation-common (androidx.navigation) 2.9.8 — Apache-2.0
+- navigation-compose (androidx.navigation) 2.9.8 — Apache-2.0
+- navigation-runtime (androidx.navigation) 2.9.8 — Apache-2.0
+- navigationevent (androidx.navigationevent) 1.0.0 — Apache-2.0
+- navigationevent-compose (androidx.navigationevent) 1.0.0 — Apache-2.0
+- print (androidx.print) 1.0.0 — Apache-2.0
+- profileinstaller (androidx.profileinstaller) 1.4.0 — Apache-2.0
+- resourceinspection-annotation (androidx.resourceinspection) 1.0.1 — Apache-2.0
+- room-common (androidx.room) 2.8.5 — Apache-2.0
+- room-ktx (androidx.room) 2.8.5 — Apache-2.0
+- room-runtime (androidx.room) 2.8.5 — Apache-2.0
+- runtime (androidx.compose.runtime) 1.11.3 — Apache-2.0
+- runtime-annotation (androidx.compose.runtime) 1.11.3 — Apache-2.0
+- runtime-retain (androidx.compose.runtime) 1.11.3 — Apache-2.0
+- runtime-saveable (androidx.compose.runtime) 1.11.3 — Apache-2.0
+- savedstate (androidx.savedstate) 1.4.0 — Apache-2.0
+- savedstate-compose (androidx.savedstate) 1.4.0 — Apache-2.0
+- savedstate-ktx (androidx.savedstate) 1.4.0 — Apache-2.0
+- sqlite (androidx.sqlite) 2.6.2 — Apache-2.0
+- sqlite-framework (androidx.sqlite) 2.6.2 — Apache-2.0
+- startup-runtime (androidx.startup) 1.1.1 — Apache-2.0
+- tracing (androidx.tracing) 2.0.0 — Apache-2.0
+- tracing-ktx (androidx.tracing) 2.0.0 — Apache-2.0
+- transition (androidx.transition) 1.6.0 — Apache-2.0
+- ui (androidx.compose.ui) 1.11.3 — Apache-2.0
+- ui-geometry (androidx.compose.ui) 1.11.3 — Apache-2.0
+- ui-graphics (androidx.compose.ui) 1.11.3 — Apache-2.0
+- ui-text (androidx.compose.ui) 1.11.3 — Apache-2.0
+- ui-tooling-preview (androidx.compose.ui) 1.11.3 — Apache-2.0
+- ui-unit (androidx.compose.ui) 1.11.3 — Apache-2.0
+- ui-util (androidx.compose.ui) 1.11.3 — Apache-2.0
+- vectordrawable (androidx.vectordrawable) 1.1.0 — Apache-2.0
+- vectordrawable-animated (androidx.vectordrawable) 1.1.0 — Apache-2.0
+- versionedparcelable (androidx.versionedparcelable) 1.1.1 — Apache-2.0
+- viewfinder-core (androidx.camera.viewfinder) 1.5.1 — Apache-2.0
+- viewpager (androidx.viewpager) 1.0.0 — Apache-2.0
+- window (androidx.window) 1.5.0 — Apache-2.0
+- window-core (androidx.window) 1.5.0 — Apache-2.0
+- work-runtime (androidx.work) 2.9.1 — Apache-2.0
+- work-runtime-ktx (androidx.work) 2.9.1 — Apache-2.0
+
+[Kotlin 语言与官方库]
+- annotations (org.jetbrains) 23.0.0 — Apache-2.0
+- atomicfu (org.jetbrains.kotlinx) 0.28.0 — Apache-2.0
+- kotlin-android-extensions-runtime (org.jetbrains.kotlin) 1.9.22 — Apache-2.0
+- kotlin-bom (org.jetbrains.kotlin) 1.8.0 — Apache-2.0
+- kotlin-parcelize-runtime (org.jetbrains.kotlin) 1.9.22 — Apache-2.0
+- kotlin-reflect (org.jetbrains.kotlin) 1.8.21 — Apache-2.0
+- kotlin-stdlib (org.jetbrains.kotlin) 2.2.21 — Apache-2.0
+- kotlin-stdlib-jdk7 (org.jetbrains.kotlin) 1.8.21 — Apache-2.0
+- kotlin-stdlib-jdk8 (org.jetbrains.kotlin) 1.8.21 — Apache-2.0
+- kotlinx-coroutines (org.jetbrains.kotlinx) 1.11.0 — Apache-2.0
+- kotlinx-coroutines-core (org.jetbrains.kotlinx) 1.11.0 — Apache-2.0
+- kotlinx-coroutines-play-services (org.jetbrains.kotlinx) 1.11.0 — Apache-2.0
+- kotlinx-serialization-core (org.jetbrains.kotlinx) 1.7.3 — Apache-2.0
+- kotlinx-serialization-json (org.jetbrains.kotlinx) 1.7.3 — Apache-2.0
+
+[Compose 多平台运行时（JetBrains）]
+- material3 (org.jetbrains.compose.material3) 1.6.11 — Apache-2.0
+- runtime (org.jetbrains.compose.runtime) 1.9.0 — Apache-2.0
+- ui (org.jetbrains.compose.ui) 1.6.11 — Apache-2.0
+
+[网络与序列化（Square）]
+- converter-moshi (com.squareup.retrofit2) 2.11.0 — Apache-2.0
+- logging-interceptor (com.squareup.okhttp3) 4.12.0 — Apache-2.0
+- moshi (com.squareup.moshi) 1.15.1 — Apache-2.0
+- moshi-kotlin (com.squareup.moshi) 1.15.1 — Apache-2.0
+- okhttp (com.squareup.okhttp3) 4.12.0 — Apache-2.0
+- okio (com.squareup.okio) 3.7.0 — Apache-2.0
+- retrofit (com.squareup.retrofit2) 2.11.0 — Apache-2.0
+
+[Google 服务与 ML Kit]
+- barcode-scanning (com.google.mlkit) 17.3.0 — ML Kit 服务条款（专有）
+- barcode-scanning-common (com.google.mlkit) 17.0.0 — ML Kit 服务条款（专有）
+- common (com.google.mlkit) 18.11.0 — ML Kit 服务条款（专有）
+- firebase-annotations (com.google.firebase) 16.0.0 — Apache-2.0
+- firebase-components (com.google.firebase) 16.1.0 — Apache-2.0
+- firebase-encoders (com.google.firebase) 16.1.0 — Apache-2.0
+- firebase-encoders-json (com.google.firebase) 17.1.0 — Apache-2.0
+- image (com.google.android.odml) 1.0.0-beta1 — Android SDK License（专有）
+- play-services-base (com.google.android.gms) 18.5.0 — Android SDK License（专有）
+- play-services-basement (com.google.android.gms) 18.4.0 — Android SDK License（专有）
+- play-services-mlkit-barcode-scanning (com.google.android.gms) 18.3.1 — ML Kit 服务条款（专有）
+- play-services-tasks (com.google.android.gms) 18.2.0 — Android SDK License（专有）
+- transport-api (com.google.android.datatransport) 2.2.1 — Apache-2.0
+- transport-backend-cct (com.google.android.datatransport) 2.3.3 — Apache-2.0
+- transport-runtime (com.google.android.datatransport) 2.2.6 — Apache-2.0
+- vision-common (com.google.mlkit) 17.3.0 — ML Kit 服务条款（专有）
+- vision-interfaces (com.google.mlkit) 16.3.0 — ML Kit 服务条款（专有）
+
+[主题与配色]
+- colormath (com.github.ajalt.colormath) 3.6.0 — MIT
+- material-color-utilities (com.materialkolor) 2.0.0 — MIT
+- material-kolor (com.materialkolor) 2.0.0 — MIT
+
+[数据库加密]
+- sqlcipher (net.zetetic) 4.17.0 — BSD（Zetetic）
+
+[其他开源库]
+- auto-value-annotations (com.google.auto.value) 1.6.3 — Apache-2.0
+- checker-qual (org.checkerframework) 3.43.0 — MIT
+- dagger (com.google.dagger) 2.59 — Apache-2.0
+- error_prone_annotations (com.google.errorprone) 2.28.0 — Apache-2.0
+- failureaccess (com.google.guava) 1.0.2 — Apache-2.0
+- guava (com.google.guava) 33.3.1-android — Apache-2.0
+- j2objc-annotations (com.google.j2objc) 3.0.0 — Apache-2.0
+- jakarta.inject-api (jakarta.inject) 2.0.1 — Apache-2.0
+- javax.inject (javax.inject) 1 — Apache-2.0
+- jspecify (org.jspecify) 1.0.0 — Apache-2.0
+- jsr305 (com.google.code.findbugs) 3.0.2 — Apache-2.0
+- listenablefuture (com.google.guava) 9999.0-empty-to-avoid-conflict-with-guava — Apache-2.0
+- poko-annotations (dev.drewhamilton.poko) 0.17.1 — Apache-2.0
+
+======================================================================
+协议全文
+======================================================================
+
+--- Apache-2.0 ---
+Apache License
+Version 2.0, January 2004
+http://www.apache.org/licenses/
+
+TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+1. Definitions.
+   "License" shall mean the terms and conditions for use, reproduction,
+   and distribution as defined by Sections 1 through 9 of this document.
+   "Licensor" shall mean the copyright owner or entity authorized by
+   the copyright owner that is granting the License.
+   "Legal Entity" shall mean the union of the acting entity and all
+   other entities that control, are controlled by, or are under common
+   control with that entity. For the purposes of this definition,
+   "control" means (i) the power, direct or indirect, to cause the
+   direction or management of such entity, whether by contract or
+   otherwise, or (ii) ownership of fifty percent (50%) or more of the
+   outstanding shares, or (iii) beneficial ownership of such entity.
+   "You" (or "Your") shall mean an individual or Legal Entity
+   exercising permissions granted by this License.
+   "Source" form shall mean the preferred form for making modifications,
+   including but not limited to software source code, documentation
+   source, and configuration files.
+   "Object" form shall mean any form resulting from mechanical
+   transformation or translation of a Source form, including but
+   not limited to compiled object code, generated documentation,
+   and conversions to other media types.
+   "Work" shall mean the work of authorship, whether in Source or
+   Object form, made available under the License, as indicated by a
+   copyright notice that is included in or attached to the work
+   (an example is provided in the Appendix below).
+   "Derivative Works" shall mean any work, whether in Source or Object
+   form, that is based on (or derived from) the Work and for which the
+   editorial revisions, annotations, elaborations, or other modifications
+   represent, as a whole, an original work of authorship. For the purposes
+   of this License, Derivative Works shall not include works that remain
+   separable from, or merely link (or bind by name) to the interfaces of,
+   the Work and Derivative Works thereof.
+   "Contribution" shall mean any work of authorship, including
+   the original version of the Work and any modifications or additions
+   to that Work or Derivative Works thereof, that is intentionally
+   submitted to Licensor for inclusion in the Work by the copyright owner
+   or by an individual or Legal Entity authorized to submit on behalf of
+   the copyright owner. For the purposes of this definition, "submitted"
+   means any form of electronic, verbal, or written communication sent
+   to the Licensor or its representatives, including but not limited to
+   communication on electronic mailing lists, source code control systems,
+   and issue tracking systems that are managed by, or on behalf of, the
+   Licensor for the purpose of discussing and improving the Work, but
+   excluding communication that is conspicuously marked or otherwise
+   designated in writing by the copyright owner as "Not a Contribution."
+   "Contributor" shall mean Licensor and any individual or Legal Entity
+   on behalf of whom a Contribution has been received by Licensor and
+   subsequently incorporated within the Work.
+
+2. Grant of Copyright License. Subject to the terms and conditions of
+   this License, each Contributor hereby grants to You a perpetual,
+   worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+   copyright license to reproduce, prepare Derivative Works of,
+   publicly display, publicly perform, sublicense, and distribute the
+   Work and such Derivative Works in Source or Object form.
+
+3. Grant of Patent License. Subject to the terms and conditions of
+   this License, each Contributor hereby grants to You a perpetual,
+   worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+   (except as stated in this section) patent license to make, have made,
+   use, offer to sell, sell, import, and otherwise transfer the Work,
+   where such license applies only to those patent claims licensable
+   by such Contributor that are necessarily infringed by their
+   Contribution(s) alone or by combination of their Contribution(s)
+   with the Work to which such Contribution(s) was submitted. If You
+   institute patent litigation against any entity (including a
+   cross-claim or counterclaim in a lawsuit) alleging that the Work
+   or a Contribution incorporated within the Work constitutes direct
+   or contributory patent infringement, then any patent licenses
+   granted to You under this License for that Work shall terminate
+   as of the date such litigation is filed.
+
+4. Redistribution. You may reproduce and distribute copies of the
+   Work or Derivative Works thereof in any medium, with or without
+   modifications, and in Source or Object form, provided that You
+   meet the following conditions:
+   (a) You must give any recipients of the Work or Derivative Works a
+       copy of this License; and
+   (b) You must cause any modified files to carry prominent notices
+       stating that You changed the files; and
+   (c) You must retain, in the Source form of any Derivative Works
+       that You distribute, all copyright, patent, trademark, and
+       attribution notices from the Source form of the Work,
+       excluding those notices that do not pertain to any part of
+       the Derivative Works; and
+   (d) If the Work includes a "NOTICE" text file as part of its
+       distribution, then any Derivative Works that You distribute must
+       include a readable copy of the attribution notices contained
+       within such NOTICE file, excluding those notices that do not
+       pertain to any part of the Derivative Works.
+
+5. Submission of Contributions. Unless You explicitly state otherwise,
+   any Contribution intentionally submitted for inclusion in the Work
+   by You to the Licensor shall be under the terms and conditions of
+   this License, without any additional terms or conditions.
+
+6. Trademarks. This License does not grant permission to use the trade
+   names, trademarks, service marks, or product names of the Licensor,
+   except as required for reasonable and customary use in describing the
+   origin of the Work and reproducing the content of the NOTICE file.
+
+7. Disclaimer of Warranty. Unless required by applicable law or
+   agreed to in writing, Licensor provides the Work (and each
+   Contributor provides its Contributions) on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+   implied, including, without limitation, any warranties or conditions
+   of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+   PARTICULAR PURPOSE.
+
+8. Limitation of Liability. In no event and under no legal theory,
+   whether in tort (including negligence), contract, or otherwise,
+   unless required by applicable law (such as deliberate and grossly
+   negligent acts) or agreed to in writing, shall any Contributor be
+   liable to You for damages, including any direct, indirect, special,
+   incidental, or consequential damages of any character arising as a
+   result of this License or out of the use or inability to use the
+   Work.
+
+9. Accepting Warranty or Additional Liability. While redistributing
+   the Work or Derivative Works thereof, You may choose to offer,
+   and charge a fee for, acceptance of support, warranty, indemnity,
+   or other liability obligations and/or rights consistent with this
+   License. However, in accepting such obligations, You may act only
+   on Your own behalf and on Your sole responsibility, not on behalf
+   of any other Contributor, and only if You agree to indemnify,
+   defend, and hold each Contributor harmless for any liability
+   incurred by, or claims asserted against, such Contributor by reason
+   of your accepting any such warranty or additional liability.
+
+END OF TERMS AND CONDITIONS
+
+APPENDIX: How to apply the Apache License to your work.
+   To apply the Apache License to your work, attach the following
+   boilerplate notice, with the fields enclosed by brackets "[]"
+   replaced with your own identifying information.
+
+--- Apache-2.0 / BSD-3-Clause ---
+（camera-core 同时以 Apache-2.0 与 BSD-3-Clause 分发，以下为两种协议全文）
+
+==== Apache-2.0 ====
+Apache License
+Version 2.0, January 2004
+http://www.apache.org/licenses/
+
+TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+1. Definitions.
+   "License" shall mean the terms and conditions for use, reproduction,
+   and distribution as defined by Sections 1 through 9 of this document.
+   "Licensor" shall mean the copyright owner or entity authorized by
+   the copyright owner that is granting the License.
+   "Legal Entity" shall mean the union of the acting entity and all
+   other entities that control, are controlled by, or are under common
+   control with that entity. For the purposes of this definition,
+   "control" means (i) the power, direct or indirect, to cause the
+   direction or management of such entity, whether by contract or
+   otherwise, or (ii) ownership of fifty percent (50%) or more of the
+   outstanding shares, or (iii) beneficial ownership of such entity.
+   "You" (or "Your") shall mean an individual or Legal Entity
+   exercising permissions granted by this License.
+   "Source" form shall mean the preferred form for making modifications,
+   including but not limited to software source code, documentation
+   source, and configuration files.
+   "Object" form shall mean any form resulting from mechanical
+   transformation or translation of a Source form, including but
+   not limited to compiled object code, generated documentation,
+   and conversions to other media types.
+   "Work" shall mean the work of authorship, whether in Source or
+   Object form, made available under the License, as indicated by a
+   copyright notice that is included in or attached to the work
+   (an example is provided in the Appendix below).
+   "Derivative Works" shall mean any work, whether in Source or Object
+   form, that is based on (or derived from) the Work and for which the
+   editorial revisions, annotations, elaborations, or other modifications
+   represent, as a whole, an original work of authorship. For the purposes
+   of this License, Derivative Works shall not include works that remain
+   separable from, or merely link (or bind by name) to the interfaces of,
+   the Work and Derivative Works thereof.
+   "Contribution" shall mean any work of authorship, including
+   the original version of the Work and any modifications or additions
+   to that Work or Derivative Works thereof, that is intentionally
+   submitted to Licensor for inclusion in the Work by the copyright owner
+   or by an individual or Legal Entity authorized to submit on behalf of
+   the copyright owner. For the purposes of this definition, "submitted"
+   means any form of electronic, verbal, or written communication sent
+   to the Licensor or its representatives, including but not limited to
+   communication on electronic mailing lists, source code control systems,
+   and issue tracking systems that are managed by, or on behalf of, the
+   Licensor for the purpose of discussing and improving the Work, but
+   excluding communication that is conspicuously marked or otherwise
+   designated in writing by the copyright owner as "Not a Contribution."
+   "Contributor" shall mean Licensor and any individual or Legal Entity
+   on behalf of whom a Contribution has been received by Licensor and
+   subsequently incorporated within the Work.
+
+2. Grant of Copyright License. Subject to the terms and conditions of
+   this License, each Contributor hereby grants to You a perpetual,
+   worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+   copyright license to reproduce, prepare Derivative Works of,
+   publicly display, publicly perform, sublicense, and distribute the
+   Work and such Derivative Works in Source or Object form.
+
+3. Grant of Patent License. Subject to the terms and conditions of
+   this License, each Contributor hereby grants to You a perpetual,
+   worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+   (except as stated in this section) patent license to make, have made,
+   use, offer to sell, sell, import, and otherwise transfer the Work,
+   where such license applies only to those patent claims licensable
+   by such Contributor that are necessarily infringed by their
+   Contribution(s) alone or by combination of their Contribution(s)
+   with the Work to which such Contribution(s) was submitted. If You
+   institute patent litigation against any entity (including a
+   cross-claim or counterclaim in a lawsuit) alleging that the Work
+   or a Contribution incorporated within the Work constitutes direct
+   or contributory patent infringement, then any patent licenses
+   granted to You under this License for that Work shall terminate
+   as of the date such litigation is filed.
+
+4. Redistribution. You may reproduce and distribute copies of the
+   Work or Derivative Works thereof in any medium, with or without
+   modifications, and in Source or Object form, provided that You
+   meet the following conditions:
+   (a) You must give any recipients of the Work or Derivative Works a
+       copy of this License; and
+   (b) You must cause any modified files to carry prominent notices
+       stating that You changed the files; and
+   (c) You must retain, in the Source form of any Derivative Works
+       that You distribute, all copyright, patent, trademark, and
+       attribution notices from the Source form of the Work,
+       excluding those notices that do not pertain to any part of
+       the Derivative Works; and
+   (d) If the Work includes a "NOTICE" text file as part of its
+       distribution, then any Derivative Works that You distribute must
+       include a readable copy of the attribution notices contained
+       within such NOTICE file, excluding those notices that do not
+       pertain to any part of the Derivative Works.
+
+5. Submission of Contributions. Unless You explicitly state otherwise,
+   any Contribution intentionally submitted for inclusion in the Work
+   by You to the Licensor shall be under the terms and conditions of
+   this License, without any additional terms or conditions.
+
+6. Trademarks. This License does not grant permission to use the trade
+   names, trademarks, service marks, or product names of the Licensor,
+   except as required for reasonable and customary use in describing the
+   origin of the Work and reproducing the content of the NOTICE file.
+
+7. Disclaimer of Warranty. Unless required by applicable law or
+   agreed to in writing, Licensor provides the Work (and each
+   Contributor provides its Contributions) on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+   implied, including, without limitation, any warranties or conditions
+   of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+   PARTICULAR PURPOSE.
+
+8. Limitation of Liability. In no event and under no legal theory,
+   whether in tort (including negligence), contract, or otherwise,
+   unless required by applicable law (such as deliberate and grossly
+   negligent acts) or agreed to in writing, shall any Contributor be
+   liable to You for damages, including any direct, indirect, special,
+   incidental, or consequential damages of any character arising as a
+   result of this License or out of the use or inability to use the
+   Work.
+
+9. Accepting Warranty or Additional Liability. While redistributing
+   the Work or Derivative Works thereof, You may choose to offer,
+   and charge a fee for, acceptance of support, warranty, indemnity,
+   or other liability obligations and/or rights consistent with this
+   License. However, in accepting such obligations, You may act only
+   on Your own behalf and on Your sole responsibility, not on behalf
+   of any other Contributor, and only if You agree to indemnify,
+   defend, and hold each Contributor harmless for any liability
+   incurred by, or claims asserted against, such Contributor by reason
+   of your accepting any such warranty or additional liability.
+
+END OF TERMS AND CONDITIONS
+
+APPENDIX: How to apply the Apache License to your work.
+   To apply the Apache License to your work, attach the following
+   boilerplate notice, with the fields enclosed by brackets "[]"
+   replaced with your own identifying information.
+
+==== BSD-3-Clause ====
+Copyright (c) the respective copyright holders.
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice,
+   this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its contributors
+   may be used to endorse or promote products derived from this software
+   without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE
+LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+POSSIBILITY OF SUCH DAMAGE.
+
+--- ML Kit 服务条款（专有） ---
+专有组件：Google ML Kit 按《ML Kit 服务条款》分发，非开源许可。
+条款原文：https://developers.google.com/ml-kit/terms
+使用本组件即表示遵守上述条款；本应用为端上推理，不在客户端上传用户图像至 Google。
+
+--- Android SDK License（专有） ---
+专有组件：按《Android SDK 许可》分发，非开源许可。
+条款原文：https://developer.android.com/studio/terms
+含 Google Play 服务 / ODML 相关二进制，仅在设备已安装 Google Play 服务时可用。
+
+--- MIT ---
+MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--- BSD（Zetetic） ---
+Copyright (c) 2015-2024 Zetetic LLC
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+* Redistributions of source code must retain the above copyright notice,
+  this list of conditions and the following disclaimer.
+* Redistributions in binary form must reproduce the above copyright notice,
+  this list of conditions and the following disclaimer in the documentation
+  and/or other materials provided with the distribution.
+* Neither the name of Zetetic LLC nor the names of its contributors may be
+  used to endorse or promote products derived from this software without
+  specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY ZETETIC LLC "AS IS" AND ANY EXPRESS OR IMPLIED
+WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO
+EVENT SHALL ZETETIC LLC BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS;
+OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
+OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF
+ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+SQLCipher 社区版按上述 BSD 式许可分发；商业用途请参见 Zetetic 商业许可：
+https://www.zetetic.net/sqlcipher/

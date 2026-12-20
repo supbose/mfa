@@ -1,0 +1,53 @@
+#!/bin/sh
+# qsc 提交前钩子：动了依赖声明文件，就必须同步更新「开源许可」清单。
+#
+# 约束：新增 / 升级依赖必须更新 app/src/main/java/com/qingshu/securitycenter/ui/about/ThirdPartyLicenses.kt
+# （由 scripts/gen_licenses.py 生成）。详见 README「依赖与开源许可」。
+#
+# 仅在暂存区含依赖声明文件时触发，其余提交零开销（不跑 Gradle）。
+# 只用 shell 内建命令（含文件判定），不依赖 grep / sed 等外部工具，避免 PATH 差异导致钩子静默失效。
+#
+# 安装：git config core.hooksPath .githooks
+# 卸载：git config --unset core.hooksPath
+# 临时跳过：git commit --no-verify
+
+staged=$(git diff --cached --name-only --diff-filter=ACMR)
+
+hit=""
+for f in $staged; do
+    case "$f" in
+        build.gradle.kts | */build.gradle.kts | settings.gradle.kts | */settings.gradle.kts | libs.versions.toml | */libs.versions.toml)
+            hit=1
+            break
+            ;;
+    esac
+done
+
+if [ -z "$hit" ]; then
+    exit 0
+fi
+
+PY=""
+for candidate in "python3" "python" "py -3"; do
+    if command -v "${candidate%% *}" >/dev/null 2>&1 && $candidate -V >/dev/null 2>&1; then
+        PY="$candidate"
+        break
+    fi
+done
+
+if [ -z "$PY" ]; then
+    echo "[licenses] 未找到 Python 解释器，无法自动校验许可清单。"
+    echo "[licenses] 请手动确认已重跑 scripts/gen_licenses.py（新增 / 升级依赖必须同步更新清单）。"
+    exit 0
+fi
+
+echo "[licenses] 检测到依赖声明变更，校验开源许可清单是否同步…"
+$PY scripts/gen_licenses.py --check --strict
+code=$?
+if [ "$code" -ne 0 ]; then
+    echo ""
+    echo "[licenses] 校验未通过（退出码 $code）：新增 / 升级依赖后必须同步更新许可清单。"
+    echo "[licenses] 修复：$PY scripts/gen_licenses.py"
+    echo "[licenses] 然后把 ThirdPartyLicenses.kt 一起提交；确需跳过请用 git commit --no-verify"
+    exit 1
+fi

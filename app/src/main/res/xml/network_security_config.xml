@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 明文（HTTP）流量策略 —— 禁止版，仅在 QSC_REQUIRE_HTTPS=true 时生效。
+     原实现在 Manifest 上直接写死 usesCleartextTraffic="true"，等于 release 包也允许明文，
+     令牌、验证码等敏感数据存在被明文窃听 / 中间人篡改的风险。
+
+     默认（QSC_REQUIRE_HTTPS 未配置 / false）Manifest 指向 network_security_config_cleartext.xml，
+     放行明文 —— 内网 / 私有化部署的生产后端就是 http，此时若禁止明文，装上去会
+     「什么都连不上」且极难定位。需要严格保障时置 QSC_REQUIRE_HTTPS=true 切回本文件。
+
+     注意：<debug-overrides> 内只能放 <domain-config>/<trust-anchors>，放 <base-config> 无效，
+     所以不能用它在 debug 时放开明文，必须用 src/debug 资源覆盖本文件。 -->
+<network-security-config>
+
+    <!-- 强制 HTTPS：禁止明文 -->
+    <base-config cleartextTrafficPermitted="false" />
+
+</network-security-config>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 纯 Compose 应用，XML 主题仅作为 manifest 入口主题；
+         parent 必须为 Theme.AppCompat 系（AppCompatActivity 强制校验，国际化 P0），
+         暗色由 values-night 提供 -->
+    <style name="Theme.ValidatorApp" parent="Theme.AppCompat.Light.NoActionBar" />
+</resources>

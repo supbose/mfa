@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 12+ 系统启动屏定制：品牌蓝底 + 白 S 与应用名合成图标，
+         与原 Compose 品牌启动页视觉一致，从而去掉第二屏 -->
+    <style name="Theme.ValidatorApp" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:windowSplashScreenBackground">#FF0071BC</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_icon_brand</item>
+        <!-- 圆形图标区放不下应用名，放屏幕底部品牌条（200x80dp，无圆形裁剪） -->
+        <item name="android:windowSplashScreenBrandingImage">@drawable/splash_brand_text</item>
+    </style>
+</resources>

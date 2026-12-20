@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 明文（HTTP）流量策略 —— 放行版。
+     由 QSC_REQUIRE_HTTPS 决定 Manifest 指向本文件还是 network_security_config.xml：
+       - QSC_REQUIRE_HTTPS 未配置 / false（默认）：指向本文件，http 与 https 均可连通。
+         内网 / 私有化部署 / 自签证书场景下生产后端就是 http，禁止明文会让整包
+         「装得上但连不通」，比放开明文更难排查。
+       - QSC_REQUIRE_HTTPS=true：指向 network_security_config.xml，强制 https。 -->
+<network-security-config>
+
+    <!-- 放行明文：HTTP 与 HTTPS 都允许 -->
+    <base-config cleartextTrafficPermitted="true" />
+
+</network-security-config>

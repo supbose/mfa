@@ -1,0 +1,54 @@
+# ========== Android / Gradle 构建产物 ==========
+# 编译/打包输出
+*.apk
+# *.aar
+*.ap_
+*.aab
+*.dex
+*.class
+
+# Gradle 缓存与构建目录（.gradle/ 当前已存在，必须忽略）
+.gradle/
+build/
+app/build/
+release/
+.kotlin/
+
+# ========== 本地配置 / 密钥（含本地信息，务必忽略） ==========
+# local.properties 通常含 SDK 路径与本地覆盖配置
+local.properties
+# 签名文件与密钥库（泄露即危险）
+*.keystore
+*.jks
+keystore/
+
+# ========== IDE（Android Studio / IntelliJ） ==========
+# 编译后生成，当前未出现但开启 IDE 即产生
+*.iml
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# ========== 日志 / 临时 ==========
+*.log
+
+# ========== Python 工具脚本（scripts/gen_licenses.py 运行缓存） ==========
+__pycache__/
+*.pyc
+
+# ========== 调试遗留防护（P2-6：构建日志转储 / 状态转储 / 根目录截图曾误提交，防复发） ==========
+/build_out.txt
+/build_code.txt
+/git-status.txt
+/*.png
+
+# ========== 二进制导出（非源码；若为有意交付物，删除此段即可） ==========
+*.tar.gz
+
+# ========== 系统 / 编辑器 ==========
+.DS_Store
+Thumbs.db
+
+# ========== 前端工具链（若后续引入 Node） ==========
+node_modules/

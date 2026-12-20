@@ -1,0 +1,881 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">青数身份验证器</string>
+    <!-- 顶部品牌标题条的短名：省略品牌前缀「青数」，仅桌面图标名/关于卡片等仍用完整 app_name -->
+    <string name="app_name_short">身份验证器</string>
+    <!-- 旧品牌名：卡片上以「新名为主、旧名括号跟随」的形式保留，改名后不删除 -->
+    <string name="app_name_legacy">青数安全中心</string>
+
+    <!-- GitHub OAuth Device Flow 的 client_id。留空则隐藏「使用浏览器授权」入口，改用 Personal Access Token。
+         在 GitHub → Settings → Developer settings → OAuth Apps 创建应用后填入其 Client ID（无需 client_secret）。 -->
+    <string name="github_oauth_client_id" translatable="false"></string>
+
+    <!-- ============================================================
+         用户可见文案词表（P2-6 / P2-12）
+
+         约定：**新代码**的 UI 文案一律放这里，调用 stringResource(R.string.xxx)；
+         带参数用 %1$d / %1$s 格式化位。存量文案不做专项批量替换，
+         随文件拆分/改动顺带迁移（见 docs/优化文档.md Issue 16）。
+         命名：`<模块>_<场景>_<语义>`，小写下划线，不与组件名强绑定。
+
+         注意：Compose 的 Text("…") 不触发 lint HardcodedText（该检查只看 XML
+         布局），「新代码不硬编码」靠本约定执行，无 lint 强制。
+         ============================================================ -->
+
+    <!-- 备份保留策略（Issue 14） -->
+    <string name="backup_prune_none">备份不超过 %1$d 份，无需清理</string>
+    <string name="backup_prune_done">已清理 %1$d 份旧备份（保留最近 %2$d 份）</string>
+    <string name="backup_prune_action">清理旧备份（保留最近 %1$d 份）</string>
+    <string name="backup_prune_confirm_title">清理旧备份？</string>
+    <string name="backup_prune_confirm_text">将保留最近 %1$d 份备份，其余从仓库中删除。此操作不可撤销，删除后无法再从被清理的备份恢复。</string>
+    <string name="backup_prune_confirm_ok">清理</string>
+    <string name="backup_prune_failed">清理失败：%1$s</string>
+    <string name="backup_restore_done">已恢复 %1$d 个新令牌</string>
+    <string name="backup_restore_skipped">已恢复 %1$d 个新令牌；另有 %2$d 条因类型或算法不受支持被跳过</string>
+    <string name="backup_format_unsupported">备份格式不受支持，请升级 App 后重试</string>
+
+    <!-- 删除令牌的备份边界提示（Issue 14） -->
+    <string name="token_delete_backup_note">删除仅移除本机令牌；已开启云备份时，历史备份文件不会被删除。</string>
+
+    <!-- 帮助页 FAQ（Issue 23 / P2-11）：文案与产品行为强绑定，改动前先核对对应功能实现 -->
+    <!-- ============ 帮助页：功能使用指南（分组展示，每条含 用途/操作/场景/注意 四段，\n 分行） ============ -->
+    <string name="help_sec_tokens">令牌与验证码</string>
+    <string name="help_sec_backup">备份与恢复</string>
+    <string name="help_sec_security">安全与隐私</string>
+    <string name="help_sec_more">更多功能</string>
+
+    <string name="help_faq_add_token_q">如何添加令牌</string>
+    <string name="help_faq_add_token_a">用途：把网站的双因素认证密钥录入应用，生成本机动态验证码。\n操作：点首页右上角「+」，三选一——①「扫一扫」扫描 PC 端二维码（单码自动识别并填入）；②粘贴 otpauth:// 链接后导入；③手动输入账户名与 Base32 密钥。\n场景：网站开启两步验证并展示二维码或密钥原文时。\n注意：密钥原文通常只显示一次，请另行妥善保管；录错密钥生成的码不会被网站认可，删除令牌重录即可。</string>
+    <string name="help_faq_code_refresh_q">验证码的刷新与复制</string>
+    <string name="help_faq_code_refresh_a">用途：展示当前有效的动态验证码，供登录验证时输入。\n操作：长按令牌卡片复制验证码（点按卡片则进入编辑页）；TOTP 每 30 秒刷新，卡片右上角圆环为剩余时间；HOTP 为事件型，点「使用此码」复制当前码并使计数器 +1。\n场景：在网站或客户端的登录验证页输入动态码时。\n注意：圆环快走完时建议等下一轮新码再输入；复制的验证码 30 秒后自动清空剪贴板（期间复制了其它内容则不覆盖），请尽快粘贴。</string>
+    <string name="help_faq_manage_token_q">如何管理令牌（置顶 / 标签 / 搜索 / 删除）</string>
+    <string name="help_faq_manage_token_a">用途：令牌较多时快速定位、分类与整理。\n操作：点按令牌卡片进入编辑页，可改名称与头像图标、设置标签、打开「置顶显示」让常用令牌排在最前；设置标签后列表顶部出现标签筛选行，点标签即可筛选；顶部搜索框可按名称或账户搜索；删除在编辑页底部，点击后会弹出二次确认。\n场景：令牌数量多、需要按网站或用途分类管理时。\n注意：搜索与标签筛选同时生效（取交集）；删除仅移除本机令牌，已备份的文件不受影响，删除前建议先确认已有备份。</string>
+    <string name="help_faq_local_backup_q">本机备份（导出 .qsc 文件）</string>
+    <string name="help_faq_local_backup_a">用途：把全部令牌导出为一个 .qsc 加密文件，存到本机或自行传到任意位置，不经过任何云端。\n操作：「我的 → 云备份」进入「本机 .qsc 文件备份」：首次需设置备份密码，之后点「导出到本机（.qsc）」选择保存位置即可。\n场景：换机或重装前留存；完全不使用云服务时的离线备份手段。\n注意：文件用备份密码加密，密码丢失将无法解密；导出是导出那一刻的快照，令牌变化后需重新导出；.qsc 仍是敏感文件，请存放在可信位置。</string>
+    <string name="help_faq_cloud_backup_q">云备份（自动同步到私有仓库）</string>
+    <string name="help_faq_cloud_backup_a">用途：把令牌加密备份到自己的 GitHub / Gitee 私有仓库，换机或多设备都能找回。\n操作：「我的 → 云备份」绑定仓库（如 GitHub，按引导完成授权）→ 打开「自动同步」开关：此后每次添加令牌都会自动加密上传；也可随时点「立即备份」。每次备份都是一个带时间戳的新 .qsc 文件，旧备份不会被覆盖。\n场景：多台设备使用，或希望有异地副本时。\n注意：备份文件虽已加密，仓库仍建议保持私有；「自动同步」只在添加令牌时触发，编辑、删除等操作不触发；备份密码务必牢记（见下文）。</string>
+    <string name="help_faq_backup_restore_q">如何恢复备份</string>
+    <string name="help_faq_backup_restore_a">用途：从备份文件把令牌恢复到本机。\n操作：本机备份：「我的 → 云备份 → 从本机文件恢复（.qsc）」选择文件并输入备份密码；云备份：进入对应仓库，在备份列表中选任意一份 .qsc 恢复。\n场景：换新手机、重装应用，或误删令牌后找回。\n注意：恢复按密钥去重后合并到本机，已存在的令牌自动跳过，不会覆盖或重复；本机保存过密码可直接使用，换机或重装后需输入密码原文。</string>
+    <string name="help_faq_verify_backup_q">如何验证备份是否可用</string>
+    <string name="help_faq_verify_backup_a">用途：确认备份文件完好、密码正确，避免需要恢复时才发现不可用。\n操作：用「从本机文件恢复」试导入一次（已存在的令牌会自动跳过，无副作用）；云备份先打开仓库的备份列表，确认最近一次 .qsc 文件存在。\n场景：换机、删除应用、大量修改令牌等重要操作之前。\n注意：导出成功不代表内容正确，试恢复是最可靠的验证手段；建议完成重要录入后验证一次。</string>
+    <string name="help_faq_forgot_password_q">忘记备份密码怎么办</string>
+    <string name="help_faq_forgot_password_a">用途：理解备份密码的地位，避免造成不可恢复的损失。\n操作：没有任何找回途径。备份密码是唯一解密钥匙，不会保存在远端；本机会加密记住密码方便重复导出，但换机或重装后仍需输入密码原文。\n场景：设置备份密码时，以及更换设备之前。\n注意：请把密码记录在可靠的密码管理器中；忘记后对应备份文件将永久无法解密。</string>
+    <string name="help_faq_backup_security_q">密钥与数据如何存储</string>
+    <string name="help_faq_backup_security_a">用途：了解数据的安全边界，放心录入密钥。\n操作：无需任何操作——所有密钥经 SQLCipher 加密存储在本机数据库，数据库密钥由系统 Keystore 保护，不经过任何服务器。\n场景：评估本应用能否安全保存双因素密钥时。\n注意：请自行妥善保管各网站的密钥原文（一般可在网站安全设置中重新生成）；卸载应用或清除数据会删除本机数据库，操作前请先备份导出。</string>
+    <string name="help_faq_app_lock_q">应用锁能保护什么</string>
+    <string name="help_faq_app_lock_a">用途：防止他人直接打开应用查看令牌。\n操作：「我的 → 应用锁」开启：设备支持指纹/人脸或锁屏凭据时直接生效，否则需先设置应用锁密码；「应用锁密码」子项可随时设置或修改。\n场景：手机可能被他人接触，或与他人共用设备时。\n注意：每次进入应用（冷启动或从后台切回）都要验证，指纹/人脸、设备 PIN/图案、应用锁密码任一通过即可；它只是进入门槛，不加密数据本身；解锁后验证码明文显示，公共场合请注意遮挡。</string>
+    <string name="help_faq_local_only_q">纯本地模式是什么</string>
+    <string name="help_faq_local_only_a">用途：让应用彻底不联网，满足极致隐私需求。\n操作：「我的 → 纯本地模式」开启并确认；开启后账号等联网入口自动隐藏，云备份默认一并关闭（可在云备份设置中单独放行），关闭该模式即恢复联网。\n场景：设备不上网使用，或只信任纯离线环境时。\n注意：版本更新检查、登录/注册、扫码、时间同步等联网功能全部停用；令牌增删改、验证码生成、应用锁、本机备份均不受影响；该限制只作用于本应用，不影响设备上其它应用。</string>
+    <string name="help_faq_scan_login_q">扫码登录是什么</string>
+    <string name="help_faq_scan_login_a">用途：在 PC 端扫码确认登录，无需输入账号密码。\n操作：PC 端登录页生成二维码 → 手机打开「扫一扫」扫描 → 在手机上确认登录；全程可随时取消。\n场景：在 PC 上登录账号，或不想在公用电脑输入密码时。\n注意：确认前请核对 PC 端页面显示的账号信息；仅识别二维码类型；纯本地模式下扫码登录不可用。</string>
+    <string name="help_faq_time_sync_q">时间同步是做什么的</string>
+    <string name="help_faq_time_sync_a">用途：校对手机时钟。TOTP 验证码依赖准确时间，偏差过大会导致验证码被网站拒绝。\n操作：「我的 → 时间同步」打开，弹窗并排显示您的手机时间与网络标准时间（两者同步走字）；若相差超过 1 分钟，请到系统设置校准手机时间。\n场景：验证码总是被网站拒绝、时区变化、或怀疑手机时钟不准时。\n注意：标准时间取自网络站点，纯本地模式下不可用；相差 1 分钟内即可保证令牌正常工作。</string>
+    <string name="help_faq_floating_q">悬浮球是什么</string>
+    <string name="help_faq_floating_a">用途：应用退到后台后，在屏幕边缘保留可拖拽的悬浮徽标，随时快速回到身份验证器。\n操作：「我的 → 悬浮球」开启主开关（需授予「显示在其它应用上层」权限）；「悬浮徽标」子开关控制屏幕边缘的悬浮球，关闭后仅保留状态栏常驻通知。\n场景：扫码登录 PC、跨应用复制验证码等需要频繁切换应用时。\n注意：点按徽标唤起应用，长按展开快捷面板，拖拽可调整位置；主开关关闭后子开关一并隐藏；不需要时建议关闭以减少常驻消耗。</string>
+
+    <!-- 应用级国际化（P0）：设置页 + 语言选择。values/ 默认=简体中文，values-en/=English -->
+    <string name="common_done">完成</string>
+    <string name="common_yes">是</string>
+    <string name="common_no">否</string>
+    <string name="settings_local_only_banner_title">纯本地模式已开启</string>
+    <string name="settings_local_only_banner_desc_allowed">应用不再联网：版本检查、登录 / 扫码均已停止；云端备份已单独放行</string>
+    <string name="settings_local_only_banner_desc_blocked">应用不再联网：版本检查、登录 / 扫码均已停止；云端备份也已关闭</string>
+    <string name="settings_account_title">账号</string>
+    <string name="settings_account_signed_in_desc">已登录 · 可使用扫码确认登录等账号功能</string>
+    <string name="settings_login_title">登录 / 注册</string>
+    <string name="settings_login_desc">令牌功能无需登录；登录后可使用扫码确认等账号功能</string>
+    <string name="settings_local_only_title">纯本地模式</string>
+    <string name="settings_local_only_subtitle_on_allowed">已开启：应用不再联网（云端备份已单独放行）</string>
+    <string name="settings_local_only_subtitle_on_blocked">已开启：应用不再联网（含云端备份）</string>
+    <string name="settings_local_only_subtitle_off">开启后应用不再联网：停止版本检查、登录 / 扫码与云端备份</string>
+    <string name="settings_appearance_title">外观设置</string>
+    <string name="settings_appearance_subtitle">主题色 · 明暗模式</string>
+    <string name="settings_backup_title">云备份</string>
+    <string name="settings_backup_subtitle">加密备份令牌到你的 GitHub / Gitee 仓库</string>
+    <string name="settings_time_sync_title">时间同步</string>
+    <string name="settings_time_sync_subtitle">校对手机时间，保证令牌正常工作</string>
+    <string name="settings_floating_ball_title">悬浮球</string>
+    <string name="time_sync_phone_title">您的手机时间</string>
+    <string name="time_sync_standard_title">标准时间</string>
+    <string name="time_sync_hint">请调整您的手机时间与标准时间相差在 1 分钟内，保证令牌正常工作。</string>
+    <string name="time_sync_loading">正在获取标准时间…</string>
+    <string name="time_sync_failed">标准时间获取失败，请检查网络后重试</string>
+    <string name="time_sync_retry">重试</string>
+    <string name="settings_update_title">检查更新</string>
+    <string name="settings_update_badge_new">有新的版本更新</string>
+    <string name="settings_update_subtitle_local_only">纯本地模式下已关闭更新检查；关闭该模式后恢复</string>
+    <string name="settings_update_subtitle_checking">正在检查，请稍候…</string>
+    <string name="settings_update_subtitle_idle">检查是否有新版本，发现新版本将自动下载并安装</string>
+    <string name="settings_applock_title">应用锁</string>
+    <string name="settings_applock_desc">开启后每次回到应用（含从后台/其他应用切回）都需验证身份：指纹/人脸、设备 PIN/图案（系统验证），或自设的应用锁密码，任一通过即可。设备无任何屏幕锁定且未设应用锁密码时不可用；关闭需先验证身份。</string>
+    <string name="settings_applock_pwd_title">应用锁密码</string>
+    <string name="settings_applock_pwd_set">已设置，可用密码解锁</string>
+    <string name="settings_applock_pwd_unset">未设置（可选，与系统验证并存）</string>
+    <string name="settings_applock_pwd_unset_required">未设置，设备无指纹与屏幕锁定，必须设置后才能开启</string>
+    <string name="settings_about_title">关于</string>
+    <string name="settings_about_desc">%1$s（%2$s） · %3$s\n本地 TOTP/HOTP/Steam 验证器，密钥 SQLCipher 加密存储。</string>
+    <string name="settings_about_licenses">查看第三方开源许可</string>
+    <string name="settings_group_account">账号</string>
+    <string name="settings_group_security">安全与隐私</string>
+    <string name="settings_group_data">数据与同步</string>
+    <string name="settings_group_prefs">偏好</string>
+    <string name="settings_group_about">关于</string>
+    <string name="settings_logout_title">退出登录</string>
+    <string name="settings_logout_subtitle">清除本机登录凭证，令牌功能可继续使用</string>
+    <string name="settings_language_title">语言</string>
+    <string name="settings_language_system">跟随系统</string>
+    <!-- 语言显示名用原生语言渲染（与系统设置一致），两种取值下均不翻译 -->
+    <string name="language_name_zh">简体中文</string>
+    <string name="language_name_en">English</string>
+
+    <!-- 登录 / 注册（P1 国际化） -->
+    <string name="auth_verify_title">二次验证</string>
+    <string name="auth_verify_subtitle">步骤 2 / 2 · 确认是您本人</string>
+    <string name="auth_app_subtitle">安全验证器</string>
+    <string name="auth_welcome_title">欢迎回来</string>
+    <string name="auth_welcome_desc">登录后可使用扫码确认登录等账号功能</string>
+    <string name="auth_account_label">用户名 / 已验证手机号</string>
+    <string name="auth_password_label">密码</string>
+    <string name="auth_show_password">显示密码</string>
+    <string name="auth_hide_password">隐藏密码</string>
+    <string name="auth_login_ing">登录中…</string>
+    <string name="auth_login_btn">登录</string>
+    <string name="auth_code_sent_title">验证码已发送</string>
+    <string name="auth_code_sent_to">已发送至 %1$s</string>
+    <string name="auth_unbound">未绑定</string>
+    <string name="auth_channel_phone">手机</string>
+    <string name="auth_channel_email">邮箱</string>
+    <string name="auth_channel_phone_caption">短信验证码</string>
+    <string name="auth_channel_email_caption">邮件验证码</string>
+    <string name="auth_phone_no">手机号</string>
+    <string name="auth_code_label">验证码</string>
+    <string name="auth_verify_ing">验证中…</string>
+    <string name="auth_verify_btn">验证并登录</string>
+    <string name="auth_resend_countdown">重新发送(%1$ds)</string>
+    <string name="auth_resend">重新发送</string>
+    <string name="auth_back">返回上一步</string>
+    <string name="auth_login_failed">登录失败</string>
+    <string name="auth_send_failed">发送失败</string>
+    <string name="auth_verify_failed">验证失败</string>
+    <string name="auth_register_title">创建账号</string>
+    <string name="auth_register_subtitle">注册后即可绑定验证令牌</string>
+    <string name="auth_register_section_basic">基本信息</string>
+    <string name="auth_username_label">用户名</string>
+    <string name="auth_register_section_verify">验证方式</string>
+    <string name="auth_get_code">获取验证码</string>
+    <string name="auth_extra_contact">备用联系方式（可选）</string>
+    <string name="auth_expand">展开</string>
+    <string name="auth_collapse">收起</string>
+    <string name="auth_register_ing">注册中…</string>
+    <string name="auth_register_btn">注册并登录</string>
+    <string name="auth_has_account">已有账号？</string>
+    <string name="auth_go_login">去登录</string>
+    <string name="auth_target_required">请填写邮箱或手机号</string>
+    <string name="auth_register_failed">注册失败</string>
+    <string name="auth_strength_weak">弱</string>
+    <string name="auth_strength_medium">中</string>
+    <string name="auth_strength_strong">强</string>
+    <string name="auth_strength_label">强度：%1$s</string>
+
+    <!-- 扫码页消息（P1 国际化） -->
+    <string name="scan_added_totp">验证器码已添加，请到出码页查看动态码，在 PC 端输入以完成绑定</string>
+    <string name="scan_added_duplicate">该验证器已存在，未重复添加</string>
+    <string name="scan_invalid_uri">无法解析该 otpauth URI</string>
+    <string name="scan_add_failed">添加验证器码失败</string>
+    <string name="scan_invalid_qr">二维码格式无效：%1$s</string>
+    <string name="scan_untrusted_origin">来源校验未通过，已拒绝此次登录请求，请确认二维码来源可信</string>
+    <string name="scan_login_failed">扫码登录失败</string>
+    <string name="scan_confirm_failed">确认登录失败</string>
+    <string name="scan_rejected_default">来源不在白名单内，已拒绝</string>
+    <string name="scan_failed_generic">操作失败</string>
+
+    <!-- 后端错误码词条（P1 国际化）：code → 资源映射见 ErrorCode -->
+    <string name="error_unknown">未知错误（%1$d）</string>
+    <string name="error_account_or_pwd_wrong">账号或密码错误 / 令牌已过期</string>
+    <string name="error_session_expired">登录状态已失效，请重新登录</string>
+    <string name="error_account_disabled">账号已被禁用或锁定</string>
+    <string name="error_no_2fa_channel">未绑定可用的二次验证方式</string>
+    <string name="error_rate_limit">操作过于频繁，请稍后再试</string>
+    <string name="error_invalid_params">请求参数非法</string>
+    <string name="error_phone_channel_unavailable">手机通道不可用</string>
+    <string name="error_sms_daily_limit">该号码今日短信已达上限</string>
+    <string name="error_username_taken">用户名已被占用</string>
+    <string name="error_contact_missing">缺少联系方式</string>
+    <string name="error_code_wrong">验证码错误或已过期</string>
+    <string name="error_gateway_fail">网关异常，请稍后重试</string>
+    <string name="error_qr_not_found">二维码无效或已失效，请 PC 端刷新后重试</string>
+    <string name="error_qr_expired">二维码已过期（120 秒），请 PC 端刷新后重试</string>
+    <string name="error_qr_confirmed">该二维码已被确认，请使用最新二维码</string>
+
+    <!-- 纯本地模式拦截指引（P1 国际化）：NetworkGate.blockMessageRes -->
+    <string name="net_block_update_check">纯本地模式下已关闭版本更新检查，请先在设置中关闭该模式</string>
+    <string name="net_block_apk_download">纯本地模式下已停止更新包下载，请先在设置中关闭该模式</string>
+    <string name="net_block_auth">纯本地模式下账号功能不可用（应用不再联网），请先在设置中关闭该模式</string>
+    <string name="net_block_cloud_backup">纯本地模式下云端备份已关闭。如需使用，请在「云备份」设置中开启「允许在纯本地模式下使用云端备份」</string>
+    <string name="net_block_github_auth">纯本地模式下 GitHub 授权不可用。如需使用，请先在「云备份」设置中放行云端备份</string>
+    <string name="net_block_backup_check">纯本地模式下仓库校验不可用。如需使用，请先在「云备份」设置中放行云端备份</string>
+    <string name="net_block_time_sync">纯本地模式下时间校对不可用，请先在设置中关闭该模式</string>
+
+    <!-- 主界面（P2 国际化）：底部导航 / 通用按钮 / 令牌列表 -->
+    <string name="nav_tokens">令牌</string>
+    <string name="nav_help">帮助</string>
+    <string name="nav_me">我的</string>
+    <string name="common_cancel">取消</string>
+    <string name="common_delete">删除</string>
+    <string name="common_close_cd">关闭</string>
+    <string name="common_got_it">知道了</string>
+    <string name="common_paste_cd">从剪贴板粘贴</string>
+    <string name="common_back_cd">返回</string>
+    <string name="scan_title">扫一扫</string>
+    <string name="codes_search_placeholder">搜索令牌或账户</string>
+    <string name="codes_add_cd">添加条目</string>
+    <string name="codes_tag_default">未定义标签</string>
+    <string name="codes_alias_label">名称</string>
+    <string name="codes_alias_empty_hint">留空则显示原名称</string>
+    <string name="codes_icon_section">头像图标</string>
+    <string name="codes_icon_auto">自动</string>
+    <string name="codes_icon_github">GitHub</string>
+    <string name="codes_icon_gitee">Gitee</string>
+    <string name="codes_icon_qq">QQ</string>
+    <string name="codes_icon_volcengine">火山引擎</string>
+    <string name="codes_icon_cloudflare">Cloudflare</string>
+    <string name="codes_icon_netlify">Netlify</string>
+    <string name="codes_icon_vercel">Vercel</string>
+    <string name="codes_icon_gitlab">GitLab</string>
+    <string name="codes_icon_bitbucket">Bitbucket</string>
+    <string name="codes_icon_digitalocean">DigitalOcean</string>
+    <string name="codes_icon_firebase">Firebase</string>
+    <string name="codes_icon_supabase">Supabase</string>
+    <string name="codes_icon_mongodb">MongoDB</string>
+    <string name="codes_icon_postgresql">PostgreSQL</string>
+    <string name="codes_icon_mysql">MySQL</string>
+    <string name="codes_icon_redis">Redis</string>
+    <string name="codes_icon_docker">Docker</string>
+    <string name="codes_icon_kubernetes">Kubernetes</string>
+    <string name="codes_icon_nginx">NGINX</string>
+    <string name="codes_icon_linux">Linux</string>
+    <string name="codes_icon_ubuntu">Ubuntu</string>
+    <string name="codes_icon_debian">Debian</string>
+    <string name="codes_icon_jetbrains">JetBrains</string>
+    <string name="codes_icon_figma">Figma</string>
+    <string name="codes_icon_notion">Notion</string>
+    <string name="codes_icon_anthropic">Anthropic</string>
+    <string name="codes_icon_zoom">Zoom</string>
+    <string name="codes_icon_apple">Apple</string>
+    <string name="codes_icon_meta">Meta</string>
+    <string name="codes_icon_facebook">Facebook</string>
+    <string name="codes_icon_instagram">Instagram</string>
+    <string name="codes_icon_x">X</string>
+    <string name="codes_icon_wechat">微信</string>
+    <string name="codes_icon_weibo">微博</string>
+    <string name="codes_icon_bilibili">哔哩哔哩</string>
+    <string name="codes_icon_zhihu">知乎</string>
+    <string name="codes_icon_tiktok">抖音 / TikTok</string>
+    <string name="codes_icon_steam">Steam</string>
+    <string name="codes_icon_discord">Discord</string>
+    <string name="codes_icon_spotify">Spotify</string>
+    <string name="codes_icon_alipay">支付宝</string>
+    <string name="codes_icon_paypal">PayPal</string>
+    <string name="codes_icon_stripe">Stripe</string>
+    <string name="codes_icon_shopify">Shopify</string>
+    <string name="codes_icon_wordpress">WordPress</string>
+    <string name="codes_icon_huawei">华为</string>
+    <string name="codes_icon_xiaomi">小米</string>
+    <string name="codes_icon_baidu">百度</string>
+    <string name="codes_icon_alibaba_cloud">阿里云</string>
+    <string name="codes_icon_dropbox">Dropbox</string>
+    <string name="codes_icon_openai">OpenAI</string>
+    <string name="codes_icon_slack">Slack</string>
+    <string name="codes_icon_canva">Canva</string>
+    <string name="codes_icon_adobe">Adobe</string>
+    <string name="codes_icon_oracle">Oracle</string>
+    <string name="codes_icon_heroku">Heroku</string>
+    <string name="codes_icon_microsoft_teams">Microsoft Teams</string>
+    <string name="codes_icon_tencent_cloud">腾讯云</string>
+    <string name="codes_icon_netease">网易</string>
+    <string name="codes_icon_dingtalk">钉钉</string>
+    <string name="codes_icon_feishu">飞书</string>
+    <string name="codes_icon_jd">京东</string>
+    <string name="codes_icon_google">Google</string>
+    <string name="codes_icon_microsoft">Microsoft</string>
+    <string name="codes_icon_amazon">Amazon</string>
+    <string name="codes_icon_person">人物</string>
+    <string name="codes_icon_public">地球</string>
+    <string name="codes_icon_shield">盾牌</string>
+    <string name="codes_icon_lock">锁</string>
+    <string name="codes_icon_cloud">云</string>
+    <string name="codes_icon_palette">调色板</string>
+    <string name="codes_icon_settings">设置</string>
+    <string name="codes_icon_schedule">日程</string>
+    <string name="codes_icon_description">文档</string>
+    <string name="codes_icon_translate">翻译</string>
+    <string name="codes_icon_qr">二维码</string>
+    <string name="codes_icon_check">对勾</string>
+    <string name="codes_tag_label">标签</string>
+    <string name="codes_tag_empty_hint">留空则显示为「%1$s」</string>
+    <string name="codes_tag_existing">已有标签</string>
+    <string name="codes_actions_save">保存</string>
+    <string name="codes_pinned">置顶</string>
+    <string name="codes_pin_label">置顶显示</string>
+    <string name="codes_filter_all">全部</string>
+    <string name="codes_filter_empty">没有符合条件的令牌</string>
+    <string name="codes_filter_clear">清除筛选</string>
+    <string name="codes_copied">已复制验证码</string>
+    <string name="codes_copied_hotp">已复制验证码，计数器已前进</string>
+    <string name="codes_hotp_counter">计数器</string>
+    <string name="codes_use_code">使用此码</string>
+    <string name="codes_expiring">即将刷新</string>
+    <string name="codes_tap_copy">长按复制</string>
+    <string name="codes_empty_title">还没有令牌</string>
+    <string name="codes_empty_desc">选择一种方式添加你的第一枚验证令牌</string>
+    <string name="codes_scan_add">扫码添加</string>
+    <string name="codes_scan_add_sub">扫 PC 端二维码</string>
+    <string name="codes_manual_add">手动输入</string>
+    <string name="codes_manual_add_sub">粘贴 Base32 密钥</string>
+    <string name="codes_entry_actions_title">令牌操作</string>
+    <!-- 令牌编辑独立页：标题 + 条目已不存在的空态出口 -->
+    <string name="codes_edit_title">编辑令牌</string>
+    <string name="codes_edit_not_found">令牌不存在或已被删除</string>
+    <string name="codes_refresh_in_fmt">%1$d 秒后刷新</string>
+    <string name="codes_delete_confirm_title">删除「%1$s」？</string>
+    <string name="codes_delete_confirm_text">本机令牌删除后无法撤销；已开启云备份时，历史备份文件不受影响。</string>
+    <string name="codes_fatal_title">令牌数据无法读取</string>
+    <string name="codes_logout_confirm_text">确定退出当前账号吗？本机令牌数据会保留，令牌功能可继续使用。</string>
+    <string name="codes_local_only_on_title">开启纯本地模式？</string>
+    <string name="codes_local_only_off_title">关闭纯本地模式？</string>
+    <string name="codes_local_only_on_desc">开启后，应用将不再联网：\n· 停止版本更新检查与更新包下载\n· 登录 / 注册 / 扫码确认不可用\n· 云端备份默认关闭（可在「云备份」设置中单独放行）\n· 令牌生成、应用锁、本机文件备份等本地功能不受影响\n\n这是应用层限制，不会影响设备上其它应用的网络。</string>
+    <string name="codes_local_only_off_desc">关闭后应用将恢复联网：\n· 恢复版本检查（启动时与每 24 小时）\n· 恢复登录 / 扫码 / 云端备份等联网功能\n·「允许在纯本地模式下使用云端备份」将复位为关闭</string>
+    <string name="codes_local_only_confirm_on">确认开启</string>
+    <string name="codes_local_only_confirm_off">确认关闭</string>
+    <string name="codes_local_only_on_toast">已开启纯本地模式，应用将不再联网</string>
+    <string name="codes_local_only_off_toast">已关闭纯本地模式，联网功能已恢复</string>
+
+    <!-- 添加验证条目弹窗（P2 国际化） -->
+    <string name="addentry_title">添加验证条目</string>
+    <string name="addentry_mode_manual">手动填写</string>
+    <string name="addentry_mode_link">粘贴链接</string>
+    <string name="addentry_section_basic">基本信息</string>
+    <string name="addentry_label_label">服务 / 账户</string>
+    <string name="addentry_label_placeholder">如 qingshu:admin</string>
+    <string name="addentry_secret_label">密钥 (Base32)</string>
+    <string name="addentry_secret_hint_empty">粘贴时自动容忍空格与大小写</string>
+    <string name="addentry_secret_valid">✓ 格式正确</string>
+    <string name="addentry_secret_invalid">含有非法 Base32 字符（仅 A-Z 2-7）</string>
+    <string name="addentry_show_secret">显示密钥</string>
+    <string name="addentry_hide_secret">隐藏密钥</string>
+    <string name="addentry_section_type">类型</string>
+    <string name="addentry_type_totp_desc">时间型</string>
+    <string name="addentry_type_hotp_desc">事件型</string>
+    <string name="addentry_type_steam_desc">5 位字母</string>
+    <string name="addentry_hotp_note">事件型码：无固定时间周期，每次点「使用此码」会复制当前码并将计数器 +1（RFC4226 语义）。</string>
+    <string name="addentry_advanced">高级参数</string>
+    <string name="addentry_summary">位数 %1$d · %2$s · %3$s</string>
+    <string name="addentry_summary_period">周期 %1$ds</string>
+    <string name="addentry_collapse">收起 ▲</string>
+    <string name="addentry_expand">展开 ▼</string>
+    <string name="addentry_digits_label">位数</string>
+    <string name="addentry_period_label">周期</string>
+    <string name="addentry_algo_label">算法</string>
+    <string name="addentry_add_btn">添加</string>
+    <string name="addentry_uri_label">otpauth:// 链接</string>
+    <string name="addentry_uri_unrecognized">无法识别的链接，应以 otpauth:// 开头</string>
+    <string name="addentry_uri_missing_secret">链接缺少 secret 参数</string>
+    <string name="addentry_uri_valid">识别成功：%1$s · %2$s</string>
+    <string name="addentry_scan_hint">也可以在「扫一扫」中直接扫描 PC 端二维码，链接会自动填入，无需手动复制。</string>
+    <string name="addentry_import_btn">导入</string>
+
+    <!-- 扫码页 UI 文案（P2 国际化） -->
+    <string name="scan_camera_permission">需要相机权限</string>
+    <string name="scan_scanning">扫码中…</string>
+    <string name="scan_align_qr">将二维码对准取景框</string>
+    <string name="scan_confirming">确认登录中…</string>
+    <string name="scan_confirmed">已确认登录</string>
+    <string name="scan_added_title">已添加验证器码</string>
+    <string name="scan_continue">继续扫描</string>
+    <string name="scan_rescan">重新扫描</string>
+    <string name="scan_back_to_scan">返回扫码</string>
+    <string name="scan_need_login_title">需要登录后才能扫码登录平台</string>
+    <string name="scan_need_login_desc">扫码确认登录会以你在「%1$s」的账号身份操作，请先登录本应用，登录后重新扫描二维码即可。</string>
+    <string name="scan_origin_label">来源：%1$s</string>
+    <string name="scan_confirm_login">确认登录</string>
+    <string name="scan_confirm_intro">你正在使用「%1$s」登录到以下网站/设备：</string>
+    <string name="scan_confirm_warning">请确认这是你本人操作的网站。若来源不熟悉，或并非你主动发起的登录，请点击「取消」，避免被钓鱼。</string>
+
+    <!-- 通用扫描能力（导入图片 / 文字模式 / 结果面板） -->
+    <string name="scan_import_image">导入图片</string>
+    <string name="scan_text_mode">文字模式</string>
+    <string name="scan_camera_mode">扫码模式</string>
+    <string name="scan_result_title">识别结果</string>
+    <string name="scan_copy">复制</string>
+    <string name="scan_copy_all">复制全部</string>
+    <string name="scan_export">导出</string>
+    <string name="scan_clear">清空</string>
+    <string name="scan_add_token">添加令牌</string>
+    <string name="scan_copied">已复制</string>
+    <string name="scan_exported">已导出到：%1$s</string>
+    <string name="scan_no_result">将二维码放入取景框，或导入图片 / 开启文字模式</string>
+    <string name="scan_add_token_ok">验证器码已添加</string>
+    <string name="scan_add_token_dup">该验证器已存在</string>
+    <string name="scan_add_token_fail">添加验证器码失败</string>
+    <string name="scan_kind_qr">二维码</string>
+    <string name="scan_kind_barcode">条码</string>
+    <string name="scan_kind_text">文字</string>
+    <string name="scan_kind_otpauth">验证器</string>
+    <string name="scan_links_title">提取的链接</string>
+
+    <!-- 应用内更新（P3 国际化）：升级抽屉 / 兜底引导 / 进度弹窗 / ViewModel toast -->
+    <string name="update_title">安全更新可用</string>
+    <string name="update_subtitle">v%1$s · 建议尽快升级</string>
+    <string name="update_changelog_default">本次更新提升了设备稳定性与安全性。</string>
+    <string name="update_now">立即升级</string>
+    <string name="update_later">稍后提醒</string>
+    <string name="update_retry">重新升级</string>
+    <string name="update_package_size">安装包 %1$d MB</string>
+    <string name="update_progress_downloading">%1$d%%  ·  资源下载中，请稍后…</string>
+    <string name="update_status_download_done">下载完成，正在准备安装…</string>
+    <string name="update_status_failed">升级失败，请检查网络后重试</string>
+    <string name="update_status_downloading">资源下载中，请稍后…</string>
+    <string name="update_status_connecting">正在连接服务器…</string>
+    <string name="update_fallback_title">更新服务器暂不可用</string>
+    <string name="update_fallback_desc">已尝试所有版本检查地址或下载地址，均无法连接（连接失败 / 超时 / 网络异常）。\n可前往官方下载页获取最新安装包。</string>
+    <string name="update_fallback_action">前往官方下载页</string>
+    <string name="update_later_retry">稍后重试</string>
+    <string name="update_toast_new_version">发现新版本 v%1$s，可在设置中手动升级</string>
+    <string name="update_toast_no_browser">无法打开浏览器，请手动访问 %1$s</string>
+    <string name="update_toast_check_failed">检查更新失败：%1$s</string>
+    <string name="update_toast_up_to_date">已是最新版本（当前 %1$s）</string>
+    <!-- 隐藏入口：升级抽屉顶部图标长按 3 秒切换备用下载源后的提示 -->
+    <string name="update_alt_source_switched">已切换下载源：%1$s</string>
+    <string name="update_alt_source_default">已恢复默认下载源</string>
+
+    <!-- 更新错误文案：qup 的 userMessage 硬编码中文，宿主按错误类型映射双语资源（方案 A） -->
+    <string name="update_err_server">服务器返回错误 %1$d，请稍后重试</string>
+    <string name="update_err_parse">版本信息格式错误，请联系服务端检查 version.json</string>
+    <string name="update_err_all_endpoints">所有版本检查地址均不可用，请检查网络后重试</string>
+    <string name="update_err_download">下载失败，请重试</string>
+    <string name="update_err_checksum_mismatch">更新包校验失败，文件已删除，请重新下载</string>
+    <string name="update_err_missing_checksum">更新包缺少校验信息，已取消安装，请联系服务端补充 fileSha256</string>
+    <string name="update_err_invalid_checksum">更新包校验信息无效（%1$s），已取消安装，请联系服务端修正</string>
+    <string name="update_err_apk_invalid">下载的文件不是有效的安装包，已删除，请重试</string>
+    <string name="update_err_apk_package_mismatch">更新包与本应用不匹配，已取消安装</string>
+    <string name="update_err_apk_version_mismatch">更新包版本与服务端声明不一致，已取消安装，请联系服务端检查</string>
+    <string name="update_err_apk_signature_mismatch">更新包签名与本应用不一致，已取消安装</string>
+    <string name="update_err_storage">存储空间不足：需要 %1$d MB，仅剩 %2$d MB</string>
+    <string name="update_err_install">安装失败：%1$s</string>
+    <string name="update_err_not_initialized">升级模块未初始化</string>
+    <string name="update_err_unknown">未知错误</string>
+    <!-- NetworkError 按 detail 分类，规则与 qup 一致 -->
+    <string name="update_err_net_wifi">当前不在 WiFi 下。请连接 WiFi 后重试，或在升级配置中关闭「仅 WiFi 下载」</string>
+    <string name="update_err_net_dns">域名无法解析，请检查更新地址是否正确；若为内网地址，需设备处于同一局域网或 VPN</string>
+    <string name="update_err_net_refused">服务器拒绝连接，请确认地址 / 端口是否正确</string>
+    <string name="update_err_net_timeout">连接超时，服务器不可达；若为内网地址，请确认设备在同一局域网</string>
+    <string name="update_err_net_ssl">HTTPS 证书校验失败；请确认地址确为 HTTPS 且证书有效（内网 HTTP 服务需改用 debug 包或放开明文）</string>
+    <string name="update_err_net_generic">网络异常，请检查连接后重试</string>
+    <string name="update_err_net_with_url">%1$s\n地址：%2$s</string>
+    <!-- ConfigError 中宿主已接管的固定场景（纯本地模式拦截） -->
+    <string name="update_err_cfg_local_only_check">宿主已禁止联网，已跳过版本检查</string>
+    <string name="update_err_cfg_local_only_download">宿主已禁止联网，已停止下载更新包</string>
+
+    <!-- 外观设置（P3 国际化）：主题色色板 / 深浅模式（外观标题复用 settings_appearance_title） -->
+    <string name="theme_color">主题色</string>
+    <string name="theme_mode_title">深浅模式</string>
+    <string name="theme_mode_system">跟随系统</string>
+    <string name="theme_mode_light">浅色</string>
+    <string name="theme_mode_dark">深色</string>
+    <string name="theme_preset_qingshu">青书青</string>
+    <string name="theme_preset_indigo">靛蓝</string>
+    <string name="theme_preset_sky">天青</string>
+    <string name="theme_preset_violet">紫罗兰</string>
+    <string name="theme_preset_rose">玫红</string>
+    <string name="theme_preset_forest">墨绿</string>
+    <!-- 十二季节色（设计稿 docs/UI设计稿.html 主题区块） -->
+    <string name="theme_preset_willow">柳绿</string>
+    <string name="theme_preset_peach">桃夭</string>
+    <string name="theme_preset_jade">青碧</string>
+    <string name="theme_preset_bamboo">竹青</string>
+    <string name="theme_preset_azure">晴空</string>
+    <string name="theme_preset_lilac">紫薇</string>
+    <string name="theme_preset_amber">桂金</string>
+    <string name="theme_preset_maple">枫赤</string>
+    <string name="theme_preset_chestnut">栗褐</string>
+    <string name="theme_preset_frost">霜蓝</string>
+    <string name="theme_preset_slate">黛青</string>
+    <string name="theme_preset_charcoal">玄灰</string>
+
+    <!-- 开源许可页（P3 国际化）。分组标题 / 专有协议名来自脚本生成的 ThirdPartyLicenses（中文源），
+         显示层在 LicensesScreen 按原文字符串映射到本词表，未命中则原样展示。 -->
+    <string name="licenses_title">开源许可</string>
+    <string name="licenses_total_count">共 %1$d 个第三方组件</string>
+    <string name="licenses_intro">本清单覆盖应用 release 包的全部第三方依赖（含传递依赖），协议名称取自各组件在 Maven 仓库的发布声明。标注「专有」的组件由 Google 提供，非开源许可，按相应服务条款分发。</string>
+    <string name="licenses_view_full">查看完整协议文本</string>
+    <string name="licenses_full_text_hint">完整协议文本已随应用内置，点击上方「查看完整协议文本」即可离线查看；也可访问各组件 Maven 仓库获取最新版本。</string>
+    <string name="licenses_summary_more">%1$s 等 %2$d 种</string>
+    <string name="license_group_kotlin">Kotlin 语言与官方库</string>
+    <string name="license_group_compose_mp">Compose 多平台运行时（JetBrains）</string>
+    <string name="license_group_square">网络与序列化（Square）</string>
+    <string name="license_group_google">Google 服务与 ML Kit</string>
+    <string name="license_group_theme">主题与配色</string>
+    <string name="license_group_db">数据库加密</string>
+    <string name="license_group_misc">其他开源库</string>
+    <string name="license_mlkit_tos">ML Kit 服务条款（专有）</string>
+    <string name="license_android_sdk_tos">Android SDK License（专有）</string>
+
+    <!-- 通用小词条（P4 国际化） -->
+    <string name="common_ok">确定</string>
+    <string name="common_password">密码</string>
+    <string name="common_busy">处理中…</string>
+
+    <!-- 云备份设置页（P4 国际化） -->
+    <string name="backup_intro">令牌加密后存入你自己的 GitHub / Gitee 仓库，不经过任何第三方服务器。同一个服务商可以添加多个仓库。</string>
+    <string name="backup_migration_title">本机加密方式已升级</string>
+    <string name="backup_migration_text">为提升安全性，本机加密方式已更新，此前保存在本机的备份密码与云仓库授权需要重新设置一次。你的云端备份文件和令牌数据均未改变：请在各仓库页重新输入备份密码、重新完成授权后即可继续使用。此提示仅显示一次。</string>
+    <string name="backup_migration_dismiss">我知道了</string>
+    <string name="backup_cloud_allow_title">允许在纯本地模式下使用云端备份</string>
+    <string name="backup_cloud_allow_allowed">已放行：纯本地模式下仍可手动备份 / 恢复（后台自动同步需另在各仓库页开启）</string>
+    <string name="backup_cloud_allow_blocked">当前为纯本地模式，云端备份已关闭。开启本项即可手动备份 / 恢复</string>
+    <string name="backup_cloud_allow_hint">仅在开启「纯本地模式」时生效；开启该模式时本项会被复位为关闭</string>
+    <string name="backup_repo_add">添加备份仓库</string>
+    <string name="backup_repo_delete_title">删除仓库「%1$s」？</string>
+    <string name="backup_repo_delete_text">将清除本机的仓库配置、本机保存的密码与运行期驱动。该服务商若再无其它仓库，授权令牌也会一并撤销。远端仓库里已有的备份文件不会被删除。</string>
+    <string name="backup_repo_delete_cd">删除该仓库</string>
+    <string name="backup_empty_title">还没有添加备份仓库</string>
+    <string name="backup_empty_desc">添加一个 GitHub 或 Gitee 仓库作为令牌的云端保管处，之后还可继续添加更多仓库。</string>
+    <string name="backup_repo_unset">未配置仓库</string>
+    <string name="backup_state_authorized">已授权</string>
+    <string name="backup_state_unauthorized">未授权</string>
+    <string name="backup_state_autosync">自动同步</string>
+    <string name="backup_state_manual">手动备份</string>
+    <string name="backup_state_unset">未配置</string>
+    <string name="backup_add_intro">选择服务商后填写仓库信息，同一服务商可添加多个仓库。</string>
+    <string name="backup_repo_count_badge">已有 %1$d 个</string>
+    <string name="backup_import_json_hint">或从 JSON 文件批量导入</string>
+    <string name="backup_import_json_title">导入 JSON 文件</string>
+    <string name="backup_import_json_desc">字段：name / type / repo / token / branch / dir，令牌与仓库一并导入</string>
+
+    <!-- 本机 .qsc 文件备份（P4 国际化） -->
+    <string name="backup_local_title">本机 .qsc 文件备份</string>
+    <string name="backup_local_desc">导出一个用备份密码加密的 .qsc 文件存到本机，不经过任何云端服务。恢复时默认只读取 .qsc 后缀的备份文件。</string>
+    <string name="backup_local_export">导出到本机（.qsc）</string>
+    <string name="backup_local_restore">从本机文件恢复（.qsc）</string>
+    <string name="backup_local_state_saved">本机已存密码</string>
+    <string name="backup_local_state_unset">未设置密码</string>
+    <string name="backup_local_busy">正在处理本机文件…</string>
+    <string name="backup_local_pwd_export">设置导出密码</string>
+    <string name="backup_local_pwd_restore">输入备份密码</string>
+
+    <!-- 备份密码组件（BackupCommon，P4 国际化） -->
+    <string name="backup_password_title">备份密码</string>
+    <string name="backup_pwd_state_saved">已保存本机</string>
+    <string name="backup_pwd_state_unset">未设置</string>
+    <string name="backup_pwd_desc">备份文件用该密码加密（密钥由密码派生，不依赖本机），换设备恢复时需再次输入。密码在本机以系统密钥加密保存，添加仓库时设置一次即可，之后备份与恢复无需重复输入。</string>
+    <string name="backup_pwd_change">修改密码</string>
+    <string name="backup_pwd_set">设置密码</string>
+    <string name="backup_pwd_clear">清除本机密码</string>
+    <string name="backup_pat_hint_gitee">粘贴 Gitee 私人令牌（Personal Access Token）</string>
+    <string name="backup_pat_hint_github">或粘贴 GitHub Personal Access Token</string>
+    <string name="backup_pat_save">保存令牌</string>
+    <string name="backup_pat_placeholder">ghp_... / gitee_...</string>
+    <string name="backup_browser_auth_title">在浏览器中授权</string>
+    <string name="backup_auth_step1">1. 打开下方网址：</string>
+    <string name="backup_auth_step2">2. 输入以下验证码：</string>
+    <string name="backup_copy_url_cd">复制网址</string>
+    <string name="backup_copy_code_cd">复制验证码</string>
+    <string name="backup_auth_waiting">正在等待授权…</string>
+    <string name="backup_pwd_reenter">再次输入</string>
+    <string name="backup_pwd_mismatch">两次输入不一致</string>
+    <string name="backup_pwd_dialog_restore">恢复密码</string>
+    <string name="backup_pwd_dialog_change">修改备份密码</string>
+    <string name="backup_pwd_dialog_set">设置备份密码</string>
+    <string name="backup_pwd_note_local">密码将加密保存在本机，之后备份与恢复无需再次输入；换设备恢复时需要重新输入。</string>
+
+    <!-- 仓库备份列表页（P4 国际化） -->
+    <string name="backup_config_cd">配置</string>
+    <string name="backup_config_title">%1$s · 配置</string>
+    <string name="backup_section_location">备份位置</string>
+    <string name="backup_info_repo">仓库</string>
+    <string name="backup_info_branch">分支</string>
+    <string name="backup_info_dir">目录</string>
+    <string name="backup_state_pwd_saved">密码已存本机</string>
+    <string name="backup_state_pwd_ask">每次输入密码</string>
+    <string name="backup_need_auth">尚未授权，无法读写该仓库。</string>
+    <string name="backup_need_config">尚未填写仓库（owner/repo）。</string>
+    <string name="backup_goto_config">去完成配置</string>
+    <string name="backup_section_actions">操作</string>
+    <string name="backup_action_backup_now">立即备份</string>
+    <string name="backup_action_restore_latest">恢复最近备份</string>
+    <string name="backup_refresh_list">刷新备份列表</string>
+    <string name="backup_list_loading_remote">正在读取远端备份列表…</string>
+    <string name="backup_section_list">备份列表（.qsc）</string>
+    <string name="backup_list_reading">正在读取…</string>
+    <string name="backup_list_empty">该仓库暂无备份文件。点击「立即备份」把本机令牌加密上传，文件名会带上备份时间（例如 2026-9-13-16-12-4.qsc）。</string>
+    <string name="backup_list_note">每次「立即备份」都会写成一份新的 .qsc 文件（文件名即备份时间），旧备份不会被覆盖，所以在列表里选任意一份都能恢复。列表只显示 .qsc 备份，仓库里的 README、其它 json 等无关文件不会出现。恢复按密钥去重后合并到本机，不会覆盖已有令牌。</string>
+    <string name="backup_delete_cloud_title">删除云端备份？</string>
+    <string name="backup_delete_cloud_text">将从仓库中删除文件：%1$s。此操作不可撤销。</string>
+    <string name="backup_restore_this_cd">恢复这份备份</string>
+    <string name="backup_file_type_qsc">加密备份</string>
+    <string name="backup_file_type_other">非 .qsc 文件</string>
+    <string name="backup_file_name_fmt">%1$s-%2$s-%3$s %4$s:%5$s:%6$s 备份</string>
+
+    <!-- 仓库配置页（P4 国际化） -->
+    <string name="backup_section_repo">仓库配置</string>
+    <string name="backup_to_provider">备份到 %1$s</string>
+    <string name="backup_field_name">名称（可自定）</string>
+    <string name="backup_field_name_ph">例如 工作令牌</string>
+    <string name="backup_field_repo">仓库（owner/repo）</string>
+    <string name="backup_field_repo_ph">例如 qingshu/backup</string>
+    <string name="backup_field_dir">目录（远端文件存放路径）</string>
+    <string name="backup_multi_repo_hint">同一个 %1$s 账号可以添加多个仓库，各自独立存放与恢复。</string>
+    <string name="backup_section_auth">授权</string>
+    <string name="backup_auth_as">已授权（%1$s）</string>
+    <string name="backup_revoke">撤销</string>
+    <string name="backup_browser_auth">使用浏览器授权</string>
+    <string name="backup_browser_auth_desc">将打开 GitHub 设备授权页，按提示输入验证码即可，无需填写密码。</string>
+    <string name="backup_token_validate_hint">保存令牌时会立刻校验一次：令牌无效或过期会马上提示，不会等到备份时才失败。</string>
+    <string name="backup_enable_title">启用云备份</string>
+    <string name="backup_enable_ready">联网时将自动同步令牌</string>
+    <string name="backup_enable_not_ready">请先完成授权并填写仓库</string>
+    <string name="backup_save_and_view">保存并查看备份列表</string>
+    <string name="backup_validating">正在校验仓库权限…</string>
+    <string name="backup_remove_repo">移除该仓库</string>
+    <string name="backup_remove_desc">移除只会删除本机配置、本机密码与授权令牌（同服务商下若无其它仓库），不会删除远端仓库中的备份文件。</string>
+    <string name="backup_remove_title">移除「%1$s」？</string>
+    <string name="backup_remove_text">将清除本机的仓库配置、本机保存的密码，以及该服务商的授权令牌。远端仓库中的备份文件不会被删除。</string>
+    <string name="backup_remove_confirm">移除</string>
+
+    <!-- 备份逻辑层消息（P5 国际化）：VM/Manager/TokenCheck/RepoImport 的用户可见提示 -->
+    <string name="backup_pwd_saved_local">备份密码已加密保存在本机</string>
+    <string name="backup_pwd_cleared">已清除本机保存的密码</string>
+    <string name="backup_enabled_on">已启用云备份，联网时将自动同步</string>
+    <string name="backup_enabled_off">已关闭云备份</string>
+    <string name="backup_gitee_use_pat">Gitee 请使用私人令牌授权</string>
+    <string name="backup_no_oauth_client">未配置 GitHub OAuth client_id，请改用 Personal Access Token</string>
+    <string name="backup_github_auth_ok">GitHub 授权成功</string>
+    <string name="backup_auth_failed_fmt">授权失败：%1$s</string>
+    <string name="backup_pat_empty">访问令牌不能为空</string>
+    <string name="backup_pat_verified_fmt">已验证 %1$s 令牌（账号 %2$s）</string>
+    <string name="backup_pat_check_failed">令牌校验失败</string>
+    <string name="backup_repo_check_failed">仓库校验失败</string>
+    <string name="backup_revoked">已撤销授权</string>
+    <string name="backup_list_load_failed_fmt">读取备份列表失败：%1$s</string>
+    <string name="backup_none_yet">该仓库还没有备份文件，请先点击「立即备份」</string>
+    <string name="backup_done_fmt">已备份 %1$d 个令牌到云端：%2$s</string>
+    <string name="backup_failed_fmt">备份失败：%1$s</string>
+    <string name="backup_generic_failed_fmt">云端操作失败：%1$s</string>
+    <string name="backup_restore_empty_fmt">「%1$s」里没有可恢复的令牌</string>
+    <string name="backup_restore_nothing_new">没有新的令牌可恢复（本机已存在）</string>
+    <string name="backup_saved_pwd_not_match">本机保存的密码无法解密这份备份</string>
+    <string name="backup_restore_wrong_pwd">恢复失败：密码错误或备份已损坏</string>
+    <string name="backup_restore_failed_fmt">恢复失败：%1$s</string>
+    <string name="backup_delete_done_fmt">已删除云端备份：%1$s</string>
+    <string name="backup_delete_failed_fmt">删除失败：%1$s</string>
+    <string name="backup_removed">已移除该备份仓库，远端仓库中的备份文件未被删除</string>
+    <string name="backup_pwd_hint_save_local">密码将加密保存在本机，之后备份无需再次输入。</string>
+    <string name="backup_pwd_hint_restore">请输入创建这份备份时使用的密码。</string>
+    <string name="backup_pwd_hint_restore_other">请输入创建这份备份时使用的其他密码。</string>
+    <string name="backup_local_exported_fmt">已导出 %1$d 个令牌到：%2$s</string>
+    <string name="backup_local_export_failed_fmt">导出失败：%1$s</string>
+    <string name="backup_local_pwd_cleared">已清除本机保存的导出密码</string>
+    <string name="backup_local_file_no_tokens">该文件里没有可恢复的令牌</string>
+    <string name="backup_local_pwd_hint_export">该密码用于加密导出的 .qsc 文件，将加密保存在本机，之后导出无需再次输入。</string>
+    <string name="backup_local_file_fallback">所选文件</string>
+    <string name="backup_repo_deleted_revoked_fmt">已删除仓库「%1$s」，该服务商已无其它仓库，授权已一并撤销</string>
+    <string name="backup_repo_deleted_fmt">已删除仓库「%1$s」，远端备份文件未被删除</string>
+    <string name="backup_import_read_failed">无法读取所选文件</string>
+    <string name="backup_import_dup_fmt">「%1$s」已存在，跳过</string>
+    <string name="backup_import_keep_token_fmt">%1$s 已授权，保留现有令牌（文件中的令牌未写入）</string>
+    <string name="backup_import_none">文件里没有可导入的仓库</string>
+    <string name="backup_import_done_fmt">已导入 %1$d 个仓库，授权令牌已一并保存</string>
+    <string name="backup_import_done2_fmt">导入完成：新增 %1$d 个，覆盖 %2$d 个</string>
+    <string name="backup_import_token_updated_fmt">%1$s 的授权令牌已按文件更新</string>
+    <string name="backup_import_partial_fmt">已导入 %1$d 个仓库；%2$s</string>
+    <string name="backup_import_empty_file">文件内容为空</string>
+    <string name="backup_import_not_json">不是有效的 JSON 仓库列表（应为对象数组）</string>
+    <string name="backup_import_item_not_obj_fmt">第 %1$d 项不是对象，已跳过</string>
+    <string name="backup_import_bad_provider_fmt">第 %1$d 项：不支持的服务商「%2$s」（仅支持 github / gitee），已跳过</string>
+    <string name="backup_import_bad_repo_fmt">第 %1$d 项：仓库格式应为 owner/repo，已跳过</string>
+    <string name="backup_import_no_token_fmt">第 %1$d 项：缺少 token（访问令牌），已跳过</string>
+    <string name="backup_import_decrypt_title">输入导出口令</string>
+    <string name="backup_import_decrypt_desc">该配置文件已加密，请输入导出时设置的口令以解密。</string>
+    <string name="backup_import_wrong_pass">口令错误，无法解密该文件</string>
+    <string name="backup_export_json_title">导出 JSON 配置文件</string>
+    <string name="backup_export_json_desc">将已授权的备份仓库配置（含访问令牌）导出为 JSON 文件，可再次导入还原。建议加密保存。</string>
+    <string name="backup_export_passphrase_hint">加密口令（务必牢记，遗忘将无法重新导入）</string>
+    <string name="backup_export_plain_switch">以明文导出（不安全）</string>
+    <string name="backup_export_plain_warn">明文文件包含访问令牌，请勿保存在不安全的位置。</string>
+    <string name="backup_export_confirm">导出</string>
+    <string name="backup_export_none">没有已授权的仓库可导出</string>
+    <string name="backup_export_done">已导出配置文件</string>
+    <string name="backup_export_write_failed">导出文件写入失败</string>
+
+    <!-- 导入/导出进度提示 -->
+    <string name="backup_progress_title">处理中</string>
+    <string name="backup_progress_read_file">读取文件…</string>
+    <string name="backup_progress_decrypt">解密数据…</string>
+    <string name="backup_progress_parse">解析数据…</string>
+    <string name="backup_progress_merge">合并仓库配置…</string>
+    <string name="backup_progress_build_config">生成配置文件…</string>
+    <string name="backup_progress_write">写入文件…</string>
+    <string name="backup_progress_prepare">准备备份…</string>
+    <string name="backup_progress_encrypt_write">加密并写入…</string>
+    <string name="backup_progress_upload">上传备份…</string>
+    <string name="backup_progress_download">下载并解密备份…</string>
+    <string name="backup_progress_restore">还原令牌…</string>
+
+    <!-- 云备份帮助 -->
+    <string name="backup_help_cd">云备份帮助</string>
+    <string name="backup_help_title">云备份使用守则</string>
+    <string name="backup_help_rules_title">使用守则</string>
+    <string name="backup_help_rules_content">• 每个仓库是独立配置：先选服务商添加仓库，填写 owner/repo 与分支，再完成授权（PAT 或浏览器授权）。\n• 备份密码用于加密备份文件：首次备份时设置一次并加密保存在本机，换机恢复需输入同一密码。\n• 导出 JSON 配置仅包含已授权仓库及其访问令牌，请妥善保管；加密导出的文件需输入口令才能还原。\n• 导入 JSON 采用覆盖合并：与现有仓库「服务商 + 仓库路径」相同的条目将被覆盖（含令牌），其余作为新增追加。\n• 云端备份与本机 .qsc 文件共用同一加密格式，可互相恢复；云端自动保留最近 5 份。</string>
+    <string name="backup_help_json_title">JSON 配置文件示例</string>
+    <string name="backup_help_fields_title">字段说明</string>
+    <string name="backup_help_fields_content">• name — 显示名称，可空，为空时显示仓库路径\n• type（或 provider）— 服务商：github / gitee，不区分大小写\n• repo — 仓库路径 owner/repo，必填\n• token — 访问令牌（PAT），必填；导入时按文件覆盖现有令牌\n• branch — 分支名，缺省 main\n• dir — 远端目录，缺省 /qingshu-backup</string>
+    <string name="backup_token_http_401">令牌无效或已过期（HTTP 401），请重新生成访问令牌</string>
+    <string name="backup_token_http_403">令牌被拒绝（HTTP 403），请确认令牌具备仓库文件读写权限</string>
+    <string name="backup_token_http_403_detail_fmt">令牌被拒绝（HTTP 403）：%1$s</string>
+    <string name="backup_token_http_404">仓库或分支不存在，或令牌无权访问（HTTP 404）</string>
+    <string name="backup_http_fmt">%1$s 返回 HTTP %2$d</string>
+    <string name="backup_http_detail_fmt">%1$s 返回 HTTP %2$d：%3$s</string>
+    <string name="backup_conn_failed_fmt">无法连接 %1$s：%2$s</string>
+    <string name="backup_repo_parse_failed">仓库信息解析失败，请确认仓库地址（owner/repo）</string>
+    <string name="backup_repo_readonly_fmt">该令牌对 %1$s 只有只读权限，无法写入备份。请改用具备仓库写权限的令牌</string>
+    <string name="backup_branch_missing_fmt">分支「%1$s」不存在，请检查分支名</string>
+    <string name="backup_repo_ok_private_fmt">仓库可读写（私有仓库，分支 %1$s）</string>
+    <string name="backup_repo_ok_public_fmt">仓库可读写（公开仓库，分支 %1$s）</string>
+    <string name="backup_provider_unsupported_fmt">暂不支持的服务商：%1$s</string>
+    <string name="backup_write_rejected">该令牌可以读取仓库，但写入被拒绝。请确认令牌具备仓库文件写权限（GitHub 需要 repo 或 Contents: Read and write；Gitee 需要 projects 权限），并确认网络环境没有拦截写入请求。</string>
+    <string name="backup_check_net_perm">请检查网络与仓库权限后重试</string>
+    <string name="backup_no_token_fmt">未找到 %1$s 的授权令牌，请先完成授权</string>
+    <string name="backup_local_write_failed">无法写入所选文件</string>
+    <string name="backup_local_read_failed">无法读取所选文件</string>
+    <string name="backup_local_file_empty">所选文件为空</string>
+    <string name="backup_local_not_qsc">该文件不是青枢备份文件（.qsc）</string>
+    <string name="backup_auth_rejected_fmt">授权被拒绝（HTTP %1$d），请重新授权或更换访问令牌</string>
+    <string name="backup_http_status_fmt">远端返回 HTTP %1$d，请检查仓库是否存在、分支与目录是否正确</string>
+
+    <!-- 应用锁（auth）：解锁双通道——系统验证（指纹/脸/设备 PIN 图案）+ 应用锁密码（App 本地校验），并存 -->
+    <string name="applock_prompt_title">应用已锁定</string>
+    <string name="applock_prompt_subtitle">请验证身份以继续使用</string>
+    <string name="applock_auth_unavailable_fmt">身份验证暂不可用：%1$s</string>
+    <string name="applock_prompt_unavailable">无法唤起身份验证</string>
+    <string name="applock_verify_title">验证身份</string>
+    <string name="applock_verify_subtitle">请验证指纹或设备密码以继续</string>
+    <string name="applock_locked">已锁定</string>
+    <string name="applock_verify_to_continue">验证身份以继续使用</string>
+    <string name="applock_password_label">应用锁密码</string>
+    <string name="applock_password_confirm">确定</string>
+    <string name="applock_password_wrong">密码错误，请重试</string>
+    <string name="applock_use_system_auth">指纹 / 设备密码解锁</string>
+    <string name="applock_or">或</string>
+    <string name="applock_pwd_dialog_set">设置应用锁密码</string>
+    <string name="applock_pwd_dialog_change">修改应用锁密码</string>
+    <string name="applock_pwd_dialog_verify">输入应用锁密码</string>
+    <string name="applock_pwd_current">当前密码</string>
+    <string name="applock_pwd_new">新密码</string>
+    <string name="applock_pwd_reenter">再次输入新密码</string>
+    <string name="applock_pwd_mismatch">两次输入的密码不一致</string>
+    <string name="applock_pwd_too_short">密码至少 %1$d 位</string>
+    <string name="applock_pwd_current_wrong">当前密码错误</string>
+    <string name="applock_pwd_use_system_auth">改用指纹 / 设备密码验证</string>
+
+    <!-- 升级 toast（ValidatorApp） -->
+    <string name="update_toast_failed_fmt">升级失败：%1$s</string>
+    <string name="update_toast_download_failed_fmt">下载失败：%1$s</string>
+    <string name="update_toast_install_open_failed_fmt">无法唤起安装界面：%1$s</string>
+
+    <!-- 数据库打开失败（TotpRepository） -->
+    <string name="repo_fatal_error_fmt">本机令牌数据无法读取（数据库版本不兼容，%1$s）。为保护数据未做任何清除，请升级 App 后重试。</string>
+    <!-- 悬浮入口（最小化后状态栏附近常驻入口） -->
+    <string name="floating_entry_channel_name">身份验证器状态</string>
+    <string name="floating_entry_channel_desc">青数身份验证器前台服务常驻通道，展示防护状态</string>
+    <string name="floating_entry_title">青数身份验证器</string>
+    <string name="floating_entry_status_protected">防护中</string>
+    <string name="floating_entry_status_scanning">正在扫描…</string>
+    <string name="floating_entry_status_risk_fmt">发现 %1$d 项风险，点按处理</string>
+    <string name="floating_entry_status_risk_big_fmt">发现 %1$d 项待处理风险，点按进入身份验证器处理。</string>
+
+    <!-- 悬浮入口（状态栏常驻） -->
+    <string name="floating_entry_settings_title">悬浮入口</string>
+    <string name="floating_entry_settings_subtitle_on">已开启 · 最小化后状态栏附近显示安全标识</string>
+    <string name="floating_entry_settings_subtitle_off">最小化后状态栏附近显示安全标识</string>
+    <string name="floating_badge_title">悬浮徽标</string>
+    <string name="floating_badge_subtitle">在屏幕边缘显示可拖拽的悬浮球；关闭后仅保留状态栏常驻通知</string>
+    <string name="floating_entry_perm_title">需要悬浮窗权限</string>
+    <string name="floating_entry_perm_desc">身份验证器需在状态栏附近显示悬浮标识，请在系统设置中开启“在其他应用上层显示”。未授权时将以常驻通知形式呈现安全状态。</string>
+    <string name="floating_entry_perm_go">去开启</string>
+    <string name="floating_entry_enabled_degraded">已开启（通知模式）· 未授权悬浮窗，已在通知栏显示安全状态</string>
+
+    <!-- 悬浮入口展开面板 -->
+    <string name="floating_entry_panel_title">青数身份验证器</string>
+    <string name="floating_entry_panel_open">打开完整身份验证器</string>
+    <string name="floating_entry_panel_status_protected">防护中</string>
+    <string name="floating_entry_panel_status_scanning">正在扫描…</string>
+    <string name="floating_entry_panel_status_risk_fmt">发现 %1$d 项风险</string>
+    <string name="floating_entry_panel_detail">待处理风险 %1$d · 扫描中 %2$s</string>
+    <string name="floating_entry_hint_open_app">点击打开身份验证器</string>
+    <string name="floating_entry_panel_risks_title">待处理项</string>
+
+    <!-- 具体风险项（由 SecurityStatusAggregator 推导，与 RiskKind 一一对应） -->
+    <string name="floating_risk_applock">应用锁未开启（设备无锁屏防护）</string>
+    <string name="floating_risk_update">存在可升级版本（已过时）</string>
+    <string name="floating_risk_db">令牌库读取失败（数据不可用）</string>
+    <string name="floating_risk_backup">未启用云备份（存在数据丢失风险）</string>
+
+    <!-- 各厂商悬浮窗授权路径指引（由 FloatingEntryController.overlayPermissionGuide 按设备厂商选取） -->
+    <string name="floating_entry_perm_brand_hint">不同品牌授权入口位置不同，以下为参考路径：</string>
+    <string name="floating_vendor_xiaomi">小米 / Redmi（MIUI / HyperOS）：\n1. 系统「设置 → 应用设置 → 授权管理 → 应用权限管理」；\n2. 找到「青数身份验证器」，进入「显示悬浮窗 / 悬浮窗」，选择「允许」；\n3. 若仍不显示，请同时在「后台弹出界面 / 后台运行权限」中开启本应用。</string>
+    <string name="floating_vendor_huawei">华为 / 荣耀（EMUI / HarmonyOS）：\n1. 系统「设置 → 应用和服务 → 权限管理」；\n2. 找到「青数身份验证器」，点击「悬浮窗」并选择「允许」；\n3. 部分机型需在「设置 → 应用启动管理」中关闭自动管理并允许后台活动。</string>
+    <string name="floating_vendor_oppo">OPPO / 一加 / realme（ColorOS）：\n1. 系统「设置 → 应用 → 应用管理」，找到「青数身份验证器」；\n2. 点击「权限 → 悬浮窗」设为「允许」；\n3. 在「电池 → 耗电保护」中允许后台运行。若找不到，可在「手机管家 → 权限隐私 → 悬浮窗」中授权。</string>
+    <string name="floating_vendor_vivo">vivo / iQOO（OriginOS / Funtouch）：\n1. 系统「设置 → 应用与权限 → 权限管理」；\n2. 找到「青数身份验证器」，点击「悬浮窗」设为「允许」；\n3. 在「电池 → 后台耗电管理」中设为「允许后台高耗电」。</string>
+    <string name="floating_vendor_samsung">三星（One UI）：\n1. 系统「设置 → 应用程序 → 青数身份验证器 → 权限」；\n2. 点击「出现在其他应用上 / 悬浮窗」开启开关；\n3. 在「电池 → 后台使用限制」中设为「从不休眠」。三星原生系统通常直接进入系统悬浮窗设置页即可授权。</string>
+    <string name="floating_vendor_meizu">魅族（Flyme）：\n1. 系统「设置 → 应用管理 → 青数身份验证器 → 权限管理」；\n2. 找到「悬浮窗」并设为「允许」。\n也可在「手机管家 → 权限管理 → 悬浮窗」中授权。</string>
+    <string name="floating_vendor_generic">该品牌未单独适配，请按以下通用路径授权：\n1. 系统「设置 → 应用 → 青数身份验证器 → 权限」中找到「悬浮窗 / 显示在其他应用上 / 出现在其他应用上」；\n2. 将其设为「允许」；\n3. 如需后台常驻，请在电池 / 省电设置中允许本应用后台运行。</string>
+
+    <!-- 应用配置查看页（「我的 → 关于」长按 10 秒进入的隐藏入口） -->
+    <string name="config_viewer_title">应用配置</string>
+    <string name="config_viewer_section_app">应用</string>
+    <string name="config_viewer_section_network">网络</string>
+    <string name="config_viewer_section_update">升级模块</string>
+    <string name="config_viewer_section_security">安全校验（构建期锁定）</string>
+    <string name="config_viewer_section_runtime">运行时设置</string>
+    <string name="config_viewer_section_backup">云备份</string>
+    <string name="config_viewer_hold_hint">继续按住查看全部配置（%1$d 秒）</string>
+    <string name="config_viewer_masked">（已隐藏）</string>
+    <string name="config_viewer_not_set">（未配置）</string>
+    <string name="config_viewer_on">开启</string>
+    <string name="config_viewer_off">关闭</string>
+    <string name="config_viewer_lang_system">跟随系统</string>
+    <string name="config_item_version">应用版本</string>
+    <string name="config_item_version_code">版本号（versionCode）</string>
+    <string name="config_item_package">包名</string>
+    <string name="config_item_build_type">构建类型</string>
+    <string name="config_item_debug">调试模式</string>
+    <string name="config_item_config_viewer">配置查看页开关</string>
+    <string name="config_item_base_url">后端 API 地址</string>
+    <string name="config_item_require_https">强制 HTTPS（禁明文）</string>
+    <string name="config_item_github_api">GitHub API 基地址</string>
+    <string name="config_item_gitee_api">Gitee API 基地址</string>
+    <string name="config_item_update_urls">版本检查地址（按序故障转移）</string>
+    <string name="config_item_official_site">官方下载页</string>
+    <string name="config_item_cdn_base">CDN 基地址（下载地址拼接）</string>
+    <string name="config_item_cdn_fallback">CDN 兜底基地址（下载末位兜底）</string>
+    <string name="config_item_check_interval">版本检查间隔（小时）</string>
+    <string name="config_item_force_update">强制更新开关</string>
+    <string name="config_item_bg_check">后台检查更新</string>
+    <string name="config_item_wifi_only">仅 Wi-Fi 下载</string>
+    <string name="config_item_download_threads">下载线程数（分段下载）</string>
+    <string name="config_item_download_resume">断点续传（仅单线程）</string>
+    <string name="config_item_alt_downloads">备用下载源（隐藏入口）</string>
+    <string name="config_item_checksum">更新包摘要校验</string>
+    <string name="config_item_identity">更新包包名校验</string>
+    <string name="config_item_signature">更新包签名校验</string>
+    <string name="config_item_theme_mode">深浅模式</string>
+    <string name="config_item_theme_seed">主题种子色</string>
+    <string name="config_item_language">应用语言</string>
+    <string name="config_item_local_only">纯本地模式</string>
+    <string name="config_item_allow_cloud">允许云备份</string>
+    <string name="config_item_app_lock">应用锁</string>
+    <string name="config_item_password_set">已设置锁屏密码</string>
+    <string name="config_item_system_auth">系统生物识别可用</string>
+    <string name="config_item_backup_repos">已配置云备份仓库数</string>
+    <string name="config_item_backup_enabled">启用中的云备份仓库数</string>
+</resources>

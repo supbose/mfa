@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 全局配置：集中管理可在不改代码情况下调整的运行时参数 -->
+<resources>
+    <!-- qup 在线升级：版本检查接口地址已迁移到 gradle.properties 的 QSC_UPDATE_SERVER_URL
+         （由 BuildConfig.UPDATE_SERVER_URL 注入，命令行可用 -P 临时覆盖），此处不再配置。
+         候选地址（均需返回 qup 约定的 VersionInfo JSON：
+         versionCode / versionName / downloadUrl / changelog / isForceUpdate / fileSha256 / fileSize）：
+         https://api.qcsm.ccwu.cc/qsc/version.json
+         https://qsc.cdn.qcsm.ltd/version.json
+         https://supbose.github.io/json-api/qsc/version.json -->
+
+    <!-- 扫码登录可信来源白名单（防钓鱼中继攻击）。
+         多个来源用逗号或空白分隔，形如 scheme://host[:port]（默认端口可省略）。
+         本端后端来源（由 BuildConfig.BASE_URL 推导）自动加入，无需在此重复填写。
+         留空则仅信任本端后端来源；debug 构建额外放行回环与私有网段。
+         生产环境务必填入实际 PC 站点域名，例如：
+         https://auth.qingshu.com,https://login.qingshu.com -->
+    <string name="qr_trusted_origins" translatable="false"></string>
+</resources>

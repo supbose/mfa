@@ -1,0 +1,66 @@
+# gradle.properties 模板：复制为 gradle.properties 后按需填写。
+#
+# 敏感项（【敏感】标注）不要提交到仓库：
+#   - 本地开发：写入用户级 gradle.properties（Windows: C:\Users\<你>\.gradle\gradle.properties）
+#   - CI 构建：由密钥仓库以 ORG_GRADLE_PROJECT_* 环境变量注入（Gradle 原生支持该前缀覆盖）
+#
+# Gradle 属性合并优先级（高 -> 低）：命令行 > ORG_GRADLE_PROJECT_* 环境变量 >
+# 用户级 gradle.properties > 项目 gradle.properties。敏感项放用户级或环境变量即可生效。
+
+# ---- 通用构建配置 ----
+org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8
+org.gradle.caching=true
+org.gradle.parallel=true
+android.useAndroidX=true
+android.nonTransitiveRClass=true
+kotlin.code.style=official
+
+# ---- 应用配置 ----
+# 后端 API 地址（协议默认不限：http / https 都能用于 release 构建）
+QSC_BASE_URL=http://your-server.example.com:61101/api/v1/
+# 传输协议严格模式（可选，默认关闭 = 允许 http）：
+# 置 true 后 release 构建要求 QSC_BASE_URL 必须为 https（否则 fail），并禁止明文流量
+#QSC_REQUIRE_HTTPS=true
+# 版本检查接口地址（逗号分隔，支持故障转移；可选方括号包裹）
+# 发版支持 key.yml 注入：下面 4 个 URL 项（QSC_UPDATE_SERVER_URLS / QSC_UPDATE_SERVER_URL_FALLBACK /
+# QSC_OFFICIAL_SITE_URL / QSC_OFFICIAL_SITE_URL_FALLBACK）均可用同名环境变量覆盖（脚本自动转 -P）
+QSC_UPDATE_SERVER_URLS=[https://qsc.us.ci/update/version.json,https://supbose.github.io/qsc/update/version.json,https://qsc.cdn.qcsm.ltd/version.json]
+# 版本检查接口最终兜底地址：未配置主/列表地址时默认使用
+QSC_UPDATE_SERVER_URL_FALLBACK=https://supbose.github.io/qsc/update/version.json
+# 官方下载页地址（全部检查地址不可用时的兜底入口）
+QSC_OFFICIAL_SITE_URL=https://supbose.github.io/qsc/
+# 官方下载页最终兜底地址：未配置 QSC_OFFICIAL_SITE_URL 时默认使用
+QSC_OFFICIAL_SITE_URL_FALLBACK=https://supbose.github.io/qsc/
+# 备用下载源（隐藏入口，逗号分隔/可选方括号，默认空=关闭）：
+# 升级抽屉顶部图标长按 3 秒循环切换并立即下载。支持 key.yml 注入同名环境变量。
+# 两种形态：含 :// 的完整 APK URL 原样用；否则当 CDN 基地址拼 version.json 文件名（自动补 https）。
+#QSC_ALT_DOWNLOAD_URLS=[https://backup1.example.com/down/,https://backup2.example.com/app-1.7.33.apk]
+# 云备份令牌预检：GitHub / Gitee API 基地址（一般无需改动，私有化部署可覆盖）
+QSC_GITHUB_API_URL=https://api.github.com
+QSC_GITEE_API_URL=https://gitee.com/api/v5
+# 应用版本名（发版流程由 scripts/package_release.py 管理）
+QSC_VERSION_NAME=1.0.14
+# 应用版本号（默认由版本名派生：major*10000 + minor*100 + patch，一般无需手填）
+#QSC_VERSION_CODE=10014
+
+# ---- 升级模块行为开关（A 类，全变体同值；注释掉即用默认值）----
+# 后台周期检查间隔（小时，默认 24）
+#QSC_UPDATE_CHECK_INTERVAL_HOURS=24
+# 是否响应服务端下发的强制升级标记（默认 true；设为 false 时强制更新降级为普通提示）
+QSC_UPDATE_ENABLE_FORCE=true
+# 是否调度后台周期版本检查（默认 true）
+#QSC_UPDATE_ENABLE_BACKGROUND_CHECK=true
+# 是否仅 WiFi 下自动下载（默认 true）
+#QSC_UPDATE_WIFI_ONLY_DOWNLOAD=true
+# APK 下载线程数（默认 3；1=单线程，内部 clamp [1,8]）
+#QSC_DOWNLOAD_THREADS=3
+# 是否启用断点续传（默认 true；仅 DOWNLOAD_THREADS=1 时生效，需服务端返回 ETag）
+ORG_GRADLE_PROJECT_QSC_DOWNLOAD_ENABLE_RESUME=true
+
+# ---- 发布签名（可选，opt-in）----
+# 四项齐全时 release 构建自动签名。FILE / ALIAS 非敏感，仓库 gradle.properties 已含默认值。
+# 【敏感】两个口令不提交，本地或 CI 注入；PKCS12 格式下两者相同。
+#QSC_KEYSTORE_FILE=keystore/android202691318649/android.keystore
+#QSC_KEYSTORE_KEY_ALIAS=com.qingshu.securitycenter
+#QSC_KEYSTORE_PASSWORD=<keystore 口令>
+#QSC_KEYSTORE_KEY_PASSWORD=<key 口令，PKCS12 下与 keystore 口令一致>

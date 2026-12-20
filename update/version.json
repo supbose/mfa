@@ -1,0 +1,10 @@
+{
+  "versionCode": 10740,
+  "versionName": "1.7.40",
+  "downloadUrl": "app-1.7.40.apk",
+  "changelog": "CI: 更新 CI 配置中的仓库地址与令牌变量",
+  "isForceUpdate": false,
+  "fileSha256": "ca67fee3dff4f4594306093cba33aa4b8f199693771bace80546bcc9ef8a4e3d",
+  "fileSize": 13058243,
+  "autoUpdate": true
+}

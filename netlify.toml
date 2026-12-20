@@ -1,0 +1,15 @@
+# mfa 静态站 Netlify 配置
+#
+# mfa 仓库同时承载 qsc 源码镜像与 update/ 发版产物（app-*.apk、version.json）。
+# 本站点只发布 public/ 目录：update/ 与源码都不会被 Netlify 对外发布。
+# Netlify 没有「排除文件」字段，用 publish 指向专用目录是最干净、最可靠的做法。
+#
+# public/ 与 netlify.toml 本身都是 qsc 的 tracked 文件，由发版流水线
+# （.cnb.yml 的「同步源码与产物到 GitHub」stage）镜像到 mfa 仓库根，
+# 提交后随下次发版一起同步过去，无需在 mfa 侧手改。
+
+[build]
+  # 纯静态站，无需构建命令
+  command = ""
+  # 只发布 public/；update/ 与源码不进入站点
+  publish = "public"

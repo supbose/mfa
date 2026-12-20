@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <!-- qup 在线升级：允许安装应用内下载的 APK（系统安装器授予，无需运行时权限） -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <!-- 悬浮入口：前台服务常驻 + 系统悬浮窗（最小化后状态栏附近入口） -->
+    <!-- FOREGROUND_SERVICE / FOREGROUND_SERVICE_SPECIAL_USE：API 34+ 前台服务类型所需，
+         缺 specialUse 权限时 startForeground() 直接抛 SecurityException -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <!-- SYSTEM_ALERT_WINDOW：绘制系统悬浮窗（阶段 3 接入徽标），需用户去设置页手动授予 -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <!-- POST_NOTIFICATIONS：前台服务常驻通知（API 33+ 运行时申请） -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <uses-feature
+        android:name="android.hardware.camera.any"
+        android:required="false" />
+
+    <application
+        android:name=".ValidatorApp"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.ValidatorApp"
+        android:networkSecurityConfig="@xml/${networkSecurityConfig}"
+        android:localeConfig="@xml/locales_config"
+        >
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.ValidatorApp">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 应用级国际化（P0）：autoStoreLocales 让 appcompat 在 API 26-32 上自动持久化
+             setApplicationLocales 的选择（API 33+ 由系统 LocaleManager 托管，本声明不参与） -->
+        <service
+            android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
+            android:enabled="false"
+            android:exported="false">
+            <meta-data
+                android:name="autoStoreLocales"
+                android:value="true" />
+        </service>
+        <!-- 悬浮入口：最小化后常驻的状态栏附近入口（前台服务承载，详见设计规格） -->
+        <service
+            android:name=".floating.FloatingEntryService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.foregroundServiceType"
+                android:value="安全中心常驻状态入口：在状态栏附近展示防护状态并支持一键展开安全中心面板" />
+        </service>
+    </application>
+
+</manifest>

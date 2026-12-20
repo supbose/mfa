@@ -1,0 +1,11 @@
+<!-- 安全状态标识（盾形，Material 风格简化路径，Apache-2.0 兼容）：
+     用作悬浮入口前台服务通知的小图标；通知栏按通道色着色，此处填黑做遮罩。 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M12,1L3,5V11C3,16.55 6.84,21.74 12,23C17.16,21.74 21,16.55 21,11V5L12,1Z" />
+</vector>

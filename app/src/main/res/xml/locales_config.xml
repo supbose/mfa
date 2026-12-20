@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 13+ 系统设置「应用语言」入口支持的语言清单（application/localeConfig 引用）。
+     与 values/（默认中文）+ values-en/ 资源目录保持一致；新增语言需同步三处。 -->
+<locale-config xmlns:android="http://schemas.android.com/apk/res/android">
+    <locale android:name="zh-CN" />
+    <locale android:name="en" />
+</locale-config>

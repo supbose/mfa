@@ -1,0 +1,18 @@
+{
+  "author": "supbose",
+  "description": "",
+  "keywords": [],
+  "license": "Apache-2.0",
+  "name": "qsc",
+  "scripts": {
+    "build": "./gradlew assembleRelease",
+    "debug": "./gradlew assembleDebug",
+    "emulator": "python scripts/run_on_emulator.py",
+    "emulatorBuild": "python scripts/run_on_emulator.py --build",
+    "emulatorList": "python scripts/run_on_emulator.py --list-avds",
+    "emulatorNoInstall": "python scripts/run_on_emulator.py --no-install",
+    "libsBuild": "python build_aars.py"
+  },
+  "type": "module",
+  "version": "1.7.40"
+}

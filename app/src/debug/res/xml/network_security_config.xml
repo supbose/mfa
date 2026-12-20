@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- debug 构建专用：放开明文（HTTP），方便内网 http://192.168.x.x / 模拟器 10.0.2.2 联调。
+     本文件在 debug 构建时覆盖 main 的同名文件；release 构建仍使用 main 的「禁明文」版本。
+     注意：本文件仅在 android:debuggable=true 时生效，release 包不会用到它。 -->
+<network-security-config>
+
+    <base-config cleartextTrafficPermitted="true" />
+
+</network-security-config>

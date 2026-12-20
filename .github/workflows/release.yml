@@ -1,0 +1,59 @@
+# ============================================================================
+# 本文件由 qsc 发版流水线（.cnb.yml 的「同步更新产物到 GitHub」stage）自动
+# 同步到 MznStudio/mfa 的 .github/workflows/release.yml，无需手动上传。
+# 改动请改 qsc 仓库这一份，下次发版会自动覆盖 mfa 侧的同名文件。
+#
+# 作用：qsc 发版时把当前版本 app-{version}.apk + version.json 推到 mfa 的 main
+# 分支 update/，本 workflow 被 push 触发，读取 version.json 的 versionName，
+# 创建/更新同名 Release 并上传这两个文件。
+#
+# 为什么 push 能触发：qsc 侧用的是 PAT（GITHUB_MZN_TOKEN）经 basic auth 推送，
+# 不属于 GitHub「GITHUB_TOKEN 推送不触发工作流」的防递归豁免，会正常触发。
+# ============================================================================
+name: 分发 update/ 到 Releases
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'update/**'
+
+permissions:
+  contents: write # 创建 Release 与上传 asset 需要写权限
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 读取版本号
+        id: ver
+        shell: bash
+        run: |
+          version=$(jq -r .versionName update/version.json)
+          if [ -z "$version" ] || [ "$version" = "null" ]; then
+            echo "[ERROR] version.json 缺少 versionName"; exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: 校验产物齐全
+        shell: bash
+        run: |
+          test -f "update/app-${{ steps.ver.outputs.version }}.apk" || {
+            echo "[ERROR] 缺少 update/app-${{ steps.ver.outputs.version }}.apk"; exit 1; }
+          test -f update/version.json || {
+            echo "[ERROR] 缺少 update/version.json"; exit 1; }
+
+      - name: 创建 Release 并上传产物
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.ver.outputs.version }}
+          name: v${{ steps.ver.outputs.version }}
+          # 同一版本重跑：action-gh-release 默认更新已存在的 Release，不会重复建。
+          files: |
+            update/app-${{ steps.ver.outputs.version }}.apk
+            update/version.json
+          fail_on_unmatched_files: true
+          generate_release_notes: false

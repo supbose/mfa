@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 暗色模式下的入口主题，与 values/themes.xml 的浅色主题成对（AppCompat 系，国际化 P0） -->
+    <style name="Theme.ValidatorApp" parent="Theme.AppCompat.NoActionBar" />
+</resources>

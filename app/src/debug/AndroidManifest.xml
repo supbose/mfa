@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 仅 debug 构建（含 testDebugUnitTest）合并：注册 Compose UI 测试宿主 Activity。
+     createComposeRule 需通过 Intent 启动它，主 manifest 未注册会报
+     "Unable to resolve activity"。release 变体不合并本文件。 -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <activity
+            android:name="androidx.activity.ComponentActivity"
+            android:exported="false" />
+    </application>
+</manifest>
