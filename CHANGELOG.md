@@ -1,3 +1,8 @@
+## [1.7.41] - 2026-12-20
+### 👷 CI/CD
+
+- [5382706](/-/commit/5382706f2d4b705693ec5f93e2ce231ce688fd3f) CI(.cnb.yml): 更新发版流水线配置，同步支持 public/update 产物目录 (.cnb.yml, netlify.toml)
+
 ## [1.7.40] - 2026-12-20
 ### 👷 CI/CD
 

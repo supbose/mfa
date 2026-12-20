@@ -1,0 +1,10 @@
+{
+  "versionCode": 10741,
+  "versionName": "1.7.41",
+  "downloadUrl": "app-1.7.41.apk",
+  "changelog": "CI: 更新发版流水线配置，同步支持 public/update 产物目录",
+  "isForceUpdate": false,
+  "fileSha256": "752f45cfd70bb9e3fefeee64f7e24932d9489a43799091db9a4b8e2ec1d567ef",
+  "fileSize": 13058247,
+  "autoUpdate": true
+}

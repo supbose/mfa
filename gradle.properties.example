@@ -17,20 +17,20 @@ kotlin.code.style=official
 
 # ---- 应用配置 ----
 # 后端 API 地址（协议默认不限：http / https 都能用于 release 构建）
-QSC_BASE_URL=http://your-server.example.com:61101/api/v1/
+QSC_BASE_URL=https://your-domain.example/api/v1/
 # 传输协议严格模式（可选，默认关闭 = 允许 http）：
 # 置 true 后 release 构建要求 QSC_BASE_URL 必须为 https（否则 fail），并禁止明文流量
 #QSC_REQUIRE_HTTPS=true
 # 版本检查接口地址（逗号分隔，支持故障转移；可选方括号包裹）
 # 发版支持 key.yml 注入：下面 4 个 URL 项（QSC_UPDATE_SERVER_URLS / QSC_UPDATE_SERVER_URL_FALLBACK /
 # QSC_OFFICIAL_SITE_URL / QSC_OFFICIAL_SITE_URL_FALLBACK）均可用同名环境变量覆盖（脚本自动转 -P）
-QSC_UPDATE_SERVER_URLS=[https://qsc.us.ci/update/version.json,https://supbose.github.io/qsc/update/version.json,https://qsc.cdn.qcsm.ltd/version.json]
+QSC_UPDATE_SERVER_URLS=[https://github.com/supbose/mfa/releases/latest/download/version.json]
 # 版本检查接口最终兜底地址：未配置主/列表地址时默认使用
-QSC_UPDATE_SERVER_URL_FALLBACK=https://supbose.github.io/qsc/update/version.json
+QSC_UPDATE_SERVER_URL_FALLBACK=https://github.com/supbose/mfa/releases/latest/download/version.json
 # 官方下载页地址（全部检查地址不可用时的兜底入口）
-QSC_OFFICIAL_SITE_URL=https://supbose.github.io/qsc/
+QSC_OFFICIAL_SITE_URL=https://github.com/supbose/mfa/releases
 # 官方下载页最终兜底地址：未配置 QSC_OFFICIAL_SITE_URL 时默认使用
-QSC_OFFICIAL_SITE_URL_FALLBACK=https://supbose.github.io/qsc/
+QSC_OFFICIAL_SITE_URL_FALLBACK=https://github.com/supbose/mfa/releases
 # 备用下载源（隐藏入口，逗号分隔/可选方括号，默认空=关闭）：
 # 升级抽屉顶部图标长按 3 秒循环切换并立即下载。支持 key.yml 注入同名环境变量。
 # 两种形态：含 :// 的完整 APK URL 原样用；否则当 CDN 基地址拼 version.json 文件名（自动补 https）。
