@@ -25,6 +25,8 @@ fun UpdateOverlay(vm: UpdateViewModel) {
     val downloadStatus by vm.downloadStatus.collectAsState()
 
     dialogInfo?.let { info -> UpdateDrawer(vm, info, downloadStatus, downloadProgress) }
-    if (vm.showFallbackPrompt) FallbackPromptOverlay(vm)
+    // 三个 BottomSheetOverlay 互斥：抽屉未关时不得叠兜底引导/独立进度弹窗，
+    // 否则两个遮罩同时渲染，底层抽屉被遮挡、点击行为混乱（P1-1）。
+    if (vm.showFallbackPrompt && dialogInfo == null) FallbackPromptOverlay(vm)
     if (dialogInfo == null) downloadProgress?.let { DownloadProgressOverlay(it) }
 }

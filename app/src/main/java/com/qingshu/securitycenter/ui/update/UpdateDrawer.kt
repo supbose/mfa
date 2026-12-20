@@ -247,33 +247,16 @@ internal fun UpdateDrawer(
                 when (downloadStatus) {
                     DownloadUiStatus.DOWNLOADING -> {
                         val p = downloadProgress
-                        val fraction = if (p != null && p.totalBytes > 0) {
-                            (p.bytesDownloaded.toFloat() / p.totalBytes.toFloat()).coerceIn(0f, 1f)
-                        } else 0f
-                        val percent = if (p != null && p.totalBytes > 0) p.progressPercent else 0
+                        val percent = downloadPercentText(p)
                         Column(Modifier.fillMaxWidth()) {
-                            Box(
-                                Modifier
-                                    .fillMaxWidth()
-                                    .height(8.dp)
-                                    .background(
-                                        MaterialTheme.colorScheme.surfaceVariant,
-                                        RoundedCornerShape(4.dp)
-                                    )
-                            ) {
-                                Box(
-                                    Modifier
-                                        .fillMaxWidth(fraction)
-                                        .height(8.dp)
-                                        .background(
-                                            MaterialTheme.colorScheme.primary,
-                                            RoundedCornerShape(4.dp)
-                                        )
-                                )
-                            }
+                            DownloadProgressBar(p)
                             Spacer(Modifier.height(10.dp))
                             Text(
-                                stringResource(R.string.update_progress_downloading, percent),
+                                if (percent != null) {
+                                    stringResource(R.string.update_progress_downloading, percent)
+                                } else {
+                                    stringResource(R.string.update_status_downloading)
+                                },
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.outline,
                                 textAlign = TextAlign.Center,

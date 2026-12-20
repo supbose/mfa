@@ -17,6 +17,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.qingshu.securitycenter.AppContainer
+import com.qingshu.securitycenter.BuildConfig
 import com.qingshu.securitycenter.auth.AppLock
 import com.qingshu.securitycenter.auth.AppLockOverlay
 import com.qingshu.securitycenter.ui.about.LicensesScreen
@@ -46,7 +47,11 @@ fun AppNav(container: AppContainer) {
     DisposableEffect(backStackEntry?.destination?.route) {
         val window = activity?.window
         val route = backStackEntry?.destination?.route.orEmpty()
-        if (route == Routes.CODES || route.startsWith("token_edit")) {
+        // QSC_ALLOW_SCREENSHOT=true 时全应用解除防护：任意路由都不加 FLAG_SECURE，
+        // 并主动清一次（覆盖从防护态切到放行态时残留的旧 flag）。默认 false 行为不变。
+        val protect = !BuildConfig.ALLOW_SCREENSHOT &&
+            (route == Routes.CODES || route.startsWith("token_edit"))
+        if (protect) {
             window?.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
         } else {
             window?.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)

@@ -868,6 +868,7 @@
     <string name="config_item_checksum">更新包摘要校验</string>
     <string name="config_item_identity">更新包包名校验</string>
     <string name="config_item_signature">更新包签名校验</string>
+    <string name="config_item_allow_screenshot">允许截屏/录屏（令牌页）</string>
     <string name="config_item_theme_mode">深浅模式</string>
     <string name="config_item_theme_seed">主题种子色</string>
     <string name="config_item_language">应用语言</string>

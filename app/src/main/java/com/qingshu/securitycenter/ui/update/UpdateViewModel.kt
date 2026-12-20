@@ -125,6 +125,8 @@ class UpdateViewModel(
         viewModelScope.launch {
             gateway.allEndpointsDownFlow.collect { down ->
                 if (down) {
+                    // 先关升级抽屉，确保兜底引导与抽屉互斥、不会叠两层遮罩（P1-1）。
+                    dismissDialog()
                     showFallbackPrompt = true
                     gateway.consumeAllEndpointsDown()
                 }
@@ -135,6 +137,8 @@ class UpdateViewModel(
             // 复用同一个「前往官方下载页」引导面板（文案已覆盖两种场景）。
             gateway.downloadUnavailableFlow.collect { down ->
                 if (down) {
+                    // 下载阶段全失败：先关升级抽屉，再展示兜底引导，避免遮罩叠加（P1-1）。
+                    dismissDialog()
                     showFallbackPrompt = true
                     gateway.consumeDownloadUnavailable()
                 }
@@ -169,7 +173,9 @@ class UpdateViewModel(
      * 隐藏入口：切换备用下载源并立即用新地址下载。
      * 由升级抽屉顶部「安全更新可用」图标长按 3 秒触发（仅 [altSourceEnabled] 时挂载手势）。
      *
-     * - 下载中（[upgrading]）长按无效，避免与正在跑的下载抢同一个文件 / 单飞护栏；
+     * - 下载中长按无效，避免与正在跑的下载抢同一个文件 / 单飞护栏。判据同时看
+     *   [upgrading]（用户手动点「立即升级」）与 [downloadStatus]（FORCE_DOWNLOAD
+     *   由 ValidatorApp 自动下载，只置 DOWNLOADING 不置 upgrading，P2-3）；
      * - 下标在「默认 → 备用0 → … → 默认」间循环，规则见 [AltDownloadSource.nextIndex]；
      * - 只改 downloadUrl 这一个字段（[VersionInfo.copy]），摘要 / 大小 / 版本号全部保留，
      *   qup 的校验链路不变；备用地址规范化成完整 URL 后，qup 的 resolveDownloadUrls
@@ -178,7 +184,10 @@ class UpdateViewModel(
      * @return 是否真的切换并触发了下载（供长按手势决定是否给成功反馈）。
      */
     fun switchAltSourceAndDownload(info: VersionInfo): Boolean {
-        if (!altSourceEnabled || upgrading) return false
+        // P2-3：FORCE_DOWNLOAD 自动下载只置 downloadStatus，不置 upgrading，
+        // 单看 upgrading 会放行切源、触发第二次 startDownload，被 qup 单飞护栏拒绝后
+        // 经 onFailure 把正在进行的第一次下载状态改成 FAILED。
+        if (!altSourceEnabled || upgrading || downloadStatus.value == DownloadUiStatus.DOWNLOADING) return false
         val next = AltDownloadSource.nextIndex(altSourceIndex, altSources.size)
         altSourceIndex = next
         val effectiveInfo = if (next == AltDownloadSource.DEFAULT_INDEX) {

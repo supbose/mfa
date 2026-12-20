@@ -852,6 +852,7 @@
     <string name="config_item_checksum">Update checksum verification</string>
     <string name="config_item_identity">Update package name verification</string>
     <string name="config_item_signature">Update signature verification</string>
+    <string name="config_item_allow_screenshot">Allow screenshot / screen record (tokens)</string>
     <string name="config_item_theme_mode">Theme mode</string>
     <string name="config_item_theme_seed">Theme seed color</string>
     <string name="config_item_language">App language</string>

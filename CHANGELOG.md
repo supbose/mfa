@@ -1,3 +1,16 @@
+## [1.7.42] - 2026-12-20
+### 🚀 新增功能
+
+- [29e947c](/-/commit/29e947c623aeff450b22617e8c41333b4a61e4c1) 新增(icon): 添加多尺寸图标及相关配置文件 (icon/icon-16x16.png, icon/icon-180x180.png, icon/icon-192x192.png, icon/icon-32x32.png, icon/icon-48x48.png, icon/icon-512x512.miora, icon/icon-512x512.png, icon/icon-64x64.png, icon/icon.miora, icon/icon.png)
+
+### 🩹 修复 Bug
+
+- [12849d4](/-/commit/12849d42df04f96b3b98c5f882e4e6af78d8ef01) 修复(app): 下载进度条修复与更新链路加固，新增截屏开关及 UI 调整 (app/build.gradle.kts, app/libs/qup-release.aar, app/src/main/java/com/qingshu/securitycenter/auth/AppLock.kt, app/src/main/java/com/qingshu/securitycenter/ui/auth/AuthUi.kt, app/src/main/java/com/qingshu/securitycenter/ui/navigation/AppNav.kt, app/src/main/java/com/qingshu/securitycenter/ui/settings/ConfigViewerScreen.kt, app/src/main/java/com/qingshu/securitycenter/ui/update/DownloadProgressBar.kt, app/src/main/java/com/qingshu/securitycenter/ui/update/UpdateDrawer.kt, app/src/main/java/com/qingshu/securitycenter/ui/update/UpdateFallbackOverlay.kt, app/src/main/java/com/qingshu/securitycenter/ui/update/UpdateOverlay.kt, app/src/main/java/com/qingshu/securitycenter/ui/update/UpdateViewModel.kt, app/src/main/res/values-en/strings.xml, app/src/main/res/values/strings.xml, gradle.properties)
+
+### 👷 CI/CD
+
+- [4e2146a](/-/commit/4e2146a4410029f78c4866e5ac5e964273bd7ae6) CI(ci): 更新 release.yml 的注释说明 (.github/workflows/release.yml)
+
 ## [1.7.41] - 2026-12-20
 ### 👷 CI/CD
 

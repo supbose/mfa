@@ -1,10 +1,10 @@
 {
-  "versionCode": 10741,
-  "versionName": "1.7.41",
-  "downloadUrl": "app-1.7.41.apk",
-  "changelog": "CI: 更新发版流水线配置，同步支持 public/update 产物目录",
+  "versionCode": 10742,
+  "versionName": "1.7.42",
+  "downloadUrl": "app-1.7.42.apk",
+  "changelog": "新增: 添加多尺寸图标及相关配置文件\n修复: 下载进度条修复与更新链路加固，新增截屏开关及 UI 调整\nCI: 更新 release.yml 的注释说明",
   "isForceUpdate": false,
-  "fileSha256": "752f45cfd70bb9e3fefeee64f7e24932d9489a43799091db9a4b8e2ec1d567ef",
-  "fileSize": 13058247,
+  "fileSha256": "faba83378a0ed58df328e7785301c211c51d1cbbc96cd22c4859df1a932e3532",
+  "fileSize": 13036475,
   "autoUpdate": true
 }

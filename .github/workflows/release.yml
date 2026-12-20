@@ -1,5 +1,5 @@
 # ============================================================================
-# 本文件由 qsc 发版流水线（.cnb.yml 的「同步更新产物到 GitHub」stage）自动
+# 本文件由 qsc 发版流水线（.cnb.yml 的「同步源码与产物到 GitHub」stage）自动
 # 同步到 MznStudio/mfa 的 .github/workflows/release.yml，无需手动上传。
 # 改动请改 qsc 仓库这一份，下次发版会自动覆盖 mfa 侧的同名文件。
 #
@@ -7,8 +7,15 @@
 # 分支 update/，本 workflow 被 push 触发，读取 version.json 的 versionName，
 # 创建/更新同名 Release 并上传这两个文件。
 #
-# 为什么 push 能触发：qsc 侧用的是 PAT（GITHUB_MZN_TOKEN）经 basic auth 推送，
-# 不属于 GitHub「GITHUB_TOKEN 推送不触发工作流」的防递归豁免，会正常触发。
+# 两处 update/ 的分工（CI 会把产物复制两份）：
+#   - 根目录 update/       → 本 workflow 处理，分发到 Releases；
+#   - public/update/      → 给 Netlify 站点（publish=public）通过 /update/ 对外访问。
+# paths 只写 'update/**'（相对仓库根），故 public/update/ 的变动不会单独触发本
+# workflow；每次发版根目录 update/ 必变，Release 分发照常进行。
+#
+# 为什么 push 能触发：qsc 侧用的是 PAT（CI 变量 GITHUB_TOKEN，非 Actions 内置的那个）
+# 经 basic auth 推送，不属于 GitHub「内置 GITHUB_TOKEN 推送不触发工作流」的
+# 防递归豁免，会正常触发。
 # ============================================================================
 name: 分发 update/ 到 Releases
 

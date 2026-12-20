@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -71,11 +72,13 @@ internal fun FallbackPromptOverlay(vm: UpdateViewModel) {
             )
             Spacer(Modifier.height(20.dp))
             // 可点击入口：调用系统能力在手机浏览器中打开官方下载页
+            // 高度用 heightIn(min=48dp)：英文 "Go to official download page" 较长，
+            // 系统字体放大/窄屏折行时固定 48dp 会裁掉第二行，改为最小高度自适应。
             Button(
                 onClick = { vm.openOfficialSite() },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(48.dp),
+                    .heightIn(min = 48.dp),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = MaterialTheme.colorScheme.primary
                 ),
@@ -147,40 +150,18 @@ internal fun DownloadProgressOverlay(progress: DownloadProgress) {
                 .padding(horizontal = 24.dp, vertical = 20.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // 百分比大数字
-            val percentValue = if (progress.totalBytes > 0) {
-                progress.progressPercent
-            } else 0
-            Text(
-                "$percentValue%",
-                style = MaterialTheme.typography.displayMedium,
-                color = MaterialTheme.colorScheme.primary
-            )
-            Spacer(Modifier.height(16.dp))
-            // 进度条
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(8.dp)
-                    .background(
-                        MaterialTheme.colorScheme.surfaceVariant,
-                        shape = RoundedCornerShape(4.dp)
-                    )
-            ) {
-                val fraction = if (progress.totalBytes > 0) {
-                    (progress.bytesDownloaded.toFloat() / progress.totalBytes.toFloat())
-                        .coerceIn(0f, 1f)
-                } else 0f
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth(fraction)
-                        .height(8.dp)
-                        .background(
-                            MaterialTheme.colorScheme.primary,
-                            shape = RoundedCornerShape(4.dp)
-                        )
+            // 百分比大数字：总长度未知时不显示误导性的 0%，由下方状态文字说明
+            val percentValue = downloadPercentText(progress)
+            if (percentValue != null) {
+                Text(
+                    "$percentValue%",
+                    style = MaterialTheme.typography.displayMedium,
+                    color = MaterialTheme.colorScheme.primary
                 )
+                Spacer(Modifier.height(16.dp))
             }
+            // 进度条（已知长度平滑推进 / 未知长度循环动画）
+            DownloadProgressBar(progress)
             Spacer(Modifier.height(12.dp))
             // 状态文字
             val statusText = when {

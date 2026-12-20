@@ -64,6 +64,13 @@ val baseUrl: String = strProp("QSC_BASE_URL")
 // 关闭时 About 卡片完全恢复普通点击行为，无任何隐藏入口痕迹。
 val enableConfigViewer: Boolean = strProp("QSC_ENABLE_CONFIG_VIEWER") == "true"
 
+// 截屏/录屏防护开关：默认 false，保持令牌页 FLAG_SECURE 防护（截图黑屏、最近任务缩略图空白）。
+// 置 true 时全应用解除 FLAG_SECURE，令牌页可正常截图/录屏，便于联调、演示与无障碍场景。
+// 所有变体均可配（release 也可注入），因为放行仅影响屏幕捕获、不改变升级包校验链路；
+// 但令牌码会因此可被系统截屏/录屏捕获，除非确实需要，否则不要在生产包打开。
+// 本地调试：./gradlew assembleDebug -PQSC_ALLOW_SCREENSHOT=true
+val allowScreenshot: Boolean = boolProp("QSC_ALLOW_SCREENSHOT", false)
+
 // qup 在线升级：版本检查接口地址（支持故障转移）。
 // 采用单一列表属性 QSC_UPDATE_SERVER_URLS：逗号分隔的地址列表（可选包裹 []），
 // 第一个为主地址，其余为故障转移备用地址。某地址连接失败/超时/返回错误时自动按顺序切换下一个，
@@ -330,6 +337,8 @@ android {
         buildConfigField("boolean", "DOWNLOAD_ENABLE_RESUME", "$downloadEnableResume")
         // 隐藏功能开关：「关于」长按 10 秒进配置查看页，默认 false，见脚本顶部 enableConfigViewer 说明。
         buildConfigField("boolean", "QSC_ENABLE_CONFIG_VIEWER", "$enableConfigViewer")
+        // 截屏/录屏防护放行开关，默认 false（保持 FLAG_SECURE）；见脚本顶部 allowScreenshot 说明。
+        buildConfigField("boolean", "ALLOW_SCREENSHOT", "$allowScreenshot")
         // HTTPS 强制开关原本只作 Manifest 占位符，这里额外暴露给配置查看页排障用（网络策略本身仍由占位符决定）。
         buildConfigField("boolean", "REQUIRE_HTTPS", "$requireHttps")
         // B 类（安全校验）开关不在此声明 —— 它们的取值随变体不同，

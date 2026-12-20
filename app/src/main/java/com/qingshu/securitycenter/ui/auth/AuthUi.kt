@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -192,7 +193,9 @@ fun AuthPrimaryButton(
         onClick = onClick,
         enabled = enabled && !loading,
         shape = RoundedCornerShape(10.dp),
-        modifier = Modifier.fillMaxWidth().height(48.dp)
+        // heightIn(min=48dp)：承载的英文文案较长（如 "Sign up and sign in"），
+        // 系统字体放大/窄屏折行时固定 48dp 会裁掉第二行，改为最小高度自适应。
+        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
     ) {
         if (loading) {
             CircularProgressIndicator(

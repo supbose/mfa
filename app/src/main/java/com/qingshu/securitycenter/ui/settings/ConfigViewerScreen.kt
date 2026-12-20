@@ -176,6 +176,11 @@ fun ConfigViewerScreen(navController: NavController) {
                     stringResource(R.string.config_item_signature),
                     bool(BuildConfig.UPDATE_VERIFY_APK_SIGNATURE)
                 ),
+                cfg(
+                    "ALLOW_SCREENSHOT",
+                    stringResource(R.string.config_item_allow_screenshot),
+                    bool(BuildConfig.ALLOW_SCREENSHOT)
+                ),
             )
         ),
         ConfigSection(

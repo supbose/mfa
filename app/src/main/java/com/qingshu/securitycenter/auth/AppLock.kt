@@ -8,17 +8,16 @@ import androidx.biometric.BiometricPrompt
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -38,6 +37,7 @@ import androidx.compose.runtime.setValue
 import kotlinx.coroutines.launch
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -449,18 +449,16 @@ fun AppLockOverlay() {
                 .padding(top = 36.dp, bottom = 28.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Box(
-                modifier = Modifier
-                    .size(56.dp)
-                    .background(header.content, CircleShape),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    painter = painterResource(R.drawable.brand_logo_shield),
-                    contentDescription = null,
-                    modifier = Modifier.size(34.dp)
-                )
-            }
+            // 启动屏同款原色盾牌（splash_icon_brand）。该图内容只占整图约 40%，
+            // 64dp 显示时可见盾牌约 26×32dp，与原「34dp 小图 + 56dp 圆形底」视觉大小相当。
+            // tint 必须 Unspecified：Material3 Icon 默认按 LocalContentColor 染成单色，
+            // 会吃掉品牌原色；去掉圆形底后直接露出透明背景的原色图标。
+            Icon(
+                painter = painterResource(R.drawable.splash_icon_brand),
+                contentDescription = null,
+                tint = Color.Unspecified,
+                modifier = Modifier.size(64.dp)
+            )
             Spacer(Modifier.height(10.dp))
             Text(
                 stringResource(R.string.app_name),
@@ -544,12 +542,15 @@ fun AppLockOverlay() {
                 // 系统验证入口：点按发起（或重新发起）系统验证框，
                 // API 30+ 框内可在指纹与设备 PIN / 图案之间自由切换。
                 // 设计稿 .btn-ol：48dp 高 / 10dp 圆角 / 前置 20dp 指纹图标（间距 8）
+                // 高度用 heightIn(min=48dp) 而非固定 height：英文文案
+                // "Unlock with fingerprint / device password" 远长于中文，窄屏会折成两行，
+                // 固定 48dp 会把第二行裁掉；改为最小高度让按钮随内容增高。
                 OutlinedButton(
                     onClick = { verifyBySystemAuth() },
                     shape = RoundedCornerShape(10.dp),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(48.dp)
+                        .heightIn(min = 48.dp)
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.ic_fingerprint),
