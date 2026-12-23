@@ -1,10 +1,10 @@
 {
-  "versionCode": 10744,
-  "versionName": "1.7.44",
-  "downloadUrl": "app-1.7.44.apk",
-  "changelog": "修复: 下载进度条改为实时显示并补全速度、大小与剩余时间\n构建: 更新库文件的MD5校验和",
+  "versionCode": 10745,
+  "versionName": "1.7.45",
+  "downloadUrl": "app-1.7.45.apk",
+  "changelog": "",
   "isForceUpdate": false,
-  "fileSha256": "b523198c2c6ab8926e5368348da87b6203e44982fe24fb5193c454f00917a964",
+  "fileSha256": "4872223bcf00eeefde2de4fccbd70eedc99b0979f80c491daa445e1f351d5fe5",
   "fileSize": 13037435,
   "autoUpdate": true
 }
