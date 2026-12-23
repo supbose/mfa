@@ -194,11 +194,16 @@ internal fun formatRemaining(remainingBytes: Long, bytesPerSec: Float): String? 
  * 进度回跳（failover 换源重下）或长时间无字节推进时清零，避免沿用过期速率。
  */
 internal class DownloadSpeedEstimator {
+    private var lastProgress: DownloadProgress? = null
     private var lastBytes = -1L
     private var lastTimeMs = 0L
     private var smoothedBytesPerSec = 0f
 
     fun update(progress: DownloadProgress, nowMs: Long = System.currentTimeMillis()): Float {
+        // 同一帧可能因其它 state 变化触发多次重组，直接复用上次速率，
+        // 否则 nowMs <= lastTimeMs 会把速度/剩余时间误清零导致数字闪烁。
+        if (lastProgress === progress) return smoothedBytesPerSec
+        lastProgress = progress
         val bytes = progress.bytesDownloaded
         if (lastBytes < 0L || nowMs <= lastTimeMs || bytes < lastBytes) {
             lastBytes = bytes

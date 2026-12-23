@@ -74,6 +74,15 @@ class DownloadProgressDisplayTest {
     }
 
     @Test
+    fun `DownloadSpeedEstimator 同一帧重复重组不清零速率`() {
+        val estimator = DownloadSpeedEstimator()
+        estimator.update(DownloadProgress(0, 100), 1_000L)
+        val frame = DownloadProgress(mb.toLong(), 100)
+        assertEquals(1f * mb, estimator.update(frame, 2_000L), 1f)
+        assertEquals(1f * mb, estimator.update(frame, 2_000L), 1f)
+    }
+
+    @Test
     fun `DownloadSpeedEstimator 停顿或换源回跳时清零旧速率`() {
         val estimator = DownloadSpeedEstimator()
         estimator.update(DownloadProgress(0, 100), 1_000L)

@@ -321,7 +321,8 @@ def build_apk() -> None:
     # 升级容灾 / 官网下载页地址 / 强制更新开关（可选）：同样支持密钥仓库 key.yml 以
     # 同名环境变量注入覆盖，脚本统一转发为 -P；未设置的项沿用 gradle.properties 默认值。
     # URL 合法性由 app/build.gradle.kts 的构建期护栏统一校验（坏地址直接构建失败）。
-    # QSC_UPDATE_ENABLE_FORCE 为布尔项（true/false），由 gradle 侧 boolProp 校验取值。
+    # QSC_UPDATE_ENABLE_FORCE 与 QSC_ALLOW_SCREENSHOT 为布尔项（true/false），
+    # 由 gradle 侧 boolProp 校验取值；后者放行后令牌页可被截屏/录屏，生产包慎用。
     for prop_name in (
         "QSC_UPDATE_SERVER_URLS",
         "QSC_UPDATE_SERVER_URL_FALLBACK",
@@ -330,6 +331,7 @@ def build_apk() -> None:
         "QSC_CDN_BASE_URL",
         "QSC_CDN_BASE_URL_FALLBACK",
         "QSC_UPDATE_ENABLE_FORCE",
+        "QSC_ALLOW_SCREENSHOT",
         "QSC_ALT_DOWNLOAD_URLS",
     ):
         val = os.environ.get(prop_name, "").strip()

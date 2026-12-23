@@ -1,3 +1,12 @@
+## [1.7.46] - 2026-12-23
+### 🚀 新增功能
+
+- [fb18e52](/-/commit/fb18e5255e04d8ba25edb3608f62334c8aac1e4d) 新增(release): 发版脚本支持 key.yml 注入 QSC_ALLOW_SCREENSHOT (docs/参数配置参考.md, scripts/package_release.py)
+
+### 🩹 修复 Bug
+
+- [12a2c26](/-/commit/12a2c26f12bf2b45f5d084ddf5740d98f16f21ea) 修复(update): 速度估算器按帧去重，同步 20ms 节流 AAR 与方案文档 (app/libs/MD5SUMS.md5, app/libs/qup-release.aar, app/src/main/java/com/qingshu/securitycenter/ui/update/DownloadProgressBar.kt, app/src/test/java/com/qingshu/securitycenter/ui/update/DownloadProgressDisplayTest.kt, docs/多线程下载方案.md)
+
 ## [1.7.45] - 2026-12-23
 
 ## [1.7.44] - 2026-12-23
