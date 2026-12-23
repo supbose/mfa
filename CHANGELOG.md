@@ -1,3 +1,8 @@
+## [1.7.43] - 2026-12-21
+### 🔧 工具变更
+
+- [6170216](/-/commit/6170216d0299790eeb1183db0a0c012c32d80d81) 工具(icon): 添加图标文件 logo.png、favicon.ico 和 favicon.svg (icon/favicon.ico, icon/favicon.svg, icon/logo.png)
+
 ## [1.7.42] - 2026-12-20
 ### 🚀 新增功能
 

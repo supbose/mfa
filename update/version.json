@@ -1,10 +1,10 @@
 {
-  "versionCode": 10742,
-  "versionName": "1.7.42",
-  "downloadUrl": "app-1.7.42.apk",
-  "changelog": "新增: 添加多尺寸图标及相关配置文件\n修复: 下载进度条修复与更新链路加固，新增截屏开关及 UI 调整\nCI: 更新 release.yml 的注释说明",
+  "versionCode": 10743,
+  "versionName": "1.7.43",
+  "downloadUrl": "app-1.7.43.apk",
+  "changelog": "工具: 添加图标文件 logo.png、favicon.ico 和 favicon.svg",
   "isForceUpdate": false,
-  "fileSha256": "faba83378a0ed58df328e7785301c211c51d1cbbc96cd22c4859df1a932e3532",
+  "fileSha256": "c01e02067145237edd352a343661e5dc9340a46c6d012dda36c5ac4101772280",
   "fileSize": 13036475,
   "autoUpdate": true
 }
