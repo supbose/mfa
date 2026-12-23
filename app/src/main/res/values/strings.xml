@@ -436,6 +436,8 @@
     <string name="update_status_failed">升级失败，请检查网络后重试</string>
     <string name="update_status_downloading">资源下载中，请稍后…</string>
     <string name="update_status_connecting">正在连接服务器…</string>
+    <string name="update_status_verifying">下载完成，正在校验安装包…</string>
+    <string name="update_progress_eta">剩余 %1$s</string>
     <string name="update_fallback_title">更新服务器暂不可用</string>
     <string name="update_fallback_desc">已尝试所有版本检查地址或下载地址，均无法连接（连接失败 / 超时 / 网络异常）。\n可前往官方下载页获取最新安装包。</string>
     <string name="update_fallback_action">前往官方下载页</string>

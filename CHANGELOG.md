@@ -1,3 +1,12 @@
+## [1.7.44] - 2026-12-23
+### 🩹 修复 Bug
+
+- [be9ad63](/-/commit/be9ad631644011f45ad5c53041ce2dafd516df26) 修复(update): 下载进度条改为实时显示并补全速度、大小与剩余时间 (app/libs/qup-release.aar, app/src/main/java/com/qingshu/securitycenter/ui/update/DownloadProgressBar.kt, app/src/main/java/com/qingshu/securitycenter/ui/update/UpdateDrawer.kt, app/src/main/java/com/qingshu/securitycenter/ui/update/UpdateFallbackOverlay.kt, app/src/main/res/values-en/strings.xml, app/src/main/res/values/strings.xml, app/src/test/java/com/qingshu/securitycenter/ui/update/DownloadProgressDisplayTest.kt)
+
+### 📦 构建系统
+
+- [7f3ab18](/-/commit/7f3ab18844104b71ad26b7be185960965e07fe32) 构建(app): 更新库文件的MD5校验和 (app/libs/MD5SUMS.md5)
+
 ## [1.7.43] - 2026-12-21
 ### 🔧 工具变更
 

@@ -426,6 +426,8 @@
     <string name="update_status_failed">Update failed. Check the network and try again</string>
     <string name="update_status_downloading">Downloading, please wait…</string>
     <string name="update_status_connecting">Connecting to server…</string>
+    <string name="update_status_verifying">Download complete, verifying package…</string>
+    <string name="update_progress_eta">%1$s left</string>
     <string name="update_fallback_title">Update server temporarily unavailable</string>
     <string name="update_fallback_desc">All version check or download endpoints are unreachable (connection failure / timeout / network error).\nVisit the official download page to get the latest package.</string>
     <string name="update_fallback_action">Go to official download page</string>

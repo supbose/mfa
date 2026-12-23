@@ -247,21 +247,12 @@ internal fun UpdateDrawer(
                 when (downloadStatus) {
                     DownloadUiStatus.DOWNLOADING -> {
                         val p = downloadProgress
-                        val percent = downloadPercentText(p)
                         Column(Modifier.fillMaxWidth()) {
+                            DownloadProgressHeader(p)
+                            Spacer(Modifier.height(8.dp))
                             DownloadProgressBar(p)
-                            Spacer(Modifier.height(10.dp))
-                            Text(
-                                if (percent != null) {
-                                    stringResource(R.string.update_progress_downloading, percent)
-                                } else {
-                                    stringResource(R.string.update_status_downloading)
-                                },
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.outline,
-                                textAlign = TextAlign.Center,
-                                modifier = Modifier.fillMaxWidth()
-                            )
+                            Spacer(Modifier.height(8.dp))
+                            DownloadProgressDetail(p)
                         }
                     }
                     DownloadUiStatus.COMPLETED -> {

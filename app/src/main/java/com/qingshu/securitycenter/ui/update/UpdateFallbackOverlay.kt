@@ -150,7 +150,7 @@ internal fun DownloadProgressOverlay(progress: DownloadProgress) {
                 .padding(horizontal = 24.dp, vertical = 20.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // 百分比大数字：总长度未知时不显示误导性的 0%，由下方状态文字说明
+            // 百分比大数字：总长度未知时不显示误导性的 0%，由下方明细与状态文字说明
             val percentValue = downloadPercentText(progress)
             if (percentValue != null) {
                 Text(
@@ -160,14 +160,17 @@ internal fun DownloadProgressOverlay(progress: DownloadProgress) {
                 )
                 Spacer(Modifier.height(16.dp))
             }
-            // 进度条（已知长度平滑推进 / 未知长度循环动画）
+            // 进度条：直连真实字节比例 / 未知长度循环动画
             DownloadProgressBar(progress)
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(10.dp))
+            // 实时明细：已下/总大小 · 速度 · 预计剩余
+            DownloadProgressDetail(progress)
+            Spacer(Modifier.height(6.dp))
             // 状态文字
-            val statusText = when {
-                progress.isComplete -> stringResource(R.string.update_status_download_done)
-                progress.totalBytes > 0 -> stringResource(R.string.update_status_downloading)
-                else -> stringResource(R.string.update_status_connecting)
+            val statusText = if (progress.isComplete) {
+                stringResource(R.string.update_status_download_done)
+            } else {
+                downloadStatusText(progress)
             }
             Text(
                 statusText,
