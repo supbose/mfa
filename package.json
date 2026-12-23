@@ -14,5 +14,5 @@
     "libsBuild": "python build_aars.py"
   },
   "type": "module",
-  "version": "1.7.46"
+  "version": "1.7.47"
 }
