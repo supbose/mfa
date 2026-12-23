@@ -1,10 +1,10 @@
 {
-  "versionCode": 10747,
-  "versionName": "1.7.47",
-  "downloadUrl": "app-1.7.47.apk",
-  "changelog": "",
+  "versionCode": 10748,
+  "versionName": "1.7.48",
+  "downloadUrl": "app-1.7.48.apk",
+  "changelog": "工具: 同步 qup-release.aar 修复 chunked 下载进度条",
   "isForceUpdate": false,
-  "fileSha256": "eb7ae2b39402a8b9c5195a11598ae73117a0004b79daa02ef73d409741724c46",
-  "fileSize": 13037435,
+  "fileSha256": "9dea6a32a77ff07a958b9f536ad699d46e83c91d7c9ca3fb8829dfe7a3802540",
+  "fileSize": 13037431,
   "autoUpdate": true
 }

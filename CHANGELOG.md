@@ -1,3 +1,8 @@
+## [1.7.48] - 2026-12-23
+### 🔧 工具变更
+
+- [3500096](/-/commit/35000963fa2e971150c27a362fe7172b959b2180) 工具(release): 同步 qup-release.aar 修复 chunked 下载进度条 (app/libs/MD5SUMS.md5, app/libs/qup-release.aar)
+
 ## [1.7.47] - 2026-12-23
 
 ## [1.7.46] - 2026-12-23
