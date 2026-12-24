@@ -91,4 +91,39 @@ class DownloadProgressDisplayTest {
         estimator.update(DownloadProgress((2 * mb).toLong(), 100), 5_000L)
         assertEquals(0f, estimator.update(DownloadProgress(0, 100), 6_000L))
     }
+
+    @Test
+    fun `DownloadSpeedEstimator 同毫秒不同实例不清零速率`() {
+        val estimator = DownloadSpeedEstimator()
+        estimator.update(DownloadProgress(0, 100), 1_000L)
+        val speed = estimator.update(DownloadProgress(mb.toLong(), 100), 2_000L)
+        assertEquals(1f * mb, speed, 0.01f * mb)
+        // 不同实例但时间戳相同：忽略该帧，不把已平滑速率清零
+        assertEquals(
+            speed,
+            estimator.update(DownloadProgress((mb + 1024).toLong(), 100), 2_000L),
+            0.01f * mb
+        )
+    }
+
+    @Test
+    fun `DownloadSpeedEstimator 20ms 高频帧按时间常数平滑突发`() {
+        val estimator = DownloadSpeedEstimator(smoothingTimeConstantMs = 500f)
+        var t = 1_000L
+        var bytes = 0L
+        estimator.update(DownloadProgress(bytes, 100), t)
+        // 20ms 一帧、稳定 10 MB/s
+        repeat(25) {
+            t += 20L
+            bytes += (0.2f * mb).toLong()
+            estimator.update(DownloadProgress(bytes, 100), t)
+        }
+        val steady = estimator.update(DownloadProgress(bytes + (0.2f * mb).toLong(), 100), t + 20L)
+        assertEquals(10f * mb, steady, 0.5f * mb)
+        // 单帧突发 100 MB/s：500ms 时间常数下 20ms 帧权重仅约 0.039，平滑值不剧烈跳变
+        val burst = estimator.update(DownloadProgress(bytes + (2.2f * mb).toLong(), 100), t + 40L)
+        assertTrue(burst > steady)
+        // 固定 0.4 权重下该帧会冲到 ~46 MB/s；时间常数平滑后仅 ~13.5 MB/s
+        assertTrue(burst < steady + 4f * mb)
+    }
 }

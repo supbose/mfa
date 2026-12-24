@@ -66,7 +66,7 @@ import kotlinx.coroutines.launch
  * 顶栏返回箭头都能退出，与项目里其它子页面一致。布局分两卡：
  * - 信息卡（secondaryContainer 底）：头像 + 名称 / 原名称 / 账号三行 + 大号实时代码与进度条；
  * - 设置卡（surfaceVariant 底）：名称 / 头像 / 标签 / 置顶编辑项。
- * 写入口径与原弹窗完全相同（本地暂存 → 保存时逐项比对再写，均不触发云备份）。
+ * 写入口径与原弹窗完全相同（本地暂存 → 保存时逐项比对再写；真正改动的字段会触发云端自动同步）。
  * 删除仍走二次确认；令牌删除不可撤销（云备份保留历史文件，但本机条目无法找回）。
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -120,7 +120,7 @@ fun TokenEditScreen(navController: NavController, container: AppContainer, token
                         onClick = {
                             val e = entry ?: return@Button
                             scope.launch {
-                                // 仅在值真的变了时才写，避免无谓 refresh；四项均不触发云备份。
+                                // 仅在值真的变了时才写，避免无谓 refresh；改动的字段会触发云端自动同步。
                                 if (aliasText.trim() != e.alias.trim()) repo.updateAlias(e.id, aliasText)
                                 if (!iconKey.equals(e.icon, ignoreCase = true)) repo.updateIcon(e.id, iconKey)
                                 if (tagText.trim() != e.tag.trim()) repo.updateTag(e.id, tagText)

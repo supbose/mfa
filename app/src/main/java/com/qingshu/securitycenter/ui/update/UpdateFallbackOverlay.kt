@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
@@ -156,7 +157,10 @@ internal fun DownloadProgressOverlay(progress: DownloadProgress) {
                 Text(
                     "$percentValue%",
                     style = MaterialTheme.typography.displayMedium,
-                    color = MaterialTheme.colorScheme.primary
+                    color = MaterialTheme.colorScheme.primary,
+                    // 定宽居中：9%→10%→100% 位数变化时数字不左右跳
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.width(120.dp)
                 )
                 Spacer(Modifier.height(16.dp))
             }

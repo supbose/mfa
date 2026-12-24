@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import com.qingshu.qup.DownloadProgress
 import com.qingshu.securitycenter.R
 import java.util.Locale
+import kotlin.math.exp
 import kotlin.math.roundToInt
 
 /**
@@ -104,8 +105,10 @@ internal fun DownloadProgressDetail(
             text,
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.outline,
+            // 定宽 + 单行：速度/ETA 位数变化或窄屏时既不左右跳，也不折行顶动抽屉高度
+            maxLines = 1,
             textAlign = TextAlign.Center,
-            modifier = modifier
+            modifier = modifier.fillMaxWidth()
         )
     }
 }
@@ -128,7 +131,10 @@ internal fun DownloadProgressHeader(progress: DownloadProgress?) {
             Text(
                 "$percent%",
                 style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.primary
+                color = MaterialTheme.colorScheme.primary,
+                // 固定宽度右对齐：9%→10%→100% 位数变化时左侧不跳动
+                textAlign = TextAlign.End,
+                modifier = Modifier.width(56.dp)
             )
             Spacer(Modifier.width(2.dp))
         }
@@ -190,10 +196,18 @@ internal fun formatRemaining(remainingBytes: Long, bytesPerSec: Float): String? 
 }
 
 /**
- * 实时速率估算：按相邻进度帧计算瞬时速率后做 EMA 平滑（0.6 旧 + 0.4 新）。
- * 进度回跳（failover 换源重下）或长时间无字节推进时清零，避免沿用过期速率。
+ * 实时速率估算：按相邻进度帧计算瞬时速率后做基于时间常数的 EMA 平滑。
+ *
+ * 固定权重（0.6 旧 + 0.4 新）在 20ms 进度帧下等效时间常数仅约 40ms，几乎不平滑；
+ * 改为 `alpha = 1 - exp(-dt / τ)`（τ 默认 500ms），dt 越小新帧权重越低，
+ * 既能跟住真实速率变化，又不会把网络突发放大成数字乱跳。
+ *
+ * 进度回跳（failover 换源重下）或长时间无字节推进时清零，避免沿用过期速率；
+ * 同一毫秒内到达的不同进度实例直接忽略，不把已平滑的速率清零。
  */
-internal class DownloadSpeedEstimator {
+internal class DownloadSpeedEstimator(
+    private val smoothingTimeConstantMs: Float = 500f
+) {
     private var lastProgress: DownloadProgress? = null
     private var lastBytes = -1L
     private var lastTimeMs = 0L
@@ -205,23 +219,27 @@ internal class DownloadSpeedEstimator {
         if (lastProgress === progress) return smoothedBytesPerSec
         lastProgress = progress
         val bytes = progress.bytesDownloaded
-        if (lastBytes < 0L || nowMs <= lastTimeMs || bytes < lastBytes) {
+        if (lastBytes < 0L || bytes < lastBytes) {
             lastBytes = bytes
             lastTimeMs = nowMs
             smoothedBytesPerSec = 0f
             return 0f
         }
+        // 同一毫秒内到达的不同进度实例：忽略该帧，保留已平滑速率
+        if (nowMs <= lastTimeMs) return smoothedBytesPerSec
         val delta = bytes - lastBytes
-        val elapsedSec = (nowMs - lastTimeMs) / 1000f
+        val elapsedMs = nowMs - lastTimeMs
         lastBytes = bytes
         lastTimeMs = nowMs
         if (delta <= 0L) {
-            if (elapsedSec >= 1f) smoothedBytesPerSec = 0f
+            // 停顿超过 1s 才清零，避免个别空帧让速度/ETA 瞬间消失
+            if (elapsedMs >= 1_000L) smoothedBytesPerSec = 0f
             return smoothedBytesPerSec
         }
-        val instant = delta / elapsedSec
+        val instant = delta * 1000f / elapsedMs
+        val alpha = (1f - exp(-elapsedMs / smoothingTimeConstantMs)).coerceIn(0f, 1f)
         smoothedBytesPerSec = if (smoothedBytesPerSec <= 0f) instant
-        else smoothedBytesPerSec * 0.6f + instant * 0.4f
+        else smoothedBytesPerSec * (1f - alpha) + instant * alpha
         return smoothedBytesPerSec
     }
 }

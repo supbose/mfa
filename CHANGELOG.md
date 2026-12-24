@@ -1,3 +1,24 @@
+## [1.7.52] - 2026-12-24
+### 🚀 新增功能
+
+- [052c7c2](/-/commit/052c7c253113c458a148d9adac95815370549143) 新增(mock): 新增本地 Gitee API 模拟服务及相关脚本 (mock/.gitignore, mock/gen_certs.sh, mock/server.py, package.json)
+- [8bd02d9](/-/commit/8bd02d90069ebca02a74e0a018c01e6578603353) 新增(backup): 任一令牌数据库改动都触发云备份自动同步 (app/src/main/java/com/qingshu/securitycenter/AppContainer.kt, app/src/main/java/com/qingshu/securitycenter/ValidatorApp.kt, app/src/main/java/com/qingshu/securitycenter/backup/BackupDirtySync.kt, app/src/main/java/com/qingshu/securitycenter/backup/BackupViewModel.kt, app/src/main/java/com/qingshu/securitycenter/data/local/db/TotpDao.kt, app/src/main/java/com/qingshu/securitycenter/data/repository/TotpRepository.kt, app/src/main/java/com/qingshu/securitycenter/settings/LocalOnlyPrefs.kt, app/src/main/java/com/qingshu/securitycenter/ui/codes/TokenEditScreen.kt, app/src/main/res/values-en/strings.xml, app/src/main/res/values/strings.xml, app/src/test/java/com/qingshu/securitycenter/backup/BackupDirtySyncTest.kt, app/src/test/java/com/qingshu/securitycenter/data/TotpRepositoryChangeNotifyTest.kt, app/src/test/java/com/qingshu/securitycenter/data/TotpRepositoryImportMergeTest.kt)
+
+### 🩹 修复 Bug
+
+- [0504564](/-/commit/050456436b3b3c622bbd139dfd915d3fa759c1c3) 修复(update): UI 层进度帧按 100ms 节流，避免 50Hz 全量重组 (app/src/main/java/com/qingshu/securitycenter/ValidatorApp.kt)
+- [0459199](/-/commit/04591997a077e4404ca0bad8403a4bb1b09f759e) 修复(update): 速度估算改时间常数平滑，同毫秒帧不清零 (app/src/main/java/com/qingshu/securitycenter/ui/update/DownloadProgressBar.kt, app/src/test/java/com/qingshu/securitycenter/ui/update/DownloadProgressDisplayTest.kt)
+- [3db7c07](/-/commit/3db7c07c036f4c5720b6b0affe6d166a9362517c) 修复(update): 固定进度区尺寸，消除下载时抽屉抖动 (app/src/main/java/com/qingshu/securitycenter/ui/update/DownloadProgressBar.kt, app/src/main/java/com/qingshu/securitycenter/ui/update/UpdateFallbackOverlay.kt)
+- [be14c95](/-/commit/be14c956009eb0562dc6e58ed9a46ceabd529b4f) 修复(backup): 多仓库场景下缺密码仓库的待备份信号不再被其它仓库的成功清掉 (app/src/main/java/com/qingshu/securitycenter/backup/BackupDirtySync.kt)
+
+### 📝 文档更新
+
+- [c6d6716](/-/commit/c6d67161a1c8fd72ae2077ea3e8fac2d77c3e0ac) 文档(backup): 删除确认弹窗文案与新自动同步行为保持一致 (app/src/main/res/values-en/strings.xml, app/src/main/res/values/strings.xml)
+
+### 📦 构建系统
+
+- [29ba270](/-/commit/29ba270b577cfb5d0faef2db8cb7787c4f846b72) 构建(app): 更新扫描库aar文件并修正其MD5校验和 (app/libs/MD5SUMS.md5, app/libs/scan-release.aar)
+
 ## [1.7.51] - 2026-12-24
 ### 📝 其他
 

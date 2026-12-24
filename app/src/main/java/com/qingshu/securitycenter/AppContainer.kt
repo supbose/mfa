@@ -69,9 +69,11 @@ class AppContainer(app: ValidatorApp) {
     val backupManager: BackupManager = BackupManager(app, udbTokenStore, backupPrefs, backupSecrets)
 
     init {
-        // 仅在「添加令牌」时触发云备份防抖同步（用户要求：仅添加 TOTP 触发自动备份）。
-        // Repository 只上抛「已添加」回调，备份细节（配置/密码/纯本地闸门）收敛在 backup 层。
-        totpRepository.onTokenAdded = { BackupDirtySync.markDirty(appContext) }
+        // 任一令牌数据变更（增 / 删 / 改标签 / 改名 / 换图标 / 置顶 / HOTP 计数器前进）
+        // 都会触发云备份防抖同步——只要用户开了「自动同步」，本机数据的任何改动都应落到云端，
+        // 否则换机恢复会拿到旧数据。Repository 只上抛「数据已变更」回调，
+        // 备份细节（配置 / 密码 / 纯本地闸门）收敛在 backup 层。
+        totpRepository.onDataChanged = { BackupDirtySync.markDirty(appContext) }
     }
 
     /**

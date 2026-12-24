@@ -11,8 +11,10 @@
     "emulatorBuild": "python scripts/run_on_emulator.py --build",
     "emulatorList": "python scripts/run_on_emulator.py --list-avds",
     "emulatorNoInstall": "python scripts/run_on_emulator.py --no-install",
-    "libsBuild": "python build_aars.py"
+    "libsBuild": "python build_aars.py",
+    "mock": "python mock/server.py",
+    "mockCerts": "bash mock/gen_certs.sh"
   },
   "type": "module",
-  "version": "1.7.51"
+  "version": "1.7.52"
 }

@@ -26,6 +26,7 @@ import com.qingshu.securitycenter.R
 import com.qingshu.securitycenter.network.NetFeature
 import com.qingshu.securitycenter.network.NetworkGate
 import com.qingshu.securitycenter.floating.FloatingEntryController
+import com.qingshu.securitycenter.backup.BackupDirtySync
 import com.qingshu.securitycenter.settings.LocalOnlyPrefs
 import com.qingshu.securitycenter.ui.scan.QrLoginConfig
 import com.qingshu.udb.UdbGate
@@ -130,6 +131,13 @@ class ValidatorApp : Application(), UpdateGateway, LocalOnlyController {
         UpdateGate.isNetworkAllowed = { NetworkGate.allow(NetFeature.UPDATE_CHECK) }
         UdbGate.isNetworkAllowed = { NetworkGate.allow(NetFeature.CLOUD_BACKUP) }
         container = AppContainer(this)
+        // 云端备份「拦截 → 放行」翻转钩子：纯本地模式下已开启自动备份、但因闸门挡下从未备份的
+        // 仓库，在用户关闭本地模式 / 单独放行云备份时，主动补一次自动备份触发（带启用仓库守卫，
+        // 避免无云备份配置时空调度）。修复「开了自动备份却从不在放行后备份」的已知缺口。
+        LocalOnlyPrefs.setOnCloudBackupAllowedListener {
+            val hasEnabled = container.backupPrefs.all().any { it.enabled && it.isConfigured }
+            if (hasEnabled) BackupDirtySync.markDirty(this)
+        }
         // 悬浮入口：按持久化偏好对齐前台服务状态（默认关闭=不启动，无行为变化）。
         // 用户在前台主动开启开关时由 FloatingEntryController.setEnabled 启动，规避后台启动限制。
         FloatingEntryController.sync(this)
@@ -299,11 +307,25 @@ class ValidatorApp : Application(), UpdateGateway, LocalOnlyController {
         }
         _downloadStatusFlow.value = DownloadUiStatus.DOWNLOADING
         appScope.launch {
+            var lastUiEmitMs = 0L
             runCatching {
                 UpdateManager.getInstance().download(info).collect { progress ->
                     // isComplete 的那一帧交给 onDownloadComplete（会唤起安装器），
                     // 此处置空让进度弹窗先收起。
-                    _downloadProgressFlow.value = progress.takeUnless { it.isComplete }
+                    if (progress.isComplete) {
+                        _downloadProgressFlow.value = null
+                    } else {
+                        // qup 以 20ms 发射进度（约 50Hz），UI 层按 100ms 节流：
+                        // 进度条仍按真实字节比例推进，同时避免 50Hz 全量重组与数字乱跳。
+                        // 首帧或换源回零立即放行，避免首帧延迟、旧进度残留。
+                        val now = System.currentTimeMillis()
+                        if (lastUiEmitMs == 0L || now - lastUiEmitMs >= 100L ||
+                            progress.bytesDownloaded == 0L
+                        ) {
+                            lastUiEmitMs = now
+                            _downloadProgressFlow.value = progress
+                        }
+                    }
                 }
             }.onSuccess {
                 // 流正常结束 = 校验通过、即将由 onDownloadComplete 唤起安装器

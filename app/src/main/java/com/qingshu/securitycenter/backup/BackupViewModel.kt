@@ -245,8 +245,9 @@ class BackupViewModel(
     fun setPassword(password: CharArray) {
         manager.secrets.savePassword(configId, password)
         passwordSaved = true
-        // 注：保存密码不再触发自动备份——用户要求「仅添加 TOTP 时自动备份」，
-        // 设密码属于配置动作，不触发备份（缺密码时被跳过的脏标记会在下次添加令牌时落盘）。
+        // 保存密码后立刻触发一次自动备份：之前因缺密码被跳过、保留下来的脏标记
+        // 此刻可真正落盘，避免「改了数据却要等下次再改才备份」的空窗。
+        BackupDirtySync.markDirty(ctx)
         _message.value = UiError.Res(R.string.backup_pwd_saved_local)
     }
 
@@ -275,9 +276,13 @@ class BackupViewModel(
         // 之后 flushPersist 用 upsertPreservingEnabled 保留这条已落盘的 enabled，并顺带落盘表单字段。
         manager.prefs.setEnabled(configId, on)
         flushPersist()
-        // 注：开启自动备份不再自动触发备份——用户要求「仅添加 TOTP 时自动备份」，
-        // 故此处不再 UdbSyncWorker.schedule / BackupDirtySync.markDirty，
-        // 首份备份会在用户下一次「添加令牌」时（30s 防抖）自然产生。
+        if (on) {
+            UdbSyncWorker.schedule(ctx)
+            // 启用即触发一次自动备份：把本机已有的令牌集立即推到云端，
+            // 否则「开启备份」后只要不再改令牌就永远没有首份备份。
+            // 若本机尚未存密码，Worker 会跳过并保留脏标记，待用户设密码后由下次变更再触发。
+            BackupDirtySync.markDirty(ctx)
+        }
         _message.value = UiError.Res(if (on) R.string.backup_enabled_on else R.string.backup_enabled_off)
     }
 

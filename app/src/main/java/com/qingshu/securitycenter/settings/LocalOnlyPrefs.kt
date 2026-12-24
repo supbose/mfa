@@ -48,6 +48,21 @@ object LocalOnlyPrefs {
     /** 同步快照：是否已放行云端备份。 */
     val allowCloudBackupNow: Boolean get() = _allowCloudBackup.value
 
+    /**
+     * 云端备份「拦截 → 放行」翻转回调。由备份模块注入：当云端备份从被拦截翻转为放行时，
+     * 给已开启自动备份、但因闸门挡下而从未备份的仓库补一次触发。
+     *
+     * 仅在 [setEnabled] / [setAllowCloudBackup] 发生 blocked→allowed 翻转时触发；
+     * [init] 读取持久化初值不会触发，避免启动即误调度一次后台任务。
+     */
+    var onCloudBackupAllowed: (() -> Unit)? = null
+        private set
+
+    /** 注入回调（备份模块在 Application.onCreate 注册）。 */
+    fun setOnCloudBackupAllowedListener(block: () -> Unit) {
+        onCloudBackupAllowed = block
+    }
+
     fun init(context: Context) {
         val p = context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
         prefs = p
@@ -55,15 +70,27 @@ object LocalOnlyPrefs {
         _allowCloudBackup.value = p.getBoolean(KEY_ALLOW_CLOUD, false)
     }
 
+    /** 当前云端备份是否被放行（与 [com.qingshu.securitycenter.network.NetworkGate.allow] 对 CLOUD_BACKUP 的判定一致）。 */
+    private fun cloudBackupAllowedNow(): Boolean = !_enabled.value || _allowCloudBackup.value
+
+    /** 若云端备份由「拦截」翻转为「放行」，触发回调。 */
+    private fun notifyIfCloudBecameAllowed(wasAllowed: Boolean) {
+        if (!wasAllowed && cloudBackupAllowedNow()) onCloudBackupAllowed?.invoke()
+    }
+
     /** 写入纯本地模式开关（仅改状态与持久化，调度等副作用由宿主自行处理）。 */
     fun setEnabled(on: Boolean) {
+        val wasAllowed = cloudBackupAllowedNow()
         _enabled.value = on
         prefs?.edit()?.putBoolean(KEY_ENABLED, on)?.apply()
+        notifyIfCloudBecameAllowed(wasAllowed)
     }
 
     /** 写入「云端备份放行」子开关。 */
     fun setAllowCloudBackup(on: Boolean) {
+        val wasAllowed = cloudBackupAllowedNow()
         _allowCloudBackup.value = on
         prefs?.edit()?.putBoolean(KEY_ALLOW_CLOUD, on)?.apply()
+        notifyIfCloudBecameAllowed(wasAllowed)
     }
 }

@@ -35,7 +35,7 @@
     <string name="backup_format_unsupported">备份格式不受支持，请升级 App 后重试</string>
 
     <!-- 删除令牌的备份边界提示（Issue 14） -->
-    <string name="token_delete_backup_note">删除仅移除本机令牌；已开启云备份时，历史备份文件不会被删除。</string>
+    <string name="token_delete_backup_note">删除会移除本机令牌，并自动生成一份不含该令牌的新备份；此前已上传的历史备份文件不会被删除。</string>
 
     <!-- 帮助页 FAQ（Issue 23 / P2-11）：文案与产品行为强绑定，改动前先核对对应功能实现 -->
     <!-- ============ 帮助页：功能使用指南（分组展示，每条含 用途/操作/场景/注意 四段，\n 分行） ============ -->
@@ -53,7 +53,7 @@
     <string name="help_faq_local_backup_q">本机备份（导出 .qsc 文件）</string>
     <string name="help_faq_local_backup_a">用途：把全部令牌导出为一个 .qsc 加密文件，存到本机或自行传到任意位置，不经过任何云端。\n操作：「我的 → 云备份」进入「本机 .qsc 文件备份」：首次需设置备份密码，之后点「导出到本机（.qsc）」选择保存位置即可。\n场景：换机或重装前留存；完全不使用云服务时的离线备份手段。\n注意：文件用备份密码加密，密码丢失将无法解密；导出是导出那一刻的快照，令牌变化后需重新导出；.qsc 仍是敏感文件，请存放在可信位置。</string>
     <string name="help_faq_cloud_backup_q">云备份（自动同步到私有仓库）</string>
-    <string name="help_faq_cloud_backup_a">用途：把令牌加密备份到自己的 GitHub / Gitee 私有仓库，换机或多设备都能找回。\n操作：「我的 → 云备份」绑定仓库（如 GitHub，按引导完成授权）→ 打开「自动同步」开关：此后每次添加令牌都会自动加密上传；也可随时点「立即备份」。每次备份都是一个带时间戳的新 .qsc 文件，旧备份不会被覆盖。\n场景：多台设备使用，或希望有异地副本时。\n注意：备份文件虽已加密，仓库仍建议保持私有；「自动同步」只在添加令牌时触发，编辑、删除等操作不触发；备份密码务必牢记（见下文）。</string>
+    <string name="help_faq_cloud_backup_a">用途：把令牌加密备份到自己的 GitHub / Gitee 私有仓库，换机或多设备都能找回。\n操作：「我的 → 云备份」绑定仓库（如 GitHub，按引导完成授权）→ 打开「自动同步」开关：此后本机令牌数据的任何改动（添加、删除、改名、换图标、改标签、置顶）都会自动加密上传；也可随时点「立即备份」。每次备份都是一个带时间戳的新 .qsc 文件，旧备份不会被覆盖。\n场景：多台设备使用，或希望有异地副本时。\n注意：备份文件虽已加密，仓库仍建议保持私有；「自动同步」对改动有约 30 秒的防抖，同一批连续改动只会上传一份；备份密码务必牢记（见下文）。</string>
     <string name="help_faq_backup_restore_q">如何恢复备份</string>
     <string name="help_faq_backup_restore_a">用途：从备份文件把令牌恢复到本机。\n操作：本机备份：「我的 → 云备份 → 从本机文件恢复（.qsc）」选择文件并输入备份密码；云备份：进入对应仓库，在备份列表中选任意一份 .qsc 恢复。\n场景：换新手机、重装应用，或误删令牌后找回。\n注意：恢复按密钥去重后合并到本机，已存在的令牌自动跳过，不会覆盖或重复；本机保存过密码可直接使用，换机或重装后需输入密码原文。</string>
     <string name="help_faq_verify_backup_q">如何验证备份是否可用</string>
@@ -352,7 +352,7 @@
     <string name="codes_edit_not_found">令牌不存在或已被删除</string>
     <string name="codes_refresh_in_fmt">%1$d 秒后刷新</string>
     <string name="codes_delete_confirm_title">删除「%1$s」？</string>
-    <string name="codes_delete_confirm_text">本机令牌删除后无法撤销；已开启云备份时，历史备份文件不受影响。</string>
+    <string name="codes_delete_confirm_text">本机令牌删除后无法撤销；已开启云备份自动同步时，将自动生成一份不含该令牌的新备份，历史备份文件不会被删除。</string>
     <string name="codes_fatal_title">令牌数据无法读取</string>
     <string name="codes_logout_confirm_text">确定退出当前账号吗？本机令牌数据会保留，令牌功能可继续使用。</string>
     <string name="codes_local_only_on_title">开启纯本地模式？</string>

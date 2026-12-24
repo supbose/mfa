@@ -52,13 +52,21 @@ class TotpRepository(private val dao: TotpDao) {
     }
 
     /**
-     * 添加令牌通知（云备份防抖同步挂钩）：仅当用户**添加**令牌（手动添加 / 扫码粘贴 / 批量恢复）成功时触发，
-     * 用户明确要求「仅在添加 TOTP 时自动备份」——编辑、删除、置顶、使用 HOTP 等不再触发，
-     * 避免在非添加场景下把数据备份至仓库。
+     * 令牌数据变更通知（云备份防抖同步挂钩）：**任一**数据库写操作真正改变了数据后触发。
+     *
+     * 覆盖范围（全部会影响云端快照内容的写路径）：
+     * - 添加：手动入库 / 扫码粘贴 / 批量恢复（[addEntry] / [addFromUri] / [importEntries]）
+     * - 删除：[removeEntry]
+     * - 编辑：[updateTag] / [updatePinned] / [updateAlias] / [updateIcon]
+     * - 取用：HOTP 计数器 +1（[consumeHotp]，counter 进备份载荷，跨机恢复需保持一致）
+     *
+     * 「值未变化则不触发」：各 update 方法只在 DAO 真的改动了行（返回值 > 0）时才通知，
+     * 避免「打开编辑页什么都没改」也产出一份云端备份。
+     *
      * 由 AppContainer 组装时挂接到 [com.qingshu.securitycenter.backup.BackupDirtySync]；
      * 未挂接时为 null，无任何副作用。Repository 不感知云备份细节（分层边界）。
      */
-    var onTokenAdded: (() -> Unit)? = null
+    var onDataChanged: (() -> Unit)? = null
 
     /**
      * 手动入库。返回新行 id；secret 唯一索引冲突（已存在同密钥令牌）时返回 **-1**。
@@ -67,24 +75,27 @@ class TotpRepository(private val dao: TotpDao) {
     suspend fun addEntry(entry: TotpEntry): Long {
         val id = dao.insert(entry.copy(createdAt = System.currentTimeMillis()))
         refresh()
-        if (id != -1L) onTokenAdded?.invoke()
+        if (id != -1L) onDataChanged?.invoke()
         return id
     }
 
     suspend fun removeEntry(id: Long) {
-        dao.delete(id)
+        val deleted = dao.delete(id)
         // 必须清缓存：否则该 id 若被后续新增条目复用（Room 自增不保证不复用删除行 id），
         // 会命中已删除条目的旧码。
         codeCache.remove(id)
         refresh()
-        // 删除令牌不触发云备份：用户要求仅「添加 TOTP」时自动备份。
+        // 删除行数为 0 说明该 id 本就不存在，数据未变 → 不触发云备份。
+        if (deleted > 0) onDataChanged?.invoke()
     }
 
     /** 更新令牌自定义标签；传空串视为「未定义标签」。 */
     suspend fun updateTag(id: Long, tag: String) {
-        dao.updateTag(id, tag.trim())
-        refresh()
-        // 编辑标签不触发云备份：用户要求仅「添加 TOTP」时自动备份。
+        val changed = dao.updateTag(id, tag.trim())
+        if (changed > 0) {
+            refresh()
+            onDataChanged?.invoke()
+        }
     }
 
     /**
@@ -92,23 +103,29 @@ class TotpRepository(private val dao: TotpDao) {
      * 写入后 refresh() 让列表以新顺序重新发射。
      */
     suspend fun updatePinned(id: Long, pinned: Boolean) {
-        dao.updatePinned(id, pinned)
-        refresh()
-        // 置顶变更不触发云备份：用户要求仅「添加 TOTP」时自动备份。
+        val changed = dao.updatePinned(id, pinned)
+        if (changed > 0) {
+            refresh()
+            onDataChanged?.invoke()
+        }
     }
 
     /** 更新令牌自定义显示名；传空串视为「未改名」，卡片回退到 issuer / label。 */
     suspend fun updateAlias(id: Long, alias: String) {
-        dao.updateAlias(id, alias.trim())
-        refresh()
-        // 改名不触发云备份：用户要求仅「添加 TOTP」时自动备份。
+        val changed = dao.updateAlias(id, alias.trim())
+        if (changed > 0) {
+            refresh()
+            onDataChanged?.invoke()
+        }
     }
 
     /** 更新令牌头像图标 key；传空串视为「自动匹配」，按 issuer 匹配品牌图标。 */
     suspend fun updateIcon(id: Long, icon: String) {
-        dao.updateIcon(id, icon.trim())
-        refresh()
-        // 换图标不触发云备份：用户要求仅「添加 TOTP」时自动备份。
+        val changed = dao.updateIcon(id, icon.trim())
+        if (changed > 0) {
+            refresh()
+            onDataChanged?.invoke()
+        }
     }
 
     /** otpauth URI 入库结果。 */
@@ -127,7 +144,7 @@ class TotpRepository(private val dao: TotpDao) {
         val id = dao.insert(e.copy(createdAt = System.currentTimeMillis()))
         refresh()
         return if (id == -1L) AddUriResult.DUPLICATE else {
-            onTokenAdded?.invoke()
+            onDataChanged?.invoke()
             AddUriResult.ADDED
         }
     }
@@ -208,10 +225,11 @@ class TotpRepository(private val dao: TotpDao) {
     suspend fun consumeHotp(entry: TotpEntry): String {
         val code = TotpGenerator.generate(entry)
         if (entry.type == TotpType.HOTP) {
-            dao.incrementCounter(entry.id)
+            val changed = dao.incrementCounter(entry.id)
             refresh()
-            // 使用 HOTP 不触发云备份：用户要求仅「添加 TOTP」时自动备份，
-            // 且计数器前进属于本地取用、非新增令牌。
+            // counter 是备份载荷的一部分（[BackupToken.counter]）：跨机恢复时若计数器回退，
+            // 服务端会把「已用过」的码判为重放而拒绝。故计数器前进同样属于数据变更，须同步。
+            if (changed > 0) onDataChanged?.invoke()
         }
         return code
     }
@@ -238,8 +256,7 @@ class TotpRepository(private val dao: TotpDao) {
         if (added > 0) {
             refresh()
             // 恢复 = 批量「添加令牌」：触发云备份防抖同步，让其它已启用仓库也拿到这批新令牌。
-            // 与「仅在添加 TOTP 时自动备份」的诉求一致。
-            onTokenAdded?.invoke()
+            onDataChanged?.invoke()
         }
         return added
     }

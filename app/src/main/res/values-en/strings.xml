@@ -25,7 +25,7 @@
     <string name="backup_format_unsupported">Backup format not supported. Please upgrade the app and try again</string>
 
     <!-- Backup boundary note when deleting a token (Issue 14) -->
-    <string name="token_delete_backup_note">Deleting only removes tokens on this device; existing cloud backup files are not deleted.</string>
+    <string name="token_delete_backup_note">Deleting removes the token on this device and automatically writes a new backup without it; previously uploaded backup files are not deleted.</string>
 
     <!-- Help page FAQ (Issue 23 / P2-11) -->
     <!-- ============ Help: feature guide (grouped; each entry has Purpose/Steps/When/Note, \n-separated) ============ -->
@@ -43,7 +43,7 @@
     <string name="help_faq_local_backup_q">Local backup (export a .qsc file)</string>
     <string name="help_faq_local_backup_a">Purpose: export all tokens into one encrypted .qsc file kept on the device or moved anywhere — no cloud involved.\nSteps: Me → Cloud backup → "Local .qsc file backup": set a backup password the first time, then tap "Export to device (.qsc)" and choose a location.\nWhen: before switching or reinstalling devices; or as the offline option when you avoid cloud services entirely.\nNote: the file is encrypted with the backup password — a lost password means an unreadable file; an export is a snapshot, re-export after changes; .qsc files remain sensitive, store them somewhere trustworthy.</string>
     <string name="help_faq_cloud_backup_q">Cloud backup (auto sync to a private repo)</string>
-    <string name="help_faq_cloud_backup_a">Purpose: back tokens up, encrypted, to your own GitHub / Gitee private repo so they can be restored on any device.\nSteps: Me → Cloud backup → bind a repo (e.g. GitHub, follow the authorisation guide) → turn on "Auto sync": every added token is uploaded automatically; you can also tap "Back up now". Each backup is a new timestamped .qsc file — older ones are never overwritten.\nWhen: you use several devices, or want an off-site copy.\nNote: files are encrypted, but keep the repo private anyway; auto sync triggers only when adding tokens, not on edits or deletions; never lose the backup password (see below).</string>
+    <string name="help_faq_cloud_backup_a">Purpose: back tokens up, encrypted, to your own GitHub / Gitee private repo so they can be restored on any device.\nSteps: Me → Cloud backup → bind a repo (e.g. GitHub, follow the authorisation guide) → turn on "Auto sync": from then on any change to your local token data (adding, deleting, renaming, changing the icon, tag or pin) is uploaded automatically; you can also tap "Back up now". Each backup is a new timestamped .qsc file — older ones are never overwritten.\nWhen: you use several devices, or want an off-site copy.\nNote: files are encrypted, but keep the repo private anyway; auto sync is debounced by about 30 seconds, so a burst of edits produces a single upload; never lose the backup password (see below).</string>
     <string name="help_faq_backup_restore_q">How to restore a backup</string>
     <string name="help_faq_backup_restore_a">Purpose: bring tokens back to this device from a backup file.\nSteps: local: Me → Cloud backup → "Restore from local file (.qsc)", pick the file and enter the password; cloud: open the repo and restore from any .qsc in the backup list.\nWhen: on a new phone, after reinstalling, or to recover deleted tokens.\nNote: restore merges by secret and skips existing tokens — nothing is overwritten or duplicated; a password saved on this device is reused, but a new device or reinstall needs the original password.</string>
     <string name="help_faq_verify_backup_q">How to verify a backup works</string>
@@ -342,7 +342,7 @@
     <string name="codes_edit_not_found">Token not found or already deleted</string>
     <string name="codes_refresh_in_fmt">Refreshes in %1$d s</string>
     <string name="codes_delete_confirm_title">Delete \"%1$s\"?</string>
-    <string name="codes_delete_confirm_text">Deleting this token cannot be undone. Existing cloud backup files are not affected.</string>
+    <string name="codes_delete_confirm_text">Deleting this token cannot be undone. When cloud auto-sync is enabled, a new backup without this token will be created automatically; existing backup files are not deleted.</string>
     <string name="codes_fatal_title">Token data cannot be read</string>
     <string name="codes_logout_confirm_text">Sign out of the current account? Token data on this device is kept and token features keep working.</string>
     <string name="codes_local_only_on_title">Turn on offline-only mode?</string>

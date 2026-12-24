@@ -1,11 +1,9 @@
 package com.qingshu.securitycenter.data.local.db
 
 import androidx.room.Dao
-import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
-import androidx.room.Update
 import com.qingshu.securitycenter.totp.TotpEntry
 
 /**
@@ -29,9 +27,6 @@ interface TotpDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertAll(entries: List<TotpEntry>): List<Long>
 
-    @Update
-    suspend fun update(entry: TotpEntry): Int
-
     @Query("DELETE FROM totp WHERE id = :id")
     suspend fun delete(id: Long): Int
 
@@ -52,19 +47,29 @@ interface TotpDao {
     @Query("UPDATE totp SET counter = counter + 1 WHERE id = :id")
     suspend fun incrementCounter(id: Long): Int
 
-    /** 更新令牌的自定义标签（空串 = 未定义标签）。 */
-    @Query("UPDATE totp SET tag = :tag WHERE id = :id")
+    /**
+     * 更新令牌的自定义标签（空串 = 未定义标签）。
+     *
+     * WHERE 里带上「值确实不同」的条件：值与库中相同时**不写库**并返回 0，
+     * 调用方据此跳过列表刷新与云备份触发（避免「打开编辑页什么都没改」也产出一份备份）。
+     * tag 列是 NOT NULL，`!=` 比较不存在 NULL 语义问题。
+     */
+    @Query("UPDATE totp SET tag = :tag WHERE id = :id AND tag != :tag")
     suspend fun updateTag(id: Long, tag: String): Int
 
-    /** 设置 / 取消令牌置顶。pinned 由 Room 绑定为 INTEGER（true=1 / false=0）。 */
-    @Query("UPDATE totp SET pinned = :pinned WHERE id = :id")
+    /**
+     * 设置 / 取消令牌置顶。pinned 由 Room 绑定为 INTEGER（true=1 / false=0）。
+     *
+     * 同 [updateTag]：值未变化则不写库、返回 0。pinned 为 NOT NULL 列，比较安全。
+     */
+    @Query("UPDATE totp SET pinned = :pinned WHERE id = :id AND pinned != :pinned")
     suspend fun updatePinned(id: Long, pinned: Boolean): Int
 
-    /** 更新令牌自定义显示名（空串 = 未改名，回退到 issuer / label）。 */
-    @Query("UPDATE totp SET alias = :alias WHERE id = :id")
+    /** 更新令牌自定义显示名（空串 = 未改名，回退到 issuer / label）。同 [updateTag]：值未变则不写。 */
+    @Query("UPDATE totp SET alias = :alias WHERE id = :id AND alias != :alias")
     suspend fun updateAlias(id: Long, alias: String): Int
 
-    /** 更新令牌头像图标 key（空串 = 自动匹配模式，按 issuer 匹配品牌图标）。 */
-    @Query("UPDATE totp SET icon = :icon WHERE id = :id")
+    /** 更新令牌头像图标 key（空串 = 自动匹配模式，按 issuer 匹配品牌图标）。同 [updateTag]：值未变则不写。 */
+    @Query("UPDATE totp SET icon = :icon WHERE id = :id AND icon != :icon")
     suspend fun updateIcon(id: Long, icon: String): Int
 }
