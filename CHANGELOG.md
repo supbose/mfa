@@ -1,3 +1,8 @@
+## [1.7.50] - 2026-12-24
+### 🚀 新增功能
+
+- [0abf317](/-/commit/0abf317c412b2804625917be9d73043b8d81b3b2) 新增(splash): 改用 Compose 应用内启动层保证图标与品牌字可见 (app/src/main/java/com/qingshu/securitycenter/MainActivity.kt, app/src/main/java/com/qingshu/securitycenter/ui/navigation/SplashOverlay.kt)
+
 ## [1.7.49] - 2026-12-24
 ### 🚀 新增功能
 

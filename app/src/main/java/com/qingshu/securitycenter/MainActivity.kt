@@ -2,16 +2,21 @@ package com.qingshu.securitycenter
 
 import android.content.Intent
 import android.os.Bundle
-import android.os.SystemClock
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.ProcessLifecycleOwner
 import com.qingshu.securitycenter.auth.AppLock
 import com.qingshu.securitycenter.ui.navigation.AppNav
+import com.qingshu.securitycenter.ui.navigation.SplashOverlay
 import com.qingshu.securitycenter.ui.theme.ThemePrefs
 import com.qingshu.securitycenter.ui.theme.ValidatorTheme
 
@@ -21,9 +26,10 @@ import com.qingshu.securitycenter.ui.theme.ValidatorTheme
 // AppCompatDelegate.setApplicationLocales（API 26-32 持久化 + 重建分发）。
 // AppCompatActivity 本身是 ComponentActivity 子类，Compose 的 setContent 不受影响。
 //
-// 启动页：由 core-splashscreen 接管（Manifest 入口主题 Theme.ValidatorApp.Splash），
-// 全 API 26–36 统一品牌蓝底 + 盾牌图标；setKeepOnScreenCondition 保证「至少 2s 且初始化
-// 就绪」后才撤下，避免 release 包首帧过快导致 splash 一闪而过，也不再需要应用内第二屏。
+// 启动页：两段衔接——系统 starting window（Manifest 入口主题 Theme.ValidatorApp.Splash）
+// 提供品牌蓝底无缝过渡，随后由 Compose 应用内 SplashOverlay 绘制品牌蓝底 + 盾牌 + 品牌字，
+// 保证「至少 BuildConfig.MIN_SPLASH_DURATION_MS 且初始化就绪」后才淡出；
+// 不依赖 Android 12+ 系统 splash 的圆形图标遮罩，API 26–36 视觉一致。
 //
 // 状态栏/刘海：enableEdgeToEdge 开启全屏沉浸，窗口绘制延伸到系统栏底下，
 // 各页面头部背景色（colorScheme.primary 等）自然填充刘海区域，
@@ -37,9 +43,9 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         val app = application as ValidatorApp
         splashScreen.setKeepOnScreenCondition {
+            // 只等同步初始化就绪，不在此处占满 2s：否则会与 Compose 启动层叠加成两段等待。
             // 首帧绘制前每帧回调，因此就绪信号只能用不依赖 Compose 首帧的同步初始化状态。
-            !app.startupReady.value ||
-                (SystemClock.uptimeMillis() - app.coldStartUptimeMillis) < BuildConfig.MIN_SPLASH_DURATION_MS
+            !app.startupReady.value
         }
         enableEdgeToEdge()
         ThemePrefs.init(this)
@@ -70,7 +76,16 @@ class MainActivity : AppCompatActivity() {
         app.markStartupReady()
         setContent {
             ValidatorTheme {
-                AppNav(app.container)
+                val startupReady by app.startupReady.collectAsState()
+                Box(Modifier.fillMaxSize()) {
+                    AppNav(app.container)
+                    // 应用内启动层盖在 AppNav 与 AppLockOverlay 之上，到时且就绪后淡出
+                    SplashOverlay(
+                        coldStartUptimeMillis = app.coldStartUptimeMillis,
+                        startupReady = startupReady,
+                        minDurationMs = BuildConfig.MIN_SPLASH_DURATION_MS
+                    )
+                }
             }
         }
     }

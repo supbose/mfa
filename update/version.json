@@ -1,10 +1,10 @@
 {
-  "versionCode": 10749,
-  "versionName": "1.7.49",
-  "downloadUrl": "app-1.7.49.apk",
-  "changelog": "新增: 启动屏最短时长支持 key.yml 配置并硬锁 2000ms 下限\n新增: 接入 core-splashscreen，启动屏至少 2s 且初始化就绪后退出",
+  "versionCode": 10750,
+  "versionName": "1.7.50",
+  "downloadUrl": "app-1.7.50.apk",
+  "changelog": "新增: 改用 Compose 应用内启动层保证图标与品牌字可见",
   "isForceUpdate": false,
-  "fileSha256": "b2d45130d17df75cd8b844a166ea3a01c051ee9ed08378a80813d75ce81987bd",
+  "fileSha256": "e1fab0f84900d2873480de0efaa08083ca5d8b5a3e755a6efed7a1f298b857c9",
   "fileSize": 13042233,
   "autoUpdate": true
 }
