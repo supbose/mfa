@@ -7,6 +7,7 @@ import android.content.SharedPreferences
 import android.net.Uri
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.widget.Toast
 import androidx.core.content.FileProvider
 import com.qingshu.qup.DownloadProgress
@@ -52,6 +53,21 @@ class ValidatorApp : Application(), UpdateGateway, LocalOnlyController {
 
     lateinit var container: AppContainer
         private set
+
+    /** 进程冷启动时刻（构造时记录，早于 onCreate），用于启动屏最短显示时长判定。
+     *  进程级值：配置变更重建时已远超 2s，不会重复展示启动屏。 */
+    val coldStartUptimeMillis: Long = SystemClock.uptimeMillis()
+
+    /** 同步初始化就绪信号：Application.onCreate 全部执行完，且 MainActivity 的
+     *  ThemePrefs / AppLock 初始化完成后置 true。
+     *  core-splashscreen 的 setKeepOnScreenCondition 在首帧绘制前每帧回调，
+     *  因此这里只能依赖非 Compose 的同步初始化，不能等首帧组合完成。 */
+    val startupReady = MutableStateFlow(false)
+
+    /** 由 MainActivity 在所有同步初始化完成后调用，与最短时长共同决定启动屏退出时机。 */
+    fun markStartupReady() {
+        startupReady.value = true
+    }
 
     /** 升级链路文案统一走这里：Application context 切语言后 resources 可能仍是旧 locale。 */
     private val localizedContext: Context
@@ -369,6 +385,7 @@ class ValidatorApp : Application(), UpdateGateway, LocalOnlyController {
 
     companion object {
         private const val TAG = "ValidatorApp"
+
         private const val PREFS_NAME = "qup_update"
         private const val KEY_PENDING = "pending_update"
 

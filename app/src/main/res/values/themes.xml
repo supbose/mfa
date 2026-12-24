@@ -4,4 +4,20 @@
          parent 必须为 Theme.AppCompat 系（AppCompatActivity 强制校验，国际化 P0），
          暗色由 values-night 提供 -->
     <style name="Theme.ValidatorApp" parent="Theme.AppCompat.Light.NoActionBar" />
+
+    <!-- 启动屏主题（Manifest 入口）：core-splashscreen 的 installSplashScreen()
+         在本主题下读取 compat 属性并挂上可保持的启动层，随后 setTheme 切到
+         postSplashScreenTheme 指向的主运行主题。
+         - API 26–30：compat SplashScreenView 绘制品牌蓝底 + 盾牌图标；
+           windowBackground 同步设为品牌蓝，避免冷启动进程阶段闪白/黑。
+         - API 31+：另见 values-v31 / values-night-v31 的平台 windowSplashScreen* 属性，
+           由系统 starting window 绘制（含底部品牌字样）。
+         - parent 保持 AppCompat 系，不能使用库自带的 Theme.SplashScreen（非 AppCompat 系，
+           会让 AppCompatActivity 启动即崩）。 -->
+    <style name="Theme.ValidatorApp.Splash" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:windowBackground">#FF0071BC</item>
+        <item name="windowSplashScreenBackground">#FF0071BC</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_icon_brand</item>
+        <item name="postSplashScreenTheme">@style/Theme.ValidatorApp</item>
+    </style>
 </resources>

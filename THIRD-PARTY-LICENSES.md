@@ -12,14 +12,14 @@
 
 | 协议（英文 / SPDX） | 中文名称 | 性质 | 组件数 |
 |---|---|---|---:|
-| Apache-2.0 | 阿帕奇许可证 2.0（Apache License 2.0） | 开源 | 151 |
+| Apache-2.0 | 阿帕奇许可证 2.0（Apache License 2.0） | 开源 | 152 |
 | MIT | MIT 许可证（MIT License） | 开源 | 4 |
 | Apache-2.0 / BSD-3-Clause | 阿帕奇许可证 2.0 / BSD 三条款许可证（双协议） | 开源 | 1 |
 | BSD（Zetetic） | BSD 许可证（Zetetic 版，SQLCipher 社区版） | 开源 | 1 |
 | ML Kit 服务条款（专有） | ML Kit 服务条款（专有，Google） | 专有 | 6 |
 | Android SDK License（专有） | Android SDK 许可（专有，Google） | 专有 | 4 |
 
-> 共 167 个组件，其中 10 个为 Google 专有组件（按其服务条款分发，非开源许可）。
+> 共 168 个组件，其中 10 个为 Google 专有组件（按其服务条款分发，非开源许可）。
 
 ## 组件清单
 
@@ -53,6 +53,7 @@
 | core-common | androidx.arch.core | 2.2.0 | 阿帕奇许可证 2.0（Apache License 2.0） | 开源 |
 | core-ktx | androidx.core | 1.18.0 | 阿帕奇许可证 2.0（Apache License 2.0） | 开源 |
 | core-runtime | androidx.arch.core | 2.2.0 | 阿帕奇许可证 2.0（Apache License 2.0） | 开源 |
+| core-splashscreen | androidx.core | 1.0.1 | 阿帕奇许可证 2.0（Apache License 2.0） | 开源 |
 | core-viewtree | androidx.core | 1.0.0 | 阿帕奇许可证 2.0（Apache License 2.0） | 开源 |
 | cursoradapter | androidx.cursoradapter | 1.0.0 | 阿帕奇许可证 2.0（Apache License 2.0） | 开源 |
 | customview | androidx.customview | 1.0.0 | 阿帕奇许可证 2.0（Apache License 2.0） | 开源 |

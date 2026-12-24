@@ -35,6 +35,7 @@
 - core-common (androidx.arch.core) 2.2.0 — Apache-2.0
 - core-ktx (androidx.core) 1.18.0 — Apache-2.0
 - core-runtime (androidx.arch.core) 2.2.0 — Apache-2.0
+- core-splashscreen (androidx.core) 1.0.1 — Apache-2.0
 - core-viewtree (androidx.core) 1.0.0 — Apache-2.0
 - cursoradapter (androidx.cursoradapter) 1.0.0 — Apache-2.0
 - customview (androidx.customview) 1.0.0 — Apache-2.0

@@ -1,10 +1,10 @@
 {
-  "versionCode": 10748,
-  "versionName": "1.7.48",
-  "downloadUrl": "app-1.7.48.apk",
-  "changelog": "工具: 同步 qup-release.aar 修复 chunked 下载进度条",
+  "versionCode": 10749,
+  "versionName": "1.7.49",
+  "downloadUrl": "app-1.7.49.apk",
+  "changelog": "新增: 启动屏最短时长支持 key.yml 配置并硬锁 2000ms 下限\n新增: 接入 core-splashscreen，启动屏至少 2s 且初始化就绪后退出",
   "isForceUpdate": false,
-  "fileSha256": "9dea6a32a77ff07a958b9f536ad699d46e83c91d7c9ca3fb8829dfe7a3802540",
-  "fileSize": 13037431,
+  "fileSha256": "b2d45130d17df75cd8b844a166ea3a01c051ee9ed08378a80813d75ce81987bd",
+  "fileSize": 13042233,
   "autoUpdate": true
 }

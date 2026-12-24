@@ -223,6 +223,12 @@ val updateWifiOnlyDownload: Boolean = boolProp("QSC_UPDATE_WIFI_ONLY_DOWNLOAD", 
 val downloadThreads: Int = intProp("QSC_DOWNLOAD_THREADS", 3)
 // 断点续传：默认 true，但仅 downloadThreads=1 时生效（分段路径不读写断点）。
 val downloadEnableResume: Boolean = boolProp("QSC_DOWNLOAD_ENABLE_RESUME", true)
+// 启动屏最短展示时长（毫秒）：默认 2000，key.yml 可裸名注入覆盖；
+// 构建期硬锁下限，防止误配 0/负数让 release 启动屏一闪而过。
+val minSplashDurationMs: Int = intProp("QSC_MIN_SPLASH_DURATION_MS", 2000)
+require(minSplashDurationMs >= 2000) {
+    "QSC_MIN_SPLASH_DURATION_MS 不得低于 2000ms，当前：$minSplashDurationMs"
+}
 
 // B 类：安全校验开关 —— **只在 debug 生效**，release / minifiedDebug 恒为 true
 val debugRequireChecksum: Boolean = boolProp("QSC_DEBUG_UPDATE_REQUIRE_CHECKSUM", true)
@@ -335,6 +341,8 @@ android {
         buildConfigField("boolean", "UPDATE_WIFI_ONLY_DOWNLOAD", "$updateWifiOnlyDownload")
         buildConfigField("int", "DOWNLOAD_THREADS", "$downloadThreads")
         buildConfigField("boolean", "DOWNLOAD_ENABLE_RESUME", "$downloadEnableResume")
+        // 启动屏最短展示时长（毫秒，long）：下限 2000 已在脚本顶部硬锁。
+        buildConfigField("long", "MIN_SPLASH_DURATION_MS", "${minSplashDurationMs}L")
         // 隐藏功能开关：「关于」长按 10 秒进配置查看页，默认 false，见脚本顶部 enableConfigViewer 说明。
         buildConfigField("boolean", "QSC_ENABLE_CONFIG_VIEWER", "$enableConfigViewer")
         // 截屏/录屏防护放行开关，默认 false（保持 FLAG_SECURE）；见脚本顶部 allowScreenshot 说明。
@@ -521,6 +529,10 @@ dependencies {
     // AGP 9.1 的版本（core 1.19+、lifecycle 2.11+、navigation 2.10+、Compose 1.12+）一律不升，
     // 留待 AGP 9 升级时统一跟进。
     implementation("androidx.core:core-ktx:1.18.0")
+    // 启动屏兼容层（API 26–36 统一可控时长）：installSplashScreen() +
+    // setKeepOnScreenCondition 保证启动屏至少展示 2s 且初始化就绪后才退出，
+    // 解决 release 包首帧过快导致 splash 一闪而过、API<31 根本没有启动屏的问题。
+    implementation("androidx.core:core-splashscreen:1.0.1")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.10.0")
     // 进程级前后台监听（ProcessLifecycleOwner）：驱动全局应用锁，自带去抖（旋转屏等短暂 stop/start 不触发）
     implementation("androidx.lifecycle:lifecycle-process:2.10.0")

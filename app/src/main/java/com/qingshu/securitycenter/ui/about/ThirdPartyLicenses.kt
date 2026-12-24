@@ -48,6 +48,7 @@ internal object ThirdPartyLicenses {
                 LicenseEntry("core-common", "androidx.arch.core", "2.2.0", "Apache-2.0", proprietary = false),
                 LicenseEntry("core-ktx", "androidx.core", "1.18.0", "Apache-2.0", proprietary = false),
                 LicenseEntry("core-runtime", "androidx.arch.core", "2.2.0", "Apache-2.0", proprietary = false),
+                LicenseEntry("core-splashscreen", "androidx.core", "1.0.1", "Apache-2.0", proprietary = false),
                 LicenseEntry("core-viewtree", "androidx.core", "1.0.0", "Apache-2.0", proprietary = false),
                 LicenseEntry("cursoradapter", "androidx.cursoradapter", "1.0.0", "Apache-2.0", proprietary = false),
                 LicenseEntry("customview", "androidx.customview", "1.0.0", "Apache-2.0", proprietary = false),

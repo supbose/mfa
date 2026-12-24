@@ -32,10 +32,12 @@
         android:networkSecurityConfig="@xml/${networkSecurityConfig}"
         android:localeConfig="@xml/locales_config"
         >
+        <!-- 启动入口用 Splash 主题（声明 postSplashScreenTheme）；MainActivity 在
+             super.onCreate 之前调用 installSplashScreen() 切到主运行主题并接管启动屏 -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:theme="@style/Theme.ValidatorApp">
+            android:theme="@style/Theme.ValidatorApp.Splash">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />

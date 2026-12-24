@@ -1,11 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Android 12+ 系统启动屏定制：品牌蓝底 + 白 S 与应用名合成图标，
-         与原 Compose 品牌启动页视觉一致，从而去掉第二屏 -->
-    <style name="Theme.ValidatorApp" parent="Theme.AppCompat.Light.NoActionBar">
+         与原 Compose 品牌启动页视觉一致，从而去掉第二屏。
+         入口主题为 Theme.ValidatorApp.Splash：这里同时声明平台属性与 compat 属性——
+         平台属性供系统 starting window（Activity 创建前）绘制，compat 属性供
+         core-splashscreen 的 setKeepOnScreenCondition 在 Activity 创建后接管。 -->
+    <style name="Theme.ValidatorApp.Splash" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:windowBackground">#FF0071BC</item>
         <item name="android:windowSplashScreenBackground">#FF0071BC</item>
         <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_icon_brand</item>
         <!-- 圆形图标区放不下应用名，放屏幕底部品牌条（200x80dp，无圆形裁剪） -->
         <item name="android:windowSplashScreenBrandingImage">@drawable/splash_brand_text</item>
+        <item name="windowSplashScreenBackground">#FF0071BC</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_icon_brand</item>
+        <item name="postSplashScreenTheme">@style/Theme.ValidatorApp</item>
     </style>
 </resources>

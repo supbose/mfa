@@ -2,9 +2,13 @@
 <resources>
     <!-- 暗色模式 v31：启动屏背景同为品牌蓝（资源优先级 night > v31，
          若只写 values-v31，暗色下会命中 values-night 的无 splash 属性版本） -->
-    <style name="Theme.ValidatorApp" parent="Theme.AppCompat.NoActionBar">
+    <style name="Theme.ValidatorApp.Splash" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">#FF0071BC</item>
         <item name="android:windowSplashScreenBackground">#FF0071BC</item>
         <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_icon_brand</item>
         <item name="android:windowSplashScreenBrandingImage">@drawable/splash_brand_text</item>
+        <item name="windowSplashScreenBackground">#FF0071BC</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_icon_brand</item>
+        <item name="postSplashScreenTheme">@style/Theme.ValidatorApp</item>
     </style>
 </resources>

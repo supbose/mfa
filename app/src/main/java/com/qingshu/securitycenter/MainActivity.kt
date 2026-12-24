@@ -2,9 +2,11 @@ package com.qingshu.securitycenter
 
 import android.content.Intent
 import android.os.Bundle
+import android.os.SystemClock
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.ProcessLifecycleOwner
@@ -19,8 +21,9 @@ import com.qingshu.securitycenter.ui.theme.ValidatorTheme
 // AppCompatDelegate.setApplicationLocales（API 26-32 持久化 + 重建分发）。
 // AppCompatActivity 本身是 ComponentActivity 子类，Compose 的 setContent 不受影响。
 //
-// 启动页：Android 12+ 由系统启动屏承担（values-v31/themes.xml 定制了品牌蓝底 +
-// 带「青数身份验证器」字样的图标），不再需要应用内第二屏。
+// 启动页：由 core-splashscreen 接管（Manifest 入口主题 Theme.ValidatorApp.Splash），
+// 全 API 26–36 统一品牌蓝底 + 盾牌图标；setKeepOnScreenCondition 保证「至少 2s 且初始化
+// 就绪」后才撤下，避免 release 包首帧过快导致 splash 一闪而过，也不再需要应用内第二屏。
 //
 // 状态栏/刘海：enableEdgeToEdge 开启全屏沉浸，窗口绘制延伸到系统栏底下，
 // 各页面头部背景色（colorScheme.primary 等）自然填充刘海区域，
@@ -28,7 +31,16 @@ import com.qingshu.securitycenter.ui.theme.ValidatorTheme
 // 图标明暗由 ValidatorTheme 中的 SideEffect 按当前模式同步。
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+        // 必须在 super.onCreate 之前：读取 Splash 主题的 compat 属性，
+        // 并把 Activity 主题切到 postSplashScreenTheme（主运行主题）。
+        val splashScreen = installSplashScreen()
         super.onCreate(savedInstanceState)
+        val app = application as ValidatorApp
+        splashScreen.setKeepOnScreenCondition {
+            // 首帧绘制前每帧回调，因此就绪信号只能用不依赖 Compose 首帧的同步初始化状态。
+            !app.startupReady.value ||
+                (SystemClock.uptimeMillis() - app.coldStartUptimeMillis) < BuildConfig.MIN_SPLASH_DURATION_MS
+        }
         enableEdgeToEdge()
         ThemePrefs.init(this)
         AppLock.init(this)
@@ -54,9 +66,11 @@ class MainActivity : AppCompatActivity() {
                 }
             )
         }
+        // 所有同步初始化完成后才允许启动屏退出（仍需满足 ≥2s）。
+        app.markStartupReady()
         setContent {
             ValidatorTheme {
-                AppNav((application as ValidatorApp).container)
+                AppNav(app.container)
             }
         }
     }

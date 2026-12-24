@@ -1,3 +1,9 @@
+## [1.7.49] - 2026-12-24
+### 🚀 新增功能
+
+- [ada7518](/-/commit/ada75184c11b2050a44cf7267f3f2c26788ccfa9) 新增(splash): 启动屏最短时长支持 key.yml 配置并硬锁 2000ms 下限 (app/build.gradle.kts, app/src/main/java/com/qingshu/securitycenter/MainActivity.kt, app/src/main/java/com/qingshu/securitycenter/ValidatorApp.kt, gradle.properties, scripts/package_release.py)
+- [0d9286d](/-/commit/0d9286d9bc46c7bf08d2b51cdc553d959bbf3f66) 新增(splash): 接入 core-splashscreen，启动屏至少 2s 且初始化就绪后退出 (THIRD-PARTY-LICENSES.md, app/build.gradle.kts, app/src/main/AndroidManifest.xml, app/src/main/assets/THIRD_PARTY_LICENSES.txt, app/src/main/java/com/qingshu/securitycenter/MainActivity.kt, app/src/main/java/com/qingshu/securitycenter/ValidatorApp.kt, app/src/main/java/com/qingshu/securitycenter/ui/about/ThirdPartyLicenses.kt, app/src/main/res/values-night-v31/themes.xml, app/src/main/res/values-night/themes.xml, app/src/main/res/values-v31/themes.xml, app/src/main/res/values/themes.xml)
+
 ## [1.7.48] - 2026-12-23
 ### 🔧 工具变更
 

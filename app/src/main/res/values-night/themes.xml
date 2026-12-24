@@ -2,4 +2,12 @@
 <resources>
     <!-- 暗色模式下的入口主题，与 values/themes.xml 的浅色主题成对（AppCompat 系，国际化 P0） -->
     <style name="Theme.ValidatorApp" parent="Theme.AppCompat.NoActionBar" />
+
+    <!-- 暗色模式启动屏主题：与 values/themes.xml 成对，postSplashScreenTheme 指向暗色主主题 -->
+    <style name="Theme.ValidatorApp.Splash" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">#FF0071BC</item>
+        <item name="windowSplashScreenBackground">#FF0071BC</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_icon_brand</item>
+        <item name="postSplashScreenTheme">@style/Theme.ValidatorApp</item>
+    </style>
 </resources>

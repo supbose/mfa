@@ -323,6 +323,8 @@ def build_apk() -> None:
     # URL 合法性由 app/build.gradle.kts 的构建期护栏统一校验（坏地址直接构建失败）。
     # QSC_UPDATE_ENABLE_FORCE 与 QSC_ALLOW_SCREENSHOT 为布尔项（true/false），
     # 由 gradle 侧 boolProp 校验取值；后者放行后令牌页可被截屏/录屏，生产包慎用。
+    # QSC_MIN_SPLASH_DURATION_MS 为整数毫秒项（建议 key.yml 写成带引号字符串），
+    # 由 gradle 侧 intProp 解析并硬锁 >= 2000。
     for prop_name in (
         "QSC_UPDATE_SERVER_URLS",
         "QSC_UPDATE_SERVER_URL_FALLBACK",
@@ -333,6 +335,7 @@ def build_apk() -> None:
         "QSC_UPDATE_ENABLE_FORCE",
         "QSC_ALLOW_SCREENSHOT",
         "QSC_ALT_DOWNLOAD_URLS",
+        "QSC_MIN_SPLASH_DURATION_MS",
     ):
         val = os.environ.get(prop_name, "").strip()
         if val:
