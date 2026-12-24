@@ -18,6 +18,7 @@ import com.qingshu.securitycenter.ui.icons.AppIcons
 internal data class TokenIconChoice(val key: String, val labelRes: Int)
 
 internal val TOKEN_ICON_CHOICES = listOf(
+    TokenIconChoice("qingshu", R.string.codes_icon_qingshu),
     TokenIconChoice("github", R.string.codes_icon_github),
     TokenIconChoice("gitee", R.string.codes_icon_gitee),
     TokenIconChoice("google", R.string.codes_icon_google),
@@ -40,6 +41,17 @@ internal val TOKEN_ICON_CHOICES = listOf(
     TokenIconChoice("docker", R.string.codes_icon_docker),
     TokenIconChoice("kubernetes", R.string.codes_icon_kubernetes),
     TokenIconChoice("nginx", R.string.codes_icon_nginx),
+    TokenIconChoice("nas", R.string.codes_icon_nas),
+    TokenIconChoice("synology", R.string.codes_icon_synology),
+    TokenIconChoice("qnap", R.string.codes_icon_qnap),
+    TokenIconChoice("ugreen", R.string.codes_icon_ugreen),
+    TokenIconChoice("vaultwarden", R.string.codes_icon_vaultwarden),
+    TokenIconChoice("1panel", R.string.codes_icon_1panel),
+    TokenIconChoice("bt_panel", R.string.codes_icon_bt_panel),
+    TokenIconChoice("dnshe", R.string.codes_icon_dnshe),
+    TokenIconChoice("npm", R.string.codes_icon_npm),
+    TokenIconChoice("115", R.string.codes_icon_115),
+    TokenIconChoice("123pan", R.string.codes_icon_123pan),
     TokenIconChoice("linux", R.string.codes_icon_linux),
     TokenIconChoice("ubuntu", R.string.codes_icon_ubuntu),
     TokenIconChoice("debian", R.string.codes_icon_debian),
@@ -109,6 +121,7 @@ internal sealed interface TokenIconGlyph {
  * 绝不让脏 key（如手改备份）显示空白头像。
  */
 internal fun glyphForKey(key: String): TokenIconGlyph? = when (key.trim().lowercase()) {
+    "qingshu" -> TokenIconGlyph.Brand(R.drawable.ic_brand_qingshu)
     "github" -> TokenIconGlyph.Brand(R.drawable.ic_brand_github)
     "gitee" -> TokenIconGlyph.Brand(R.drawable.ic_brand_gitee)
     "google" -> TokenIconGlyph.Brand(R.drawable.ic_brand_google)
@@ -131,6 +144,17 @@ internal fun glyphForKey(key: String): TokenIconGlyph? = when (key.trim().lowerc
     "docker" -> TokenIconGlyph.Brand(R.drawable.ic_brand_docker)
     "kubernetes" -> TokenIconGlyph.Brand(R.drawable.ic_brand_kubernetes)
     "nginx" -> TokenIconGlyph.Brand(R.drawable.ic_brand_nginx)
+    "nas" -> TokenIconGlyph.Brand(R.drawable.ic_brand_nas)
+    "synology" -> TokenIconGlyph.Brand(R.drawable.ic_brand_synology)
+    "qnap" -> TokenIconGlyph.Brand(R.drawable.ic_brand_qnap)
+    "ugreen" -> TokenIconGlyph.Brand(R.drawable.ic_brand_ugreen)
+    "vaultwarden" -> TokenIconGlyph.Brand(R.drawable.ic_brand_vaultwarden)
+    "1panel" -> TokenIconGlyph.Brand(R.drawable.ic_brand_1panel)
+    "bt_panel" -> TokenIconGlyph.Brand(R.drawable.ic_brand_bt_panel)
+    "dnshe" -> TokenIconGlyph.Brand(R.drawable.ic_brand_dnshe)
+    "npm" -> TokenIconGlyph.Brand(R.drawable.ic_brand_npm)
+    "115" -> TokenIconGlyph.Brand(R.drawable.ic_brand_115)
+    "123pan" -> TokenIconGlyph.Brand(R.drawable.ic_brand_123pan)
     "linux" -> TokenIconGlyph.Brand(R.drawable.ic_brand_linux)
     "ubuntu" -> TokenIconGlyph.Brand(R.drawable.ic_brand_ubuntu)
     "debian" -> TokenIconGlyph.Brand(R.drawable.ic_brand_debian)
@@ -198,6 +222,7 @@ internal fun autoIconKey(issuer: String?): String? {
     val s = issuer?.lowercase()?.trim().orEmpty()
     if (s.isEmpty()) return null
     return when {
+        "qingshu" in s || "青数" in s -> "qingshu"
         s == "meta" -> "meta"
         s == "x" || "twitter" in s -> "x"
         "microsoft teams" in s || s == "teams" -> "microsoft_teams"
@@ -224,6 +249,17 @@ internal fun autoIconKey(issuer: String?): String? {
         "docker" in s -> "docker"
         "kubernetes" in s || "k8s" in s -> "kubernetes"
         "nginx" in s -> "nginx"
+        "synology" in s || "群晖" in s -> "synology"
+        "qnap" in s || "威联通" in s -> "qnap"
+        "ugreen" in s || "绿联" in s || "lulian.cn" in s -> "ugreen"
+        "vaultwarden" in s -> "vaultwarden"
+        "1panel" in s -> "1panel"
+        "宝塔" in s || "bt.cn" in s || "bt panel" in s || "baota" in s -> "bt_panel"
+        "dnshe" in s -> "dnshe"
+        "npm" in s || "npmjs" in s -> "npm"
+        "115.com" in s || "115网盘" in s || s == "115" -> "115"
+        "123pan" in s || "123云盘" in s -> "123pan"
+        "nas" in s || "unraid" in s -> "nas"
         "linux" in s -> "linux"
         "ubuntu" in s -> "ubuntu"
         "debian" in s -> "debian"

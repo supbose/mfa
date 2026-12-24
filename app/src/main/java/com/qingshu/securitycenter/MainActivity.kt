@@ -9,6 +9,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.Lifecycle
@@ -77,13 +80,16 @@ class MainActivity : AppCompatActivity() {
         setContent {
             ValidatorTheme {
                 val startupReady by app.startupReady.collectAsState()
+                var splashDismissed by remember { mutableStateOf(false) }
                 Box(Modifier.fillMaxSize()) {
-                    AppNav(app.container)
+                    // 启动层退出前不允许自动唤起系统验证弹窗（BiometricPrompt 不受 Compose 遮挡）
+                    AppNav(app.container, allowAutoVerify = splashDismissed)
                     // 应用内启动层盖在 AppNav 与 AppLockOverlay 之上，到时且就绪后淡出
                     SplashOverlay(
                         coldStartUptimeMillis = app.coldStartUptimeMillis,
                         startupReady = startupReady,
-                        minDurationMs = BuildConfig.MIN_SPLASH_DURATION_MS
+                        minDurationMs = BuildConfig.MIN_SPLASH_DURATION_MS,
+                        onDismissed = { splashDismissed = true }
                     )
                 }
             }

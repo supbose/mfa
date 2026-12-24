@@ -224,6 +224,9 @@
     <string name="codes_alias_empty_hint">Leave empty to show the original name</string>
     <string name="codes_icon_section">Avatar icon</string>
     <string name="codes_icon_auto">Auto</string>
+    <string name="codes_icon_search">Search icon name</string>
+    <string name="codes_icon_no_match">No matching icons</string>
+    <string name="codes_icon_qingshu">Authenticator</string>
     <string name="codes_icon_github">GitHub</string>
     <string name="codes_icon_gitee">Gitee</string>
     <string name="codes_icon_qq">QQ</string>
@@ -243,6 +246,17 @@
     <string name="codes_icon_docker">Docker</string>
     <string name="codes_icon_kubernetes">Kubernetes</string>
     <string name="codes_icon_nginx">NGINX</string>
+    <string name="codes_icon_nas">NAS</string>
+    <string name="codes_icon_synology">Synology</string>
+    <string name="codes_icon_qnap">QNAP</string>
+    <string name="codes_icon_ugreen">UGREEN</string>
+    <string name="codes_icon_vaultwarden">Vaultwarden</string>
+    <string name="codes_icon_1panel">1Panel</string>
+    <string name="codes_icon_bt_panel">BT Panel</string>
+    <string name="codes_icon_dnshe">DNShe</string>
+    <string name="codes_icon_npm">npm</string>
+    <string name="codes_icon_115">115 Cloud</string>
+    <string name="codes_icon_123pan">123 Cloud Drive</string>
     <string name="codes_icon_linux">Linux</string>
     <string name="codes_icon_ubuntu">Ubuntu</string>
     <string name="codes_icon_debian">Debian</string>

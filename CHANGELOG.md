@@ -1,3 +1,32 @@
+## [1.7.51] - 2026-12-24
+### 📝 其他
+
+- [9a3bbab](/-/commit/9a3bbabf27af32002f3d3755153f02659df3dd28) 头像图标名称改名(app): 头像图标名称改名「身份验证器」并核对语言切换 (app/src/main/res/values-en/strings.xml, app/src/main/res/values/strings.xml)
+
+### 📝 其他
+
+- [9e5d350](/-/commit/9e5d350a230c5b1077a74475b4a86a66b61175c9) 头像图标选择面板显示名称并支持搜索(app): 头像图标选择面板显示名称并支持搜索 (app/src/main/java/com/qingshu/securitycenter/ui/codes/TokenEditScreen.kt, app/src/main/res/values-en/strings.xml, app/src/main/res/values/strings.xml)
+
+### 📝 其他
+
+- [c954ff8](/-/commit/c954ff8f3c1f2a09b32698498c47c7d34a7aeda7) 令牌卡片头像补充(app): 令牌卡片头像补充 npm/115网盘/123云盘并按官网更新绿联图标 (app/src/main/java/com/qingshu/securitycenter/ui/codes/TokenIcons.kt, app/src/main/res/drawable/ic_brand_115.xml, app/src/main/res/drawable/ic_brand_123pan.xml, app/src/main/res/drawable/ic_brand_npm.xml, app/src/main/res/drawable/ic_brand_ugreen.xml, app/src/main/res/values-en/strings.xml, app/src/main/res/values/strings.xml, app/src/test/java/com/qingshu/securitycenter/ui/codes/TokenIconTest.kt)
+
+### 📝 其他
+
+- [ccb8695](/-/commit/ccb86958cf132d4ec3a236f1458975c9908ac49a) 添加项目(app): 添加项目 logo 到令牌卡片头像图标库 (app/src/main/java/com/qingshu/securitycenter/ui/codes/TokenIcons.kt, app/src/main/res/drawable/ic_brand_qingshu.xml, app/src/main/res/values-en/strings.xml, app/src/main/res/values/strings.xml, app/src/test/java/com/qingshu/securitycenter/ui/codes/TokenIconTest.kt)
+
+### 📝 其他
+
+- [f729e2a](/-/commit/f729e2a24b743947f785d882d4a9c80edec6d4ce) 令牌卡片头像补充群晖(app): 令牌卡片头像补充群晖/威联通/绿联/Vaultwarden/1Panel/宝塔/DNShe 图标 (app/src/main/java/com/qingshu/securitycenter/ui/codes/TokenIcons.kt, app/src/main/res/drawable/ic_brand_1panel.xml, app/src/main/res/drawable/ic_brand_bt_panel.xml, app/src/main/res/drawable/ic_brand_dnshe.xml, app/src/main/res/drawable/ic_brand_qnap.xml, app/src/main/res/drawable/ic_brand_synology.xml, app/src/main/res/drawable/ic_brand_ugreen.xml, app/src/main/res/drawable/ic_brand_vaultwarden.xml, app/src/main/res/values-en/strings.xml, app/src/main/res/values/strings.xml, app/src/test/java/com/qingshu/securitycenter/ui/codes/TokenIconTest.kt)
+
+### 📝 其他
+
+- [2592184](/-/commit/25921845d3548a686515570231454b3933042369) 令牌卡片头像新增(app): 令牌卡片头像新增 NAS 专用图标 (app/src/main/java/com/qingshu/securitycenter/ui/codes/TokenIcons.kt, app/src/main/res/drawable/ic_brand_nas.xml, app/src/main/res/values-en/strings.xml, app/src/main/res/values/strings.xml, app/src/test/java/com/qingshu/securitycenter/ui/codes/TokenIconTest.kt)
+
+### 📝 其他
+
+- [cf3574d](/-/commit/cf3574dd00779d7340aa5b6c28002bd868d6d404) 启动页淡出后再唤起系统身份验证弹窗(app): 启动页淡出后再唤起系统身份验证弹窗 (app/src/main/java/com/qingshu/securitycenter/MainActivity.kt, app/src/main/java/com/qingshu/securitycenter/auth/AppLock.kt, app/src/main/java/com/qingshu/securitycenter/ui/navigation/AppNav.kt, app/src/main/java/com/qingshu/securitycenter/ui/navigation/SplashOverlay.kt)
+
 ## [1.7.50] - 2026-12-24
 ### 🚀 新增功能
 

@@ -1,0 +1,19 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- 多盘位 NAS 主机：机箱外框与四个硬盘托架镂空（evenOdd），渲染时由 TokenIconContent 统一 tint -->
+    <path
+        android:fillColor="#FF000000"
+        android:fillType="evenOdd"
+        android:pathData="M4,4h16a2,2 0 0 1 2,2v11a2,2 0 0 1-2,2H4a2,2 0 0 1-2-2V6a2,2 0 0 1 2-2z M4,6.5h2.8a0.5,0.5 0 0 1 0.5,0.5v7a0.5,0.5 0 0 1-0.5,0.5H4a0.5,0.5 0 0 1-0.5-0.5V7a0.5,0.5 0 0 1 0.5-0.5z M8.7,6.5h2.8a0.5,0.5 0 0 1 0.5,0.5v7a0.5,0.5 0 0 1-0.5,0.5H8.7a0.5,0.5 0 0 1-0.5-0.5V7a0.5,0.5 0 0 1 0.5-0.5z M13.4,6.5h2.8a0.5,0.5 0 0 1 0.5,0.5v7a0.5,0.5 0 0 1-0.5,0.5h-2.8a0.5,0.5 0 0 1-0.5-0.5V7a0.5,0.5 0 0 1 0.5-0.5z M18.1,6.5h2.8a0.5,0.5 0 0 1 0.5,0.5v7a0.5,0.5 0 0 1-0.5,0.5h-2.8a0.5,0.5 0 0 1-0.5-0.5V7a0.5,0.5 0 0 1 0.5-0.5z" />
+    <!-- 硬盘托架把手 -->
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M4.5,12.4h1.8v1.1H4.5z M9.2,12.4h1.8v1.1H9.2z M13.9,12.4h1.8v1.1h-1.8z M18.6,12.4h1.8v1.1h-1.8z" />
+    <!-- 机箱支脚 -->
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M4,19h2.2v1.5H4z M17.8,19H20v1.5h-2.2z" />
+</vector>

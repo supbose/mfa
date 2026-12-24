@@ -367,7 +367,7 @@ object AppLock {
  * 密码通道不依赖宿主类型，运行时唯一宿主 MainActivity 即 FragmentActivity。
  */
 @Composable
-fun AppLockOverlay() {
+fun AppLockOverlay(allowAutoVerify: Boolean = true) {
     val ctx = LocalContext.current
     val activity = ctx as? FragmentActivity
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -403,15 +403,21 @@ fun AppLockOverlay() {
     }
 
     fun verifyBySystemAuth() {
+        // 启动层仍在显示时禁止唤起系统窗口：BiometricPrompt 是系统级弹窗，
+        // Compose 的 SplashOverlay 盖不住它，必须等 onDismissed 后才放行。
+        if (!allowAutoVerify) return
         val a = activity ?: return
         AppLock.requestVerify(a) { err ->
             Toast.makeText(ctx, err.text(ctx), Toast.LENGTH_SHORT).show()
         }
     }
 
-    // 以 foregroundTick 为 key：冷启动首帧与每次回前台都会触发一次自动系统验证；
+    // 以 foregroundTick + allowAutoVerify 为 key：冷启动首帧与每次回前台都会触发一次自动系统验证；
+    // 冷启动时由 SplashOverlay 淡出完成置 allowAutoVerify=true，此后 LaunchedEffect 重跑并补发验证，
+    // 使系统框只出现在启动页结束之后，同时不漏掉「启动页期间切后台再回来」的前台事件。
     // 失败/取消后保持锁定，用户可改用密码通道或点按钮手动重试（requestVerify 内部防重入）。
-    LaunchedEffect(AppLock.foregroundTick) {
+    LaunchedEffect(AppLock.foregroundTick, allowAutoVerify) {
+        if (!allowAutoVerify) return@LaunchedEffect
         if (activity != null && AppLock.locked && AppLock.enabled && AppLock.systemAuthAvailable) {
             // 挂起等待宿主完成 resume 再发起：BiometricPrompt 在 Activity 未 resumed 时
             // 发起会被底层拒绝（authenticate 抛 IllegalStateException→toast「暂不可用」），

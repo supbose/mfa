@@ -45,6 +45,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
@@ -444,6 +445,7 @@ private fun EditCodePanel(entry: TotpEntry, repo: TotpRepository) {
 @Composable
 private fun IconPickerSheet(selectedKey: String, onSelect: (String) -> Unit, onDismiss: () -> Unit) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    var query by remember { mutableStateOf("") }
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
@@ -491,7 +493,29 @@ private fun IconPickerSheet(selectedKey: String, onSelect: (String) -> Unit, onD
                 )
             }
             Spacer(Modifier.height(12.dp))
-            TOKEN_ICON_CHOICES.chunked(6).forEach { row ->
+            OutlinedTextField(
+                value = query,
+                onValueChange = { query = it },
+                placeholder = { Text(stringResource(R.string.codes_icon_search)) },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth()
+            )
+            Spacer(Modifier.height(12.dp))
+            val keyword = query.trim()
+            val filtered = TOKEN_ICON_CHOICES.filter { choice ->
+                keyword.isEmpty() ||
+                    choice.key.contains(keyword, ignoreCase = true) ||
+                    stringResource(choice.labelRes).contains(keyword, ignoreCase = true)
+            }
+            if (filtered.isEmpty()) {
+                Text(
+                    stringResource(R.string.codes_icon_no_match),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(vertical = 16.dp)
+                )
+            }
+            filtered.chunked(3).forEach { row ->
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -500,21 +524,32 @@ private fun IconPickerSheet(selectedKey: String, onSelect: (String) -> Unit, onD
                         val selected = selectedKey.equals(choice.key, ignoreCase = true)
                         val tint = if (selected) MaterialTheme.colorScheme.onPrimaryContainer
                         else MaterialTheme.colorScheme.onSurfaceVariant
-                        Box(
+                        Column(
                             modifier = Modifier
                                 .weight(1f)
-                                .height(52.dp)
+                                .height(76.dp)
                                 .clip(RoundedCornerShape(8.dp))
                                 .background(
                                     if (selected) MaterialTheme.colorScheme.primaryContainer
                                     else MaterialTheme.colorScheme.surfaceVariant
                                 )
-                                .clickable { onSelect(choice.key) },
-                            contentAlignment = Alignment.Center
+                                .clickable { onSelect(choice.key) }
+                                .padding(horizontal = 4.dp, vertical = 8.dp),
+                            verticalArrangement = Arrangement.Center,
+                            horizontalAlignment = Alignment.CenterHorizontally
                         ) {
                             glyphForKey(choice.key)?.let {
                                 TokenIconContent(it, tint = tint, modifier = Modifier.size(24.dp))
                             }
+                            Spacer(Modifier.height(4.dp))
+                            Text(
+                                stringResource(choice.labelRes),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = tint,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                textAlign = TextAlign.Center
+                            )
                         }
                     }
                 }

@@ -34,7 +34,7 @@ import com.qingshu.securitycenter.ui.scan.ScanScreen
 import com.qingshu.securitycenter.ui.settings.ConfigViewerScreen
 
 @Composable
-fun AppNav(container: AppContainer) {
+fun AppNav(container: AppContainer, allowAutoVerify: Boolean = true) {
     val nav = rememberNavController()
 
     // 令牌页截图防护（P1-4）：窗口 FLAG_SECURE 按当前路由动态开关——
@@ -123,7 +123,7 @@ fun AppNav(container: AppContainer) {
             }
             // 应用锁：锁定态全屏不透明覆盖，验证通过前不展示/不可交互任何应用内容
             if (AppLock.locked) {
-                AppLockOverlay()
+                AppLockOverlay(allowAutoVerify = allowAutoVerify)
             }
         }
     }

@@ -1,10 +1,10 @@
 {
-  "versionCode": 10750,
-  "versionName": "1.7.50",
-  "downloadUrl": "app-1.7.50.apk",
-  "changelog": "新增: 改用 Compose 应用内启动层保证图标与品牌字可见",
+  "versionCode": 10751,
+  "versionName": "1.7.51",
+  "downloadUrl": "app-1.7.51.apk",
+  "changelog": "头像图标名称改名: 头像图标名称改名「身份验证器」并核对语言切换\n头像图标选择面板显示名称并支持搜索(app): 头像图标选择面板显示名称并支持搜索\n令牌卡片头像补充: 令牌卡片头像补充 npm/115网盘/123云盘并按官网更新绿联图标\n添加项目: 添加项目 logo 到令牌卡片头像图标库\n令牌卡片头像补充群晖: 令牌卡片头像补充群晖/威联通/绿联/Vaultwarden/1Panel/宝塔/DNShe 图标\n令牌卡片头像新增: 令牌卡片头像新增 NAS 专用图标\n启动页淡出后再唤起系统身份验证弹窗(app): 启动页淡出后再唤起系统身份验证弹窗",
   "isForceUpdate": false,
-  "fileSha256": "e1fab0f84900d2873480de0efaa08083ca5d8b5a3e755a6efed7a1f298b857c9",
-  "fileSize": 13042233,
+  "fileSha256": "ff509c0cbb75293c7c078067b27dd6ebc97fbe4b25b608b6c6b565fc750d8f4a",
+  "fileSize": 13078941,
   "autoUpdate": true
 }

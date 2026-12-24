@@ -32,6 +32,9 @@ import kotlinx.coroutines.delay
 /** 品牌启动页背景蓝，与 Theme.ValidatorApp.Splash 的 windowSplashScreenBackground 一致。 */
 private val SplashBlue = Color(0xFF0071BC)
 
+/** 淡出动画时长；与下方 fadeOut 的 tween 保持一致，结束后才回调 [SplashOverlay.onDismissed]。 */
+private const val SPLASH_EXIT_DURATION_MS = 220
+
 /**
  * 应用内启动层（覆盖在 AppNav 与 AppLockOverlay 之上）。
  *
@@ -42,13 +45,16 @@ private val SplashBlue = Color(0xFF0071BC)
  * - 最短展示时长取 `BuildConfig.MIN_SPLASH_DURATION_MS`（key.yml 可配，硬锁 >= 2000ms），
  *   计时起点为进程级 `coldStartUptimeMillis`，因此旋转 / 切语言等配置变更重建不会重复显示；
  * - 同时等待 `startupReady`（Application + MainActivity 同步初始化完成），就绪且到时后才淡出；
- * - 淡出期间仍覆盖应用内容，避免锁屏页或主界面提前露出。
+ * - 淡出期间仍覆盖应用内容，避免锁屏页或主界面提前露出；
+ * - 淡出动画结束后回调 [onDismissed]，供上层放行系统级验证弹窗（BiometricPrompt 是系统窗口，
+ *   Compose 层无法遮挡，必须等启动层真正退出后才能唤起，否则会压在启动页上）。
  */
 @Composable
 fun SplashOverlay(
     coldStartUptimeMillis: Long,
     startupReady: Boolean,
-    minDurationMs: Long
+    minDurationMs: Long,
+    onDismissed: () -> Unit
 ) {
     var timeReached by remember(coldStartUptimeMillis) {
         mutableStateOf(SystemClock.uptimeMillis() - coldStartUptimeMillis >= minDurationMs)
@@ -59,9 +65,22 @@ fun SplashOverlay(
         timeReached = true
     }
     val visible = !startupReady || !timeReached
+    // 仅在真正显示过并淡出完成后回调；配置变更重建等「首次组合即无需显示」的场景立即放行，
+    // 避免省掉这次回调导致回前台后自动验证被永久挡住。
+    var hasShown by remember { mutableStateOf(false) }
+    LaunchedEffect(visible) {
+        if (visible) {
+            hasShown = true
+        } else if (hasShown) {
+            delay(SPLASH_EXIT_DURATION_MS.toLong())
+            onDismissed()
+        } else {
+            onDismissed()
+        }
+    }
     AnimatedVisibility(
         visible = visible,
-        exit = fadeOut(animationSpec = tween(durationMillis = 220, easing = FastOutSlowInEasing))
+        exit = fadeOut(animationSpec = tween(durationMillis = SPLASH_EXIT_DURATION_MS, easing = FastOutSlowInEasing))
     ) {
         Box(
             modifier = Modifier
