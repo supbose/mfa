@@ -4,7 +4,10 @@
 build_aars.py —— qingshu.work / Android 工作区 AAR 闭环构建脚本
 
 职责：
-  1. 对三个独立库工程（udb / qup / scan）分别执行 assembleRelease，产出 AAR。
+  1. 对三个独立库工程（udb / qup / scan）分别执行发布构建，产出 AAR：
+       udb  -> :publishDefaultKvAar（P19 拆 kv/sql 双版本后，默认 udb-release.aar
+               由该任务从 udb-kv-release.aar 复制生成；它已 dependsOn :assembleKvRelease）
+       qup / scan -> :assembleRelease
   2. 将产物复制到宿主 qsc 的 app/libs/（覆盖），文件名按 qsc 的 build.gradle 引用约定映射：
        udb  -> udb-release.aar            （同名）
        qup  -> qup-release.aar            （同名）
@@ -75,7 +78,9 @@ LIBS = [
     {
         "key": "udb",
         "root": ROOT / "udb",
-        "task": ":assembleRelease",
+        # P19 起 udb 有 kv/sql 双 flavor：udb-release.aar 由 publishDefaultKvAar
+        # 从 udb-kv-release.aar 复制产出，:assembleRelease 只产出两个带 flavor 名的 AAR。
+        "task": ":publishDefaultKvAar",
         "jdk21": True,
         "src_name": "udb-release.aar",
         "dest": "udb-release.aar",
@@ -167,7 +172,7 @@ def build_env(jdk_home: Path | None) -> dict:
 
 
 def run_gradle(lib: dict, jdk_home: Path | None, use_daemon: bool) -> bool:
-    """执行某库的 assembleRelease。成功返回 True。"""
+    """执行某库的发布构建任务（见 LIBS[*].task）。成功返回 True。"""
     root = lib["root"]
     gradlew = root / "gradlew.bat"
     if not gradlew.exists():

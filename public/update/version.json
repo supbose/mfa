@@ -1,10 +1,10 @@
 {
-  "versionCode": 10752,
-  "versionName": "1.7.52",
-  "downloadUrl": "app-1.7.52.apk",
-  "changelog": "新增: 新增本地 Gitee API 模拟服务及相关脚本\n新增: 任一令牌数据库改动都触发云备份自动同步\n修复: UI 层进度帧按 100ms 节流，避免 50Hz 全量重组\n修复: 速度估算改时间常数平滑，同毫秒帧不清零\n修复: 固定进度区尺寸，消除下载时抽屉抖动\n修复: 多仓库场景下缺密码仓库的待备份信号不再被其它仓库的成功清掉\n文档: 删除确认弹窗文案与新自动同步行为保持一致\n构建: 更新扫描库aar文件并修正其MD5校验和",
+  "versionCode": 20001,
+  "versionName": "2.0.1",
+  "downloadUrl": "app-2.0.1.apk",
+  "changelog": "修复: 适配 udb 双版本构建，libsBuild 改为发布 kv 默认版 (build_aars.py, 开发说明.md)\n构建: 更新udb-release.aar及对应的MD5校验和",
   "isForceUpdate": false,
-  "fileSha256": "65c956d6806e33f1247bb98d6b7c5395529fe73a37c582a616dfd8b7df557f86",
-  "fileSize": 13079393,
+  "fileSha256": "93d357d9ccdcd41c6cff469cd995c1ddbbb54750d1bee9da25698de6ba126e11",
+  "fileSize": 13112183,
   "autoUpdate": true
 }

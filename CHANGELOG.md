@@ -1,3 +1,14 @@
+## [2.0.1] - 2026-12-25
+### 🩹 修复 Bug
+
+- [ecdb605](/-/commit/ecdb605b6f344ae27cd90339ae2c192af7da83f8) 修复(build): 适配 udb 双版本构建，libsBuild 改为发布 kv 默认版 (build_aars.py, 开发说明.md)
+
+### 📦 构建系统
+
+- [2d256a8](/-/commit/2d256a82e72aa067b07ff3136cc04baacb6390dd) 构建(app): 更新udb-release.aar及对应的MD5校验和 (app/libs/MD5SUMS.md5, app/libs/udb-release.aar)
+
+## [2.0.0] - 2026-12-24
+
 ## [1.7.52] - 2026-12-24
 ### 🚀 新增功能
 
